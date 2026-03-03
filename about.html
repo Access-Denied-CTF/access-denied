@@ -79,29 +79,48 @@
     <main class="about-content">
         <!-- Intro Section -->
         <section class="about-block intro-block">
-            <h2 class="block-title">WHO WE ARE</h2>
+            <h2 class="block-title">THE STORY</h2>
             <p class="block-text">
-                We are a collective of security researchers, ethical hackers, and chaotic engineers who got tired of the
-                same old textbook "capture the flag" formats. We built a platform designed to simulate real-world
-                chaos—systems built with plausible human flaws, logic errors, and modern backend vulnerabilities.
+                The "Access Denied" initiative was born out of a stark realization: while platforms like
+                <img src="images/BaaS/Firebase.png" style="height: 1.2em; vertical-align: middle; margin: 0 0.2rem;"
+                    alt="Firebase"> Firebase,
+                <img src="images/BaaS/AppWrite logo.png"
+                    style="height: 1.2em; vertical-align: middle; margin: 0 0.2rem;" alt="Appwrite"> Appwrite, and
+                <img src="images/BaaS/supabase.png" style="height: 1.2em; vertical-align: middle; margin: 0 0.2rem;"
+                    alt="Supabase"> Supabase
+                have made it incredibly easy for students at
+                <strong>Assiut STEM School <img src="images/Assiut STEM school logo-white.svg"
+                        style="height: 1.2em; filter: invert(1); vertical-align: middle;"></strong>
+                to build out complex club websites and personal projects, they also introduced a silent epidemic.
+            </p>
+            <p class="block-text" style="margin-top: 1rem;">
+                Because these Backend-as-a-Service tools abstract away traditional server logic, it is remarkably easy
+                to accidentally expose your entire database to the public, or allow any user to masquerade as an
+                administrator. We've seen critical vulnerabilities in almost every student project we reviewed—flaws
+                that allow attackers to steal all user info or wipe the database completely.
             </p>
         </section>
 
-
-
-        <!-- Rules Section -->
         <section class="about-block timeline-block">
-            <h2 class="block-title">RULES OF ENGAGEMENT</h2>
-            <ul class="rules-list">
-                <li><strong>Respect the infrastructure:</strong> Do not launch DDoS attacks or use automated noisy
-                    scanners that overwhelm our servers.</li>
-                <li><strong>No player versus player:</strong> Collaboration is encouraged, but actively attacking other
-                    participants is grounds for an immediate ban.</li>
-                <li><strong>Stay in scope:</strong> Only target the provided challenge instances endpoints. Social
-                    engineering or physical attacks are strictly out of scope.</li>
-                <li><strong>Report out-of-scope bugs:</strong> Find a real vulnerability in our core platform? Report it
-                    securely. Do not exploit it for points.</li>
-            </ul>
+            <h2 class="block-title">THE PURPOSE</h2>
+            <p class="block-text">
+                We believe the best way to learn how to fix these vulnerabilities is to experience exploiting them
+                firsthand.
+                This CTF (Capture The Flag) is an educational playground. Every challenge simulates a real, plausible
+                logic flaw or misconfiguration that we have actually seen in the wild.
+            </p>
+            <p class="block-text" style="margin-top: 1rem;">
+                No real systems are harmed, and no actual data is at risk. Your goal is simply to learn how external
+                attackers think, so you can secure your own projects against them. You will use standard tools—like
+                <img src="images/services/Postman_(software).png"
+                    style="height: 1.2em; vertical-align: middle; margin: 0 0.2rem;" alt="Postman"> Postman, Chrome Dev
+                Tools, Fiddler, or the terminal—to bend the server to your will.
+            </p>
+
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="rules.html" class="auth-btn"
+                    style="display: inline-flex; width: auto; padding: 0.8rem 2rem;">Read the Rules</a>
+            </div>
         </section>
     </main>
 
@@ -114,9 +133,8 @@
                 &copy; 2026 Access Denied CTF. None of this is real btw.
             </div>
             <div class="footer-links">
-                <a href="#">Discord</a>
-                <a href="#">Twitter</a>
-                <a href="#">GitHub</a>
+                <a href="rules.html">Rules</a>
+                <a href="scoreboard.html">Scoreboard</a>
             </div>
         </div>
     </footer>

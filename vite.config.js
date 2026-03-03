@@ -11,6 +11,7 @@ export default defineConfig({
                 login: resolve(__dirname, 'login.html'),
                 signup: resolve(__dirname, 'signup.html'),
                 scoreboard: resolve(__dirname, 'scoreboard.html'),
+                rules: resolve(__dirname, 'rules.html'),
             },
         },
     },
