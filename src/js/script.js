@@ -112,21 +112,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     const homeSubmitIcon = document.getElementById('homeSubmitIcon');
 
     if (homeForm && homeEmail && homeSubmitBtn) {
-        // preserve original
+        // show loading spinner while checking auth status
         const originalText = homeSubmitText ? homeSubmitText.textContent : 'start hacking';
-        const spinnerSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
 
-        // immediately show loader
+        homeSubmitBtn.disabled = true;
+        if (homeSubmitText) homeSubmitText.textContent = 'loading...';
         if (homeSubmitIcon) homeSubmitIcon.style.display = 'none';
-        if (homeSubmitText) homeSubmitText.innerHTML = spinnerSvg;
-        homeEmail.disabled = true;
-        homeEmail.style.opacity = '0.7';
+
+        // cute little spinner
+        const spinnerSvg = `<svg class="btn-spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="margin-right: 8px; vertical-align: middle;"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
+        homeSubmitBtn.insertAdjacentHTML('afterbegin', spinnerSvg);
 
         try {
             const user = await account.get();
-            // user is logged in
+            // homie is logged in
+            const spinner = homeSubmitBtn.querySelector('.btn-spinner');
+            if (spinner) spinner.remove();
+
             homeEmail.value = user.email;
-            homeEmail.disabled = true; // ensure it stays disabled
+            homeEmail.disabled = true;
             homeEmail.style.opacity = '0.7';
             homeEmail.style.cursor = 'not-allowed';
 
@@ -134,8 +138,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                 homeSubmitText.textContent = "We'll notify you when it starts";
                 homeSubmitText.style.fontSize = "0.95rem";
             }
+            if (homeSubmitIcon) homeSubmitIcon.style.display = 'inline-block';
 
             // visually disable the button but don't grey it out completely
+            homeSubmitBtn.disabled = false;
             homeSubmitBtn.style.pointerEvents = 'none';
             homeSubmitBtn.style.opacity = '0.9';
 
@@ -143,11 +149,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                 e.preventDefault();
             };
         } catch (err) {
-            // user not logged in, revert UI
-            homeEmail.disabled = false;
-            homeEmail.style.opacity = '1';
-            if (homeSubmitIcon) homeSubmitIcon.style.display = '';
+            // not logged in, revert button and setup normal signup redirect
+            const spinner = homeSubmitBtn.querySelector('.btn-spinner');
+            if (spinner) spinner.remove();
+
+            homeSubmitBtn.disabled = false;
             if (homeSubmitText) homeSubmitText.textContent = originalText;
+            if (homeSubmitIcon) homeSubmitIcon.style.display = 'inline-block';
 
             homeForm.onsubmit = (e) => {
                 e.preventDefault();

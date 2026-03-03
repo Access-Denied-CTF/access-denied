@@ -232,40 +232,52 @@
     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
 }
 
-.locked-wrapper {
-    position: relative;
-    display: inline-block;
-    width: max-content;
+.locked-btn {
+    background-color: #9e9e9e !important;
+    color: #f5f5f5 !important;
+    box-shadow: none !important;
     cursor: not-allowed;
+    position: relative;
+    border: 3px solid #888 !important;
 }
 
-.locked-btn {
-    opacity: 0.6;
-    filter: grayscale(0.8);
-    pointer-events: none;
-    /* Let the wrapper handle the hover */
+.locked-btn svg {
+    opacity: 0.7;
 }
 
 /* custom tooltip for locked challenges */
-.locked-wrapper:hover::after {
-    /* casual high schooler english per request lol */
-    content: "Hold up! The CTF hasn't started yet 🛑";
+.locked-btn:hover::after {
+    /* casual high schooler english per request */
+    content: "Hold up! The CTF hasn't started yet.";
     position: absolute;
-    bottom: calc(100% + 15px);
+    bottom: 140%;
     left: 50%;
     transform: translateX(-50%);
     background: var(--dark, #4c0900);
     color: white;
-    padding: 0.7rem 1.2rem;
-    border-radius: 10px;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
     font-size: 0.95rem;
     font-weight: 700;
     white-space: nowrap;
     opacity: 1;
     pointer-events: none;
-    z-index: 100;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-    border: 2px solid white;
+    z-index: 1000;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* little tooltip triangle */
+.locked-btn:hover::before {
+    content: "";
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px;
+    border-style: solid;
+    border-color: var(--dark, #4c0900) transparent transparent transparent;
+    pointer-events: none;
+    z-index: 1000;
 }
 
 .card-img {
