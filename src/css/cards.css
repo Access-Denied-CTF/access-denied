@@ -235,7 +235,7 @@
 .locked-btn {
     cursor: not-allowed;
     position: relative;
-    /* Removed the grey overrides so the distinct card colors come back 😎 */
+    /* Removed the grey overrides so the distinct card colors come back */
 }
 
 /* Remove hover animations for locked buttons so they feel inactive */

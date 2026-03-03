@@ -122,3 +122,78 @@
     background: var(--bg);
     z-index: 9998;
 }
+
+/* Team Member List Styles */
+.team-members-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.team-members-list::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.05);
+    border-radius: 10px;
+}
+
+.team-members-list::-webkit-scrollbar-thumb {
+    background: var(--dark);
+    border-radius: 10px;
+}
+
+.team-member-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+    border-radius: 12px;
+    background: #fdfbf8;
+    border: 2px solid rgba(0,0,0,0.1);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.team-member-row:hover {
+    transform: translateX(4px);
+    border-color: var(--dark);
+}
+
+.team-member-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--dark);
+    background-color: var(--bg);
+    object-fit: cover;
+}
+
+.team-member-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.team-member-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.team-member-email {
+    font-size: 0.85rem;
+    color: rgba(0,0,0,0.6);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.team-badge {
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    background: var(--blue);
+    color: white;
+    letter-spacing: 1px;
+}

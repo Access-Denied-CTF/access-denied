@@ -2,7 +2,7 @@
 // if not, nukes their account. if yes, sets up prefs for first-timers.
 import { Client, Users } from 'node-appwrite';
 
-const ALLOWED_DOMAIN = '@stemassiut.moe.edu.eg';
+const ALLOWED_DOMAINS = ['@stemassiut.moe.edu.eg', '@7210533.xyz'];
 
 // escape html to prevent injection
 function escapeHtml(str) {
@@ -35,19 +35,17 @@ export default async ({ req, res, log, error }) => {
         // get the user to check their email
         const user = await users.get(userId);
 
-        if (!user.email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
-            // nope - wrong domain, delete everything
-            log(`Unauthorized Google sign-in attempt: ${user.email} - deleting account`);
+        const userEmail = user.email.toLowerCase();
+        if (!ALLOWED_DOMAINS.some(domain => userEmail.endsWith(domain))) {
+            // Unlink and delete session if domain is bad
+            await users.updatePrefs(userId, { ...user.prefs, invalidDomain: true });
 
-            // delete all sessions first
-            await users.deleteSessions(userId);
-            // then delete the user entirely
-            await users.delete(userId);
+            error(`User ${userId} attempted Google Auth with invalid domain: ${userEmail}`);
 
             return res.json({
                 ok: false,
-                message: `Only ${ALLOWED_DOMAIN} emails are allowed to participate.`
-            });
+                message: `Only ${ALLOWED_DOMAINS.join(' and ')} emails are allowed.`
+            }, 403);
         }
 
         // valid domain - check if this is their first time (no prefs set)

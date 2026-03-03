@@ -4,4 +4,4 @@ Environment Variables:
 - APPWRITE_API_KEY          → Your Appwrite API key with Users and Storage write permissions.
 
 Permissions:
-- Execute access: Users (Only authenticated users can update their profiles)
+- Execute access: All users (Only authenticated users can update their profiles)

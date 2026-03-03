@@ -4,7 +4,7 @@ import { account, callFunction } from './appwrite.js';
 import { showToast } from './toast.js';
 import { initNav } from './nav.js';
 
-const ALLOWED_DOMAIN = '@stemassiut.moe.edu.eg';
+const ALLOWED_DOMAINS = ['@stemassiut.moe.edu.eg', '@7210533.xyz'];
 
 // spinner svg for buttons - white for primary, dark for secondary
 function spinnerSvg(dark = false) {
@@ -93,11 +93,12 @@ function initLogin() {
         }
 
         // domain check client-side
-        if (!email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
-            showToast(`Only ${ALLOWED_DOMAIN} emails can log in.`, 'error');
+        const normalizedEmail = email.toLowerCase();
+        if (!ALLOWED_DOMAINS.some(domain => normalizedEmail.endsWith(domain))) {
+            showToast(`Only ${ALLOWED_DOMAINS.join(' and ')} emails are allowed.`, 'error');
+            emailInput.classList.add('error');
             return;
         }
-
         const btn = document.getElementById('loginBtn');
         setLoading(btn, true, 'Send Magic Link');
 

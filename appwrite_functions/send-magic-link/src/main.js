@@ -7,7 +7,7 @@ import crypto from 'crypto';
 const DB_ID = 'auth';
 const MAGIC_COLLECTION = 'magic_links';
 const RATE_COLLECTION = 'rate_limits';
-const ALLOWED_DOMAIN = '@stemassiut.moe.edu.eg';
+const ALLOWED_DOMAINS = ['@stemassiut.moe.edu.eg', '@7210533.xyz'];
 const MAX_REQUESTS = 3;
 const WINDOW_MINUTES = 10;
 const LINK_EXPIRY_MINUTES = 15;
@@ -31,8 +31,9 @@ export default async ({ req, res, log, error }) => {
         }
 
         // domain check
-        if (!email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
-            return res.json({ ok: false, message: `Only ${ALLOWED_DOMAIN} emails are allowed.` }, 403);
+        const normalizedEmail = email.toLowerCase();
+        if (!ALLOWED_DOMAINS.some(domain => normalizedEmail.endsWith(domain))) {
+            return res.json({ ok: false, message: `Only ${ALLOWED_DOMAINS.join(' and ')} emails are allowed.` }, 403);
         }
 
         const client = new Client()

@@ -1,7 +1,7 @@
-// account-page.js - handles account page logic (profile update, logout, random avatar)
 import { account, callFunction } from './appwrite.js';
 import { showToast } from './toast.js';
 import { initNav } from './nav.js';
+import { initTeams } from './teams.js';
 
 // spinner svg for inside buttons and avatar overlay
 function spinnerSvg(size = 22, color = "white") {
@@ -58,6 +58,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     // hide loader, show content
     if (loader) loader.style.display = 'none';
     if (content) content.style.display = '';
+
+    // fetch teams (loads UI asynchronously)
+    await initTeams();
 
     // smart save button logic
     const saveBtn = document.getElementById('saveProfileBtn');

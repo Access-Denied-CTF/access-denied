@@ -1,5 +1,5 @@
 // appwrite client setup - our gateway to the backend
-import { Client, Account, Functions } from 'appwrite';
+import { Client, Account, Functions, Teams } from 'appwrite';
 
 const client = new Client()
     .setEndpoint('https://fra.cloud.appwrite.io/v1')
@@ -41,4 +41,6 @@ export async function callFunction(functionId, data = {}) {
     throw new Error(`Unexpected execution status: ${execution.status}`);
 }
 
-export { client, account };
+const teams = new Teams(client);
+
+export { client, account, teams };
