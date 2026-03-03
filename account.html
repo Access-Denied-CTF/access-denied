@@ -140,6 +140,22 @@
 
                 <!-- no team state -->
                 <div id="noTeamState" style="display: none; flex-direction: column; gap: 1.5rem;">
+
+                    <!-- solo progress bar -->
+                    <div class="progress-section" id="soloProgressSection" style="display: none;">
+                        <label class="form-label">Your Progress (Solo)</label>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" id="soloProgressFill"></div>
+                            <div class="progress-marker" style="left: 25%;"></div>
+                            <div class="progress-marker" style="left: 50%;"></div>
+                            <div class="progress-marker" style="left: 75%;"></div>
+                        </div>
+                        <span class="progress-text" id="soloProgressText">No phases completed yet</span>
+                        <p class="solo-progress-note">If you join a team, your progress will switch to the team's
+                            progress regardless of which is higher. If you leave a team later, you'll go back to your
+                            individual progress.</p>
+                    </div>
+
                     <p style="font-size: 1.1rem; color: var(--text);">You're playing solo right now. Hackers are
                         stronger together!</p>
                     <div style="display: flex; gap: 1rem;">

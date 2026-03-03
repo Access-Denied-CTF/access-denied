@@ -21,6 +21,9 @@ const regenInviteBtn = document.getElementById('regenInviteBtn');
 const leaveTeamBtn = document.getElementById('leaveTeamBtn');
 const progressFill = document.getElementById('progressFill');
 const progressText = document.getElementById('progressText');
+const soloProgressSection = document.getElementById('soloProgressSection');
+const soloProgressFill = document.getElementById('soloProgressFill');
+const soloProgressText = document.getElementById('soloProgressText');
 
 // spinner svg for inside buttons
 function spinnerSvg(size = 20, color = "currentColor") {
@@ -132,10 +135,38 @@ async function fetchAndRenderTeam() {
     }
 }
 
-function renderNoTeamState() {
+async function renderNoTeamState() {
     setLoader(false);
     noTeamState.style.display = 'flex';
     hasTeamState.style.display = 'none';
+
+    // fetch solo progress (only when not in a team)
+    try {
+        const result = await callFunction('check-progress', {});
+        if (result.ok && soloProgressSection) {
+            soloProgressSection.style.display = '';
+            updateSoloProgressBar(result.max_phase);
+        }
+    } catch (err) {
+        console.error('Could not fetch solo progress:', err);
+    }
+}
+
+// updates the solo progress bar for users without a team
+function updateSoloProgressBar(phase) {
+    if (!soloProgressFill || !soloProgressText) return;
+
+    const totalPhases = 4;
+    const percentage = Math.min((phase / totalPhases) * 100, 100);
+    soloProgressFill.style.width = `${percentage}%`;
+
+    if (phase === 0) {
+        soloProgressText.textContent = 'No phases completed yet';
+    } else if (phase >= totalPhases) {
+        soloProgressText.textContent = 'All phases completed!';
+    } else {
+        soloProgressText.textContent = `Phase ${phase} of ${totalPhases} completed`;
+    }
 }
 
 // main render with real member data from our function
