@@ -27,9 +27,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     const prefs = user.prefs || {};
     const handleInput = document.getElementById('handleInput');
     const emailInput = document.getElementById('emailInput');
+    const avatarPreview = document.getElementById('avatarPreview');
 
     if (handleInput) handleInput.value = prefs.handle || user.name || '';
     if (emailInput) emailInput.value = user.email || '';
+    if (avatarPreview && prefs.avatar) {
+        avatarPreview.src = prefs.avatar;
+    } else if (avatarPreview) {
+        const seed = Math.random().toString(36).substring(2, 10);
+        avatarPreview.src = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${seed}`;
+    }
 
     // hide loader, show content
     if (loader) loader.style.display = 'none';
