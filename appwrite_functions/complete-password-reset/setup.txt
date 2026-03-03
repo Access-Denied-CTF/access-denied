@@ -1,0 +1,7 @@
+Function ID: complete-password-reset
+
+Environment Variables:
+- APPWRITE_API_KEY          → Your Appwrite API key
+
+Permissions:
+- Execute access: Any

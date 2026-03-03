@@ -1,0 +1,12 @@
+Function ID: send-verification-code
+
+Environment Variables:
+- APPWRITE_API_KEY          → Your Appwrite API key (the one you created with all scopes)
+- SMTP_HOST                 → Your SendPulse SMTP server host
+- SMTP_PORT                 → SMTP port (e.g. 587 for TLS)
+- SMTP_USER                 → SMTP login username
+- SMTP_PASS                 → SMTP password
+- SMTP_FROM_EMAIL           → The "from" email address (e.g. noreply@yourdomain.com)
+
+Permissions:
+- Execute access: Any (so the frontend can call it without auth)

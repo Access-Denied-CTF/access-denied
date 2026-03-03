@@ -1,0 +1,67 @@
+// validate-google-auth - checks if google oauth user has the right domain
+// if not, nukes their account. if yes, sets up prefs for first-timers.
+import { Client, Users } from 'node-appwrite';
+
+const ALLOWED_DOMAIN = '@stemassiut.moe.edu.eg';
+
+export default async ({ req, res, log, error }) => {
+    try {
+        const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+        const { userId } = body;
+
+        if (!userId) {
+            return res.json({ ok: false, message: 'Missing user ID.' }, 400);
+        }
+
+        const client = new Client()
+            .setEndpoint(process.env.APPWRITE_FUNCTION_API_ENDPOINT)
+            .setProject(process.env.APPWRITE_FUNCTION_PROJECT_ID)
+            .setKey(process.env.APPWRITE_API_KEY);
+
+        const users = new Users(client);
+
+        // get the user to check their email
+        const user = await users.get(userId);
+
+        if (!user.email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
+            // nope - wrong domain, delete everything
+            log(`Unauthorized Google sign-in attempt: ${user.email} - deleting account`);
+
+            // delete all sessions first
+            await users.deleteSessions(userId);
+            // then delete the user entirely
+            await users.delete(userId);
+
+            return res.json({
+                ok: false,
+                message: `Only ${ALLOWED_DOMAIN} emails are allowed to participate.`
+            });
+        }
+
+        // valid domain - check if this is their first time (no prefs set)
+        const prefs = user.prefs || {};
+
+        if (!prefs.handle) {
+            // first time google login - set up their profile
+            const seed = Math.random().toString(36).substring(2, 10);
+            const avatarUrl = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${seed}`;
+
+            await users.updatePrefs(userId, {
+                handle: user.name || user.email.split('@')[0],
+                avatar: avatarUrl
+            });
+
+            log(`First-time Google user setup: ${user.email} (handle: ${user.name})`);
+        }
+
+        return res.json({
+            ok: true,
+            message: 'Welcome aboard!',
+            firstTime: !prefs.handle
+        });
+
+    } catch (err) {
+        error(`validate-google-auth error: ${err.message}`);
+        return res.json({ ok: false, message: 'Validation failed.' }, 500);
+    }
+};

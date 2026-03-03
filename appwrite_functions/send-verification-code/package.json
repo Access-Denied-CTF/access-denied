@@ -1,0 +1,11 @@
+{
+    "name": "send-verification-code",
+    "version": "1.0.0",
+    "type": "module",
+    "main": "src/main.js",
+    "dependencies": {
+        "node-appwrite": "^13.0.0",
+        "argon2": "^0.40.0",
+        "nodemailer": "^6.9.0"
+    }
+}

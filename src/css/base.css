@@ -1,0 +1,51 @@
+/* basic vars and stuff */
+:root {
+    --bg: #f8f8f8;
+    --red: #da3533;
+    --dark: #4c0900;
+    --grey: #8e8781;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--dark);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* sneaky raccoon steps down the page */
+.footprints-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.footprint {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    fill: var(--grey);
+}
+
+.footprint.visible {
+    opacity: 0.2;
+    transform: scale(1);
+}

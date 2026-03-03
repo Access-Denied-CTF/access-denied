@@ -1,0 +1,7 @@
+Function ID: complete-signup
+
+Environment Variables:
+- APPWRITE_API_KEY          → Your Appwrite API key
+
+Permissions:
+- Execute access: Any (so the frontend can call it without auth)

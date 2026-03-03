@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email - Access Denied? CTF</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Permanent+Marker&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="src/css/base.css">
+    <link rel="stylesheet" href="src/css/nav.css">
+    <link rel="stylesheet" href="src/css/footer.css">
+    <link rel="stylesheet" href="src/css/auth.css">
+    <link rel="stylesheet" href="src/css/toast.css">
+</head>
+
+<body>
+    <!-- same raccoon footprints cuz why not -->
+    <div class="footprints-container" id="footprints"></div>
+
+    <nav class="navbar">
+        <div class="logo-wrapper">
+            <a href="index.html" class="logo-link">
+                <!-- reusing the existing logo -->
+                <img src="Access Denied Logo.svg" alt="Access Denied Logo" class="logo-img">
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                home
+            </a>
+            <a href="index.html" class="nav-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+                    <path d="M12 12v9"></path>
+                    <path d="m8 17 4 4 4-4"></path>
+                </svg>
+                challenges
+            </a>
+            <a href="about.html" class="nav-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 16v-4"></path>
+                    <path d="M12 8h.01"></path>
+                </svg>
+                about
+            </a>
+            <a href="login.html" class="nav-btn active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+                account
+            </a>
+        </div>
+    </nav>
+
+    <main class="auth-section">
+        <div class="auth-card" style="align-items: center;">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 0.5rem;">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <div style="width: 100%;">
+                <h1 class="auth-title">Verify Email</h1>
+                <p class="verify-text">We sent a 6-digit code to your email. Enter it below to verify your access.</p>
+            </div>
+
+            <form class="auth-form" style="width: 100%;">
+                <div class="verify-code-container">
+                    <input type="text" class="verify-code-input" maxlength="1" required autocomplete="off">
+                    <input type="text" class="verify-code-input" maxlength="1" required autocomplete="off">
+                    <input type="text" class="verify-code-input" maxlength="1" required autocomplete="off">
+                    <input type="text" class="verify-code-input" maxlength="1" required autocomplete="off">
+                    <input type="text" class="verify-code-input" maxlength="1" required autocomplete="off">
+                    <input type="text" class="verify-code-input" maxlength="1" required autocomplete="off">
+                </div>
+                <!-- Submit the code -->
+                <button type="submit" class="auth-btn" style="width: 100%;">Verify Code</button>
+            </form>
+
+            <div class="auth-divider">OR</div>
+
+            <!-- Resend code button -->
+            <button class="auth-btn secondary-btn" style="width: 100%;" type="button">
+                Resend Code
+            </button>
+
+            <script>
+                // Auto-advance verification code inputs
+                const inputs = document.querySelectorAll('.verify-code-input');
+
+                inputs.forEach((input, index) => {
+                    input.addEventListener('input', (e) => {
+                        // Allow only numbers
+                        e.target.value = e.target.value.replace(/[^0-9]/g, '');
+
+                        if (e.target.value !== '') {
+                            // Move to next input if there is one
+                            if (index < inputs.length - 1) {
+                                inputs[index + 1].focus();
+                            }
+                        }
+                    });
+
+                    input.addEventListener('keydown', (e) => {
+                        if (e.key === 'Backspace' && e.target.value === '') {
+                            // Move to previous input on backspace if current is empty
+                            if (index > 0) {
+                                inputs[index - 1].focus();
+                            }
+                        }
+                    });
+
+                    // Allow pasting full code
+                    input.addEventListener('paste', (e) => {
+                        e.preventDefault();
+                        const pastedData = e.clipboardData.getData('text').replace(/[^0-9]/g, '').slice(0, 6);
+
+                        pastedData.split('').forEach((char, i) => {
+                            if (i < inputs.length) {
+                                inputs[i].value = char;
+                                if (i < inputs.length - 1) {
+                                    inputs[i + 1].focus();
+                                }
+                            }
+                        });
+                    });
+                });
+            </script>
+
+            <div class="auth-links">
+                Done? <a href="login.html">Log In</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="Access Denied Logo.svg" alt="Access Denied Logo" class="logo-img-small">
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 Access Denied CTF. None of this is real btw.
+            </div>
+            <div class="footer-links">
+                <a href="#">Discord</a>
+                <a href="#">Twitter</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- scripts -->
+    <script type="module" src="src/js/script.js"></script>
+    <script type="module" src="src/js/auth-flow.js"></script>
+</body>
+
+</html>
