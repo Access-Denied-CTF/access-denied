@@ -1,0 +1,7 @@
+Function ID: verify-magic-link
+
+Environment Variables:
+- APPWRITE_API_KEY          → Your Appwrite API key
+
+Permissions:
+- Execute access: Any (unauthenticated users need to verify magic links to get a session)

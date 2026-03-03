@@ -1,5 +1,5 @@
 {
-    "name": "complete-password-reset",
+    "name": "verify-magic-link",
     "version": "1.0.0",
     "type": "module",
     "main": "src/main.js",

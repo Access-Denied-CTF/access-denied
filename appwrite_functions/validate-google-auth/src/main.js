@@ -4,6 +4,15 @@ import { Client, Users } from 'node-appwrite';
 
 const ALLOWED_DOMAIN = '@stemassiut.moe.edu.eg';
 
+// escape html to prevent injection
+function escapeHtml(str) {
+    return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
@@ -43,15 +52,18 @@ export default async ({ req, res, log, error }) => {
 
         if (!prefs.handle) {
             // first time google login - set up their profile
+            // handle is their google name, sanitized for safety
+            const rawName = user.name || user.email.split('@')[0];
+            const handle = escapeHtml(rawName);
             const seed = Math.random().toString(36).substring(2, 10);
             const avatarUrl = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${seed}`;
 
             await users.updatePrefs(userId, {
-                handle: user.name || user.email.split('@')[0],
+                handle: handle,
                 avatar: avatarUrl
             });
 
-            log(`First-time Google user setup: ${user.email} (handle: ${user.name})`);
+            log(`First-time Google user setup: ${user.email} (handle: ${handle})`);
         }
 
         return res.json({

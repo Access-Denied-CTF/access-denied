@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://fra.cloud.appwrite.io; img-src 'self' https://api.dicebear.com data:;">
     <title>Login - Access Denied? CTF</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,21 +69,17 @@
     </nav>
 
     <main class="auth-section">
-        <div class="auth-card">
+        <div class="auth-card" id="loginCard">
             <div>
                 <h1 class="auth-title">Login</h1>
                 <p class="auth-desc">We need to verify your access level.</p>
             </div>
 
-            <!-- login logic handled by auth-flow.js -->
-            <form class="auth-form">
-                <input type="email" class="auth-input" placeholder="user email" required>
+            <!-- magic link form -->
+            <form class="auth-form" id="loginForm">
+                <input type="email" class="auth-input" id="emailInput" placeholder="your email" required>
                 <p class="domain-note">Only <strong>@stemassiut.moe.edu.eg</strong> accounts can participate.</p>
-                <div>
-                    <input type="password" class="auth-input" placeholder="password" required style="width: 100%;">
-                    <a href="forgot-password.html" class="forgot-link">Forgot Password?</a>
-                </div>
-                <button type="submit" class="auth-btn">Authorize</button>
+                <button type="submit" class="auth-btn" id="loginBtn">Send Magic Link</button>
             </form>
 
             <div class="auth-divider">OR</div>
@@ -104,6 +102,19 @@
             <div class="auth-links">
                 Don't have an account? <a href="signup.html">Sign Up</a>
             </div>
+        </div>
+
+        <!-- shown after magic link is sent (hidden by default) -->
+        <div class="auth-card" id="checkEmailCard" style="display: none; align-items: center; text-align: center;">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 0.5rem;">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <h1 class="auth-title">Check Your Email</h1>
+            <p class="auth-desc" id="checkEmailText">We sent a magic link to your email. Click it to log in.</p>
+            <p class="domain-note" style="margin-top: 1rem;">Didn't get it? Check your spam folder or wait a minute and
+                try again.</p>
         </div>
     </main>
 

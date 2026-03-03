@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://fra.cloud.appwrite.io; img-src 'self' https://api.dicebear.com data:;">
     <title>Sign Up - Access Denied? CTF</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,38 +69,18 @@
     </nav>
 
     <main class="auth-section">
-        <div class="auth-card">
+        <div class="auth-card" id="signupCard">
             <div>
                 <h1 class="auth-title">Sign Up</h1>
                 <p class="auth-desc">Create your hacker alias.</p>
             </div>
 
-            <!-- signup logic handled by auth-flow.js -->
+            <!-- signup form - no passwords, just handle + email -->
             <form class="auth-form" id="signupForm">
                 <input type="text" class="auth-input" id="handleInput" placeholder="hacker handle (username)" required>
                 <input type="email" class="auth-input" id="emailInput" placeholder="email address" required>
                 <p class="domain-note">Only <strong>@stemassiut.moe.edu.eg</strong> emails are allowed.</p>
-
-                <div class="password-group">
-                    <input type="password" class="auth-input" id="passwordInput" placeholder="password" required
-                        style="width: 100%;">
-
-                    <div class="strength-meter" id="strengthMeter">
-                        <div class="strength-bars">
-                            <div class="strength-bar" id="bar1"></div>
-                            <div class="strength-bar" id="bar2"></div>
-                            <div class="strength-bar" id="bar3"></div>
-                            <div class="strength-bar" id="bar4"></div>
-                        </div>
-                        <span class="strength-text" id="strengthText">Strength</span>
-                    </div>
-                </div>
-
-                <input type="password" class="auth-input" id="confirmPasswordInput" placeholder="confirm password"
-                    required>
-                <span class="error-text" id="passwordError" style="display: none;">Passwords do not match</span>
-
-                <button type="submit" class="auth-btn" id="submitBtn">Join The System</button>
+                <button type="submit" class="auth-btn" id="signupBtn">Send Magic Link</button>
             </form>
 
             <div class="auth-divider">OR</div>
@@ -122,6 +104,20 @@
                 Already part of the crew? <a href="login.html">Log In</a>
             </div>
         </div>
+
+        <!-- shown after magic link is sent (hidden by default) -->
+        <div class="auth-card" id="checkEmailCard" style="display: none; align-items: center; text-align: center;">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 0.5rem;">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <h1 class="auth-title">Check Your Email</h1>
+            <p class="auth-desc" id="checkEmailText">We sent a magic link to your email. Click it to complete your
+                registration.</p>
+            <p class="domain-note" style="margin-top: 1rem;">Didn't get it? Check your spam folder or wait a minute and
+                try again.</p>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -141,7 +137,6 @@
     </footer>
 
     <!-- scripts -->
-    <script src="src/js/auth.js"></script>
     <script type="module" src="src/js/script.js"></script>
     <script type="module" src="src/js/auth-flow.js"></script>
 </body>

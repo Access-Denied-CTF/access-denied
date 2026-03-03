@@ -1,11 +1,10 @@
-// auth-flow.js - handles all the auth page logic (signup, login, verify, google, forgot password)
+// auth-flow.js - handles all the auth page logic (magic link, google oauth)
+// no passwords here - we're passwordless now baby
 import { account, callFunction } from './appwrite.js';
 import { showToast } from './toast.js';
 import { initNav } from './nav.js';
 
 const ALLOWED_DOMAIN = '@stemassiut.moe.edu.eg';
-const RESEND_COOLDOWN = 60;
-const RESET_COOLDOWN = 60;
 
 // spinner svg for buttons - white for primary, dark for secondary
 function spinnerSvg(dark = false) {
@@ -65,15 +64,72 @@ function detectPage() {
         return;
     }
 
+    // handle magic link callback (token in url)
+    if (params.get('token') && params.get('email')) {
+        handleMagicLinkCallback();
+        return;
+    }
+
     const path = window.location.pathname;
 
     if (path.includes('signup')) initSignup();
-    else if (path.includes('verify')) initVerify();
     else if (path.includes('login')) initLogin();
-    else if (path.includes('forgot-password')) initForgotPassword();
 }
 
-// ============= SIGNUP =============
+// ============= LOGIN (magic link) =============
+function initLogin() {
+    const form = document.getElementById('loginForm');
+    const googleBtn = document.querySelector('.google-btn');
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById('emailInput')?.value?.trim();
+
+        if (!email) {
+            showToast('Please enter your email.', 'error');
+            return;
+        }
+
+        // domain check client-side
+        if (!email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
+            showToast(`Only ${ALLOWED_DOMAIN} emails can log in.`, 'error');
+            return;
+        }
+
+        const btn = document.getElementById('loginBtn');
+        setLoading(btn, true, 'Send Magic Link');
+
+        try {
+            const result = await callFunction('send-magic-link', { email, type: 'login' });
+
+            if (result.ok) {
+                // show the "check your email" card
+                document.getElementById('loginCard').style.display = 'none';
+                const checkCard = document.getElementById('checkEmailCard');
+                checkCard.style.display = '';
+                document.getElementById('checkEmailText').innerHTML =
+                    `We sent a magic link to <strong>${email}</strong>. Click it to log in.`;
+            } else if (result.needsSignup) {
+                showToast('No account found. Redirecting to sign up...', 'error');
+                setTimeout(() => { window.location.href = 'signup.html'; }, 1500);
+            } else {
+                showToast(result.message, 'error');
+                setLoading(btn, false, 'Send Magic Link');
+            }
+        } catch (err) {
+            showToast('Failed to send magic link. Try again.', 'error');
+            setLoading(btn, false, 'Send Magic Link');
+        }
+    });
+
+    if (googleBtn) {
+        googleBtn.addEventListener('click', () => handleGoogleAuth());
+    }
+}
+
+// ============= SIGNUP (magic link + handle) =============
 function initSignup() {
     const form = document.getElementById('signupForm');
     const googleBtn = document.querySelector('.google-btn');
@@ -84,10 +140,8 @@ function initSignup() {
 
         const handle = document.getElementById('handleInput')?.value?.trim();
         const email = document.getElementById('emailInput')?.value?.trim();
-        const password = document.getElementById('passwordInput')?.value;
-        const confirmPassword = document.getElementById('confirmPasswordInput')?.value;
 
-        if (!handle || !email || !password || !confirmPassword) {
+        if (!handle || !email) {
             showToast('Please fill in all fields.', 'error');
             return;
         }
@@ -98,191 +152,64 @@ function initSignup() {
             return;
         }
 
-        if (password !== confirmPassword) {
-            showToast('Passwords do not match.', 'error');
-            return;
-        }
-
-        if (password.length < 8) {
-            showToast('Password must be at least 8 characters.', 'error');
-            return;
-        }
-
-        const btn = form.querySelector('.auth-btn');
-        setLoading(btn, true, 'Join The System');
+        const btn = document.getElementById('signupBtn');
+        setLoading(btn, true, 'Send Magic Link');
 
         try {
-            const result = await callFunction('send-verification-code', { email, handle, password });
+            const result = await callFunction('send-magic-link', { email, handle, type: 'signup' });
 
             if (result.ok) {
-                showToast(result.message, 'success');
-                // store signup data for resend + auto-login
-                sessionStorage.setItem('pendingSignup', JSON.stringify({ email, handle, password }));
-                setTimeout(() => {
-                    window.location.href = `verify.html?email=${encodeURIComponent(email)}`;
-                }, 1200);
-            } else {
-                showToast(result.message, 'error');
-                setLoading(btn, false, 'Join The System');
-            }
-        } catch (err) {
-            showToast('Failed to send verification code. Try again.', 'error');
-            setLoading(btn, false, 'Join The System');
-        }
-    });
-
-    if (googleBtn) {
-        googleBtn.addEventListener('click', () => handleGoogleAuth());
-    }
-}
-
-// ============= VERIFY =============
-function initVerify() {
-    const form = document.querySelector('.auth-form');
-    const resendBtn = document.querySelector('.secondary-btn');
-    if (!form) return;
-
-    const params = new URLSearchParams(window.location.search);
-    const email = params.get('email');
-
-    if (!email) {
-        window.location.href = 'signup.html';
-        return;
-    }
-
-    // update text to show which email
-    const verifyText = document.querySelector('.verify-text');
-    if (verifyText) {
-        verifyText.innerHTML = `We sent a 6-digit code to <strong>${email}</strong>. Enter it below.`;
-    }
-
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        const inputs = document.querySelectorAll('.verify-code-input');
-        const code = Array.from(inputs).map(i => i.value).join('');
-
-        if (code.length !== 6) {
-            showToast('Please enter the full 6-digit code.', 'error');
-            return;
-        }
-
-        const btn = form.querySelector('.auth-btn');
-        setLoading(btn, true, 'Verify Code');
-
-        try {
-            const result = await callFunction('complete-signup', { email, code });
-
-            if (result.ok) {
-                showToast(result.message, 'success');
-
-                // auto-login using stored password
-                const saved = sessionStorage.getItem('pendingSignup');
-                if (saved) {
-                    const { password } = JSON.parse(saved);
-                    try {
-                        await account.createEmailPasswordSession(email, password);
-                        sessionStorage.removeItem('pendingSignup');
-                        setTimeout(() => { window.location.href = 'index.html'; }, 1200);
-                        return;
-                    } catch { /* fall through to login redirect */ }
-                }
-
-                sessionStorage.removeItem('pendingSignup');
+                // show the "check your email" card
+                document.getElementById('signupCard').style.display = 'none';
+                const checkCard = document.getElementById('checkEmailCard');
+                checkCard.style.display = '';
+                document.getElementById('checkEmailText').innerHTML =
+                    `We sent a magic link to <strong>${email}</strong>. Click it to complete your registration.`;
+            } else if (result.alreadyExists) {
+                showToast('Account already exists. Redirecting to login...', 'error');
                 setTimeout(() => { window.location.href = 'login.html'; }, 1500);
             } else {
                 showToast(result.message, 'error');
-                setLoading(btn, false, 'Verify Code');
+                setLoading(btn, false, 'Send Magic Link');
             }
         } catch (err) {
-            showToast('Verification failed. Try again.', 'error');
-            setLoading(btn, false, 'Verify Code');
-        }
-    });
-
-    // resend code with cooldown timer
-    if (resendBtn) {
-        let cooldown = 0;
-        let timer = null;
-
-        function startCooldown() {
-            cooldown = RESEND_COOLDOWN;
-            resendBtn.disabled = true;
-            resendBtn.textContent = `Resend Code (${cooldown}s)`;
-            timer = setInterval(() => {
-                cooldown--;
-                resendBtn.textContent = `Resend Code (${cooldown}s)`;
-                if (cooldown <= 0) {
-                    clearInterval(timer);
-                    resendBtn.disabled = false;
-                    resendBtn.textContent = 'Resend Code';
-                }
-            }, 1000);
-        }
-
-        resendBtn.addEventListener('click', async () => {
-            const saved = sessionStorage.getItem('pendingSignup');
-            if (!saved) {
-                showToast('Session expired. Please sign up again.', 'error');
-                setTimeout(() => { window.location.href = 'signup.html'; }, 1500);
-                return;
-            }
-
-            const { handle, password } = JSON.parse(saved);
-            setLoading(resendBtn, true, 'Resend Code', true);
-
-            try {
-                const result = await callFunction('send-verification-code', { email, handle, password });
-                if (result.ok) {
-                    showToast('New code sent! Check your inbox.', 'success');
-                } else {
-                    showToast(result.message, 'error');
-                }
-            } catch (err) {
-                showToast('Failed to resend code.', 'error');
-            }
-
-            resendBtn.disabled = false;
-            startCooldown();
-        });
-
-        // start initial cooldown since code was just sent
-        startCooldown();
-    }
-}
-
-// ============= LOGIN =============
-function initLogin() {
-    const form = document.querySelector('.auth-form');
-    const googleBtn = document.querySelector('.google-btn');
-    if (!form) return;
-
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        const email = form.querySelector('input[type="email"]')?.value?.trim();
-        const password = form.querySelector('input[type="password"]')?.value;
-
-        if (!email || !password) {
-            showToast('Please fill in all fields.', 'error');
-            return;
-        }
-
-        const btn = form.querySelector('.auth-btn');
-        setLoading(btn, true, 'Authorize');
-
-        try {
-            await account.createEmailPasswordSession(email, password);
-            showToast('Welcome back, hacker!', 'success');
-            setTimeout(() => { window.location.href = 'index.html'; }, 1000);
-        } catch (err) {
-            showToast(err.message || 'Invalid credentials.', 'error');
-            setLoading(btn, false, 'Authorize');
+            showToast('Failed to send magic link. Try again.', 'error');
+            setLoading(btn, false, 'Send Magic Link');
         }
     });
 
     if (googleBtn) {
         googleBtn.addEventListener('click', () => handleGoogleAuth());
+    }
+}
+
+// ============= MAGIC LINK CALLBACK =============
+// user clicked the link in their email, token + email are in the url
+async function handleMagicLinkCallback() {
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+    const email = params.get('email');
+
+    // clean url immediately so token isnt sitting in the address bar
+    window.history.replaceState({}, '', window.location.pathname);
+    showFullscreenLoader();
+
+    try {
+        const result = await callFunction('verify-magic-link', { token, email });
+
+        if (result.ok) {
+            // create session from the token the server gave us
+            await account.createSession(result.userId, result.secret);
+
+            showToast(result.message, 'success');
+            setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+        } else {
+            hideFullscreenLoader();
+            showToast(result.message, 'error');
+        }
+    } catch (err) {
+        hideFullscreenLoader();
+        showToast('Magic link verification failed. Please try again.', 'error');
     }
 }
 
@@ -312,7 +239,6 @@ export async function handleOAuthCallback() {
     const params = new URLSearchParams(window.location.search);
 
     if (params.get('error') === 'oauth') {
-        alert('Google OAuth Error returned from Appwrite :(');
         showToast('Google sign-in was cancelled or failed.', 'error');
         window.history.replaceState({}, '', window.location.pathname);
         return;
@@ -322,21 +248,17 @@ export async function handleOAuthCallback() {
         const userId = params.get('userId');
         const secret = params.get('secret');
 
-        console.log('[OAuth] Google callback detected', { userId: userId ? 'present' : 'missing', secret: secret ? 'present' : 'missing' });
-
         // clean url immediately
         window.history.replaceState({}, '', window.location.pathname);
         showFullscreenLoader();
 
         try {
             if (!userId || !secret) {
-                throw new Error('Missing userId or secret from Appwrite redirect parameters. Reverting to session cookie flow?');
+                throw new Error('Missing OAuth parameters from redirect.');
             }
 
             // create session from the oauth token
-            console.log('[OAuth] Creating session from OAuth token...');
             await account.createSession(userId, secret);
-            console.log('[OAuth] Session created successfully');
 
             // now get the user
             const user = await account.get();
@@ -346,13 +268,12 @@ export async function handleOAuthCallback() {
                 showToast(`Only ${ALLOWED_DOMAIN} emails are allowed.`, 'error');
             }
 
-            // server-side validation
+            // server-side validation (sets handle + avatar for first-timers, nukes wrong domains)
             const result = await callFunction('validate-google-auth', { userId: user.$id });
 
             if (!result.ok) {
                 try { await account.deleteSession('current'); } catch { }
                 hideFullscreenLoader();
-                alert(`Domain Validation Error:\n${result.message}`);
                 showToast(result.message, 'error');
                 return;
             }
@@ -362,154 +283,9 @@ export async function handleOAuthCallback() {
             setTimeout(() => { window.location.href = 'index.html'; }, 1000);
 
         } catch (err) {
-            console.error('[OAuth] Error in handleOAuthCallback:', err);
             try { await account.deleteSession('current'); } catch { }
             hideFullscreenLoader();
-
-            // SHOW THE USER EXACTLY WHAT FAILED
-            alert(`DEBUG INFO:\nError: ${err.message}\n` +
-                `userId present: ${!!userId}\n` +
-                `secret present: ${!!secret}`);
-
             showToast('Google sign-in failed. Please try again.', 'error');
         }
-    }
-}
-
-// ============= FORGOT PASSWORD =============
-function initForgotPassword() {
-    const params = new URLSearchParams(window.location.search);
-    const email = params.get('email');
-    const code = params.get('code');
-
-    if (email && code) {
-        initPasswordResetForm(email, code);
-    } else {
-        initPasswordRequestForm();
-    }
-}
-
-function initPasswordRequestForm() {
-    const form = document.querySelector('.auth-form');
-    if (!form) return;
-
-    let resetCooldown = 0;
-    let resetTimer = null;
-
-    function startResetCooldown(btn) {
-        resetCooldown = RESET_COOLDOWN;
-        btn.disabled = true;
-        btn.textContent = `Send Reset Link (${resetCooldown}s)`;
-        resetTimer = setInterval(() => {
-            resetCooldown--;
-            btn.textContent = `Send Reset Link (${resetCooldown}s)`;
-            if (resetCooldown <= 0) {
-                clearInterval(resetTimer);
-                btn.disabled = false;
-                btn.textContent = 'Send Reset Link';
-            }
-        }, 1000);
-    }
-
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        const input = form.querySelector('.auth-input');
-        const email = input?.value?.trim();
-
-        if (!email) {
-            showToast('Please enter your email.', 'error');
-            return;
-        }
-
-        const btn = form.querySelector('.auth-btn');
-
-        // if already in cooldown, dont fire again
-        if (resetCooldown > 0) return;
-
-        setLoading(btn, true, 'Send Reset Link');
-
-        try {
-            const result = await callFunction('request-password-reset', { email });
-
-            if (result.ok) {
-                showToast(result.message, 'success');
-            } else {
-                showToast(result.message, 'error');
-            }
-            setLoading(btn, false, 'Send Reset Link');
-            startResetCooldown(btn);
-        } catch (err) {
-            showToast('Something went wrong. Try again later.', 'error');
-            setLoading(btn, false, 'Send Reset Link');
-        }
-    });
-}
-
-function initPasswordResetForm(email, code) {
-    const card = document.querySelector('.auth-card');
-    if (!card) return;
-
-    const title = card.querySelector('.auth-title');
-    const desc = card.querySelector('.auth-desc');
-    const form = card.querySelector('.auth-form');
-
-    if (title) title.textContent = 'New Password';
-    if (desc) desc.textContent = 'Choose a strong password for your account.';
-
-    // hide the "Remembered it?" link since we're resetting
-    const authLinks = card.querySelector('.auth-links');
-    if (authLinks) authLinks.style.display = 'none';
-    const divider = card.querySelector('.auth-divider');
-    if (divider) divider.style.display = 'none';
-
-    if (form) {
-        form.innerHTML = `
-            <input type="password" class="auth-input" id="newPasswordInput" placeholder="new password" required>
-            <input type="password" class="auth-input" id="confirmNewPasswordInput" placeholder="confirm new password" required>
-            <button type="submit" class="auth-btn">Reset Password</button>
-        `;
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const newPassword = document.getElementById('newPasswordInput')?.value;
-            const confirmNewPassword = document.getElementById('confirmNewPasswordInput')?.value;
-
-            if (!newPassword || !confirmNewPassword) {
-                showToast('Please fill in both fields.', 'error');
-                return;
-            }
-
-            if (newPassword !== confirmNewPassword) {
-                showToast('Passwords do not match.', 'error');
-                return;
-            }
-
-            if (newPassword.length < 8) {
-                showToast('Password must be at least 8 characters.', 'error');
-                return;
-            }
-
-            const btn = form.querySelector('.auth-btn');
-            setLoading(btn, true, 'Reset Password');
-
-            try {
-                const result = await callFunction('complete-password-reset', {
-                    email, code, newPassword
-                });
-
-                if (result.ok) {
-                    showToast(result.message, 'success');
-                    setTimeout(() => { window.location.href = 'login.html'; }, 1500);
-                } else {
-                    showToast(result.message, 'error');
-                    setLoading(btn, false, 'Reset Password');
-                }
-            } catch (err) {
-                showToast('Reset failed. The link may have expired.', 'error');
-                setLoading(btn, false, 'Reset Password');
-            }
-        });
     }
 }

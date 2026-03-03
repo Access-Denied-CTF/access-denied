@@ -1,0 +1,13 @@
+Function ID: send-magic-link
+
+Environment Variables:
+- APPWRITE_API_KEY          → Your Appwrite API key
+- SMTP_HOST                 → SMTP server hostname
+- SMTP_PORT                 → SMTP port (465 for SSL)
+- SMTP_USER                 → SMTP username
+- SMTP_PASS                 → SMTP password
+- SMTP_FROM_EMAIL           → Sender email address
+- SITE_URL                  → Your site URL (e.g. https://yourdomain.com)
+
+Permissions:
+- Execute access: Any (unauthenticated users need to request magic links)
