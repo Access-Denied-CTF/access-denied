@@ -85,15 +85,15 @@
                 <p><strong>you claim</strong> the ultimate loot&sup2;</p>
             </div>
 
-            <form class="signup-form" onsubmit="event.preventDefault(); alert('Get ready for the CTF!');">
-                <input type="email" placeholder="your email" required>
-                <button type="submit">
+            <form class="signup-form" id="homeSignupForm">
+                <input type="email" placeholder="your email" required id="homeEmailInput">
+                <button type="submit" id="homeSubmitBtn">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
+                        stroke-linecap="round" stroke-linejoin="round" id="homeSubmitIcon">
                         <path d="m22 2-7 20-4-9-9-4Z" />
                         <path d="M22 2 11 13" />
                     </svg>
-                    start hacking
+                    <span id="homeSubmitText">start hacking</span>
                 </button>
             </form>
         </div>
@@ -120,7 +120,7 @@
                         <div class="phase-number">01</div>
                         <h3 class="card-title">The Silent Thief</h3>
                         <p class="card-desc">Access Denied? ... Good thing the window was open.</p>
-                        <a href="#" class="card-action locked-btn">
+                        <a href="javascript:void(0)" class="card-action locked-btn">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round"
                                 style="width: 1em; height: 1em; margin-right: 0.3em; margin-bottom: -0.1em;">
@@ -140,7 +140,7 @@
                         <div class="phase-number">02</div>
                         <h3 class="card-title">The Perfect Imposter</h3>
                         <p class="card-desc">Access Denied? ... But I’m wearing the right colors.</p>
-                        <a href="#" class="card-action locked-btn">
+                        <a href="javascript:void(0)" class="card-action locked-btn">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round"
                                 style="width: 1em; height: 1em; margin-right: 0.3em; margin-bottom: -0.1em;">
@@ -159,7 +159,7 @@
                         <div class="phase-number">03</div>
                         <h3 class="card-title">The Deep Threat</h3>
                         <p class="card-desc">Access Denied? ... Slipping through the pipes.</p>
-                        <a href="#" class="card-action locked-btn">
+                        <a href="javascript:void(0)" class="card-action locked-btn">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round"
                                 style="width: 1em; height: 1em; margin-right: 0.3em; margin-bottom: -0.1em;">
@@ -179,7 +179,7 @@
                         <div class="phase-number">04</div>
                         <h3 class="card-title">The System Ghost</h3>
                         <p class="card-desc">Access Denied? ... I redefine the rules.</p>
-                        <a href="#" class="card-action locked-btn">
+                        <a href="javascript:void(0)" class="card-action locked-btn">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round"
                                 style="width: 1em; height: 1em; margin-right: 0.3em; margin-bottom: -0.1em;">
@@ -246,7 +246,7 @@
                     <p class="card-desc">Submit a functional website project connected to a BaaS for review. If it
                         demonstrates excellence and strong security (zero critical or medium vulnerabilities&sup3;), you
                         will win a <strong>.tech domain for 1 year!</strong></p>
-                    <a href="#" class="card-action locked-btn">
+                    <a href="javascript:void(0)" class="card-action locked-btn">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round"
                             style="width: 1em; height: 1em; margin-right: 0.3em; margin-bottom: -0.1em;">

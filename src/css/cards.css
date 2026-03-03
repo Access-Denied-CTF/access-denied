@@ -234,9 +234,31 @@
 
 .locked-btn {
     opacity: 0.6;
-    filter: grayscale(0.8) blur(0.5px);
-    pointer-events: none;
+    filter: grayscale(0.8);
     cursor: not-allowed;
+    position: relative;
+}
+
+/* custom tooltip for locked challenges */
+.locked-btn:hover::after {
+    /* casual high schooler english per request lol */
+    content: "Hold up! The CTF hasn't started yet 🛑";
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark, #4c0900);
+    color: white;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 1;
+    pointer-events: none;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    border: 2px solid white;
 }
 
 .card-img {

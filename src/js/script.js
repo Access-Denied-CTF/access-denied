@@ -1,4 +1,6 @@
-document.addEventListener('DOMContentLoaded', () => {
+import { account } from './appwrite.js';
+
+document.addEventListener('DOMContentLoaded', async () => {
     const footprintsContainer = document.getElementById('footprints');
 
     const pawSvg = `
@@ -100,5 +102,42 @@ document.addEventListener('DOMContentLoaded', () => {
             const gap = parseInt(style.getPropertyValue('gap')) || 0;
             scrollContainer.scrollBy({ left: -(cardWidth + gap), behavior: 'smooth' });
         });
+    }
+
+    // index page auth logic - check if logged in
+    const homeForm = document.getElementById('homeSignupForm');
+    const homeEmail = document.getElementById('homeEmailInput');
+    const homeSubmitBtn = document.getElementById('homeSubmitBtn');
+    const homeSubmitText = document.getElementById('homeSubmitText');
+
+    if (homeForm && homeEmail && homeSubmitBtn) {
+        try {
+            const user = await account.get();
+            // user is logged in
+            homeEmail.value = user.email;
+            homeEmail.disabled = true;
+            homeEmail.style.opacity = '0.7';
+            homeEmail.style.cursor = 'not-allowed';
+
+            if (homeSubmitText) {
+                homeSubmitText.textContent = "We'll notify you when it starts";
+                homeSubmitText.style.fontSize = "0.95rem";
+            }
+
+            // visually disable the button but don't grey it out completely
+            homeSubmitBtn.style.pointerEvents = 'none';
+            homeSubmitBtn.style.opacity = '0.9';
+
+            homeForm.onsubmit = (e) => {
+                e.preventDefault();
+            };
+        } catch (err) {
+            // user not logged in, proceed normally
+            homeForm.onsubmit = (e) => {
+                e.preventDefault();
+                const email = encodeURIComponent(homeEmail.value.trim());
+                window.location.href = `signup.html?email=${email}`;
+            };
+        }
     }
 });

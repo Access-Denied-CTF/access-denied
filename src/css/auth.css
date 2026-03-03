@@ -229,9 +229,10 @@
 }
 
 .secondary-btn:hover {
-    background-color: #f1f1f1;
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0px rgba(76, 9, 0, 0.2);
+    background-color: var(--dark);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 0 var(--red);
 }
 
 /* Password Strength Meter */

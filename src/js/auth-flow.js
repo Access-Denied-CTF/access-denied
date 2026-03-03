@@ -135,6 +135,15 @@ function initSignup() {
     const googleBtn = document.querySelector('.google-btn');
     if (!form) return;
 
+    // pre-fill email if passed from index page
+    const urlParams = new URLSearchParams(window.location.search);
+    const emailParam = urlParams.get('email');
+    const emailInput = document.getElementById('emailInput');
+
+    if (emailParam && emailInput) {
+        emailInput.value = emailParam; // URLSearchParams auto decodes
+    }
+
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
