@@ -85,12 +85,14 @@ async function checkInviteLink() {
                     setLoader(true);
                     await fetchAndRenderTeam();
                 } else {
+                    modal.close();
+                    window.history.replaceState({}, document.title, window.location.pathname);
                     showToast(res.message || 'Failed to join team.', 'error');
-                    modal.setLoading(false);
                 }
             } catch (err) {
+                modal.close();
+                window.history.replaceState({}, document.title, window.location.pathname);
                 showToast(err.message, 'error');
-                modal.setLoading(false);
             }
         },
         // on decline
