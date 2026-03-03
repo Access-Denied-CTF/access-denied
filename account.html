@@ -90,9 +90,12 @@
                 <form class="account-form" id="profileForm">
                     <div class="profile-top-section">
                         <div class="avatar-section">
-                            <div class="avatar-wrapper">
+                            <div class="avatar-wrapper" id="avatarWrapper">
                                 <img alt="Hacker Avatar" class="avatar-img" id="avatarPreview">
+                                <div class="avatar-overlay" id="avatarOverlay">CHANGE</div>
                             </div>
+                            <input type="file" id="avatarUpload" accept="image/jpeg, image/png, image/gif"
+                                style="display: none;">
                         </div>
 
                         <div class="profile-inputs">
@@ -109,13 +112,18 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="auth-btn" id="saveProfileBtn" style="margin-top: 1rem;">Save
+                    <button type="submit" class="auth-btn" id="saveProfileBtn"
+                        style="margin-top: 1rem; opacity: 0.5; cursor: not-allowed;" disabled>Save
                         Profile</button>
                 </form>
             </div>
 
-            <!-- logout -->
-            <div class="logout-wrapper">
+            <!-- random avatar & logout -->
+            <div class="logout-wrapper" style="display: flex; flex-direction: column; gap: 1rem;">
+                <button type="button" class="auth-btn" id="randomAvatarBtn"
+                    style="width: 100%; text-transform: uppercase; font-weight: 900; padding: 1.5rem; font-size: 1.3rem; background-color: var(--dark);">
+                    Generate Random Avatar
+                </button>
                 <button type="button" class="auth-btn secondary-btn" id="logoutBtn"
                     style="width: 100%; text-transform: uppercase; font-weight: 900; padding: 1.5rem; font-size: 1.3rem;">
                     Log Out
