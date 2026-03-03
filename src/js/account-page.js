@@ -1,22 +1,12 @@
-// account-page.js - handles account page logic (profile update, logout, avatar upload)
+// account-page.js - handles account page logic (profile update, logout, random avatar)
 import { account, callFunction } from './appwrite.js';
 import { showToast } from './toast.js';
 import { initNav } from './nav.js';
 
-// spinner svg for inside buttons
-function spinnerSvg() {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
+// spinner svg for inside buttons and avatar overlay
+function spinnerSvg(size = 22, color = "white") {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
 }
-
-const MAX_IMAGE_SIZE_MB = 10;
-
-// helper to convert file to base64
-const toBase64 = file => new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = error => reject(error);
-});
 
 document.addEventListener('DOMContentLoaded', async () => {
     initNav();
@@ -38,7 +28,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     let originalAvatar = '';
     let currentHandle = '';
     let currentAvatar = '';
-    let selectedAvatarFile = null;
     let isRandomRequested = false;
 
     // populate profile form
@@ -95,69 +84,56 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    // avatar upload logic
+    // random avatar setup
     const avatarWrapper = document.getElementById('avatarWrapper');
-    const avatarUpload = document.getElementById('avatarUpload');
     const randomAvatarBtn = document.getElementById('randomAvatarBtn');
 
-    if (avatarWrapper && avatarUpload) {
-        avatarWrapper.addEventListener('click', () => {
-            avatarUpload.click();
-        });
+    // dynamically add the avatar loader overlay to HTML
+    let avatarLoaderOverlay = null;
+    if (avatarWrapper) {
+        avatarLoaderOverlay = document.createElement('div');
+        avatarLoaderOverlay.style.position = 'absolute';
+        avatarLoaderOverlay.style.top = '0';
+        avatarLoaderOverlay.style.left = '0';
+        avatarLoaderOverlay.style.width = '100%';
+        avatarLoaderOverlay.style.height = '100%';
+        avatarLoaderOverlay.style.backgroundColor = 'rgba(0, 0, 0, 0.6)';
+        avatarLoaderOverlay.style.display = 'flex';
+        avatarLoaderOverlay.style.alignItems = 'center';
+        avatarLoaderOverlay.style.justifyContent = 'center';
+        avatarLoaderOverlay.style.opacity = '0';
+        avatarLoaderOverlay.style.transition = 'opacity 0.2s ease';
+        avatarLoaderOverlay.style.pointerEvents = 'none'; // doesn't block clicks
 
-        avatarUpload.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
+        avatarLoaderOverlay.innerHTML = spinnerSvg(36, "white");
+        avatarWrapper.appendChild(avatarLoaderOverlay);
+    }
 
-            // check type
-            const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/jpg', 'image/webp'];
-            if (!allowedTypes.includes(file.type)) {
-                showToast('Only JPG, PNG, GIF, and WEBP allowed.', 'error');
-                avatarUpload.value = '';
-                return;
-            }
-
-            // check size 
-            if (file.size > MAX_IMAGE_SIZE_MB * 1024 * 1024) {
-                showToast(`Image too large. Max ${MAX_IMAGE_SIZE_MB}MB.`, 'error');
-                avatarUpload.value = '';
-                return;
-            }
-
-            selectedAvatarFile = file;
-            isRandomRequested = false;
-            currentAvatar = URL.createObjectURL(file);
-            avatarPreview.src = currentAvatar;
-            checkChanges();
-        });
+    function toggleAvatarSpinner(show) {
+        if (avatarLoaderOverlay) {
+            avatarLoaderOverlay.style.opacity = show ? '1' : '0';
+        }
     }
 
     if (randomAvatarBtn) {
         randomAvatarBtn.addEventListener('click', () => {
             const seed = Math.random().toString(36).substring(2, 10);
-            selectedAvatarFile = null;
 
-            const avatarOverlay = document.getElementById('avatarOverlay');
-            if (avatarOverlay) {
-                avatarOverlay.innerHTML = spinnerSvg();
-                avatarOverlay.style.opacity = '1';
-            }
+            toggleAvatarSpinner(true);
 
-            // tiny artificial delay just to show the spinner briefly like it's "generating"
+            // tiny artificial delay to act like it's "generating"
             setTimeout(() => {
                 isRandomRequested = true;
                 currentAvatar = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${seed}`;
+
+                // wait for image to load before removing spinner if we can, or just remove and let it load natively
+                avatarPreview.onload = () => {
+                    toggleAvatarSpinner(false);
+                    checkChanges();
+                };
                 avatarPreview.src = currentAvatar;
 
-                if (avatarUpload) avatarUpload.value = '';
-
-                if (avatarOverlay) {
-                    avatarOverlay.innerHTML = 'CHANGE';
-                    avatarOverlay.style.opacity = '';
-                }
-
-                checkChanges();
-            }, 400);
+            }, 300);
         });
     }
 
@@ -180,27 +156,19 @@ document.addEventListener('DOMContentLoaded', async () => {
             saveBtn.style.cursor = 'not-allowed';
 
             try {
-                // prepare payload for our new backend function
+                // Show spinner on avatar
+                toggleAvatarSpinner(true);
+
+                // prepare payload for our backend function
                 const payload = {
                     userId: user.$id,
                     handle: currentHandle,
                     isRandomAvatar: isRandomRequested
                 };
 
-                // if user uploaded a real file, convert to base64
-                if (selectedAvatarFile) {
-                    payload.avatarBase64 = await toBase64(selectedAvatarFile);
-                    payload.mimeType = selectedAvatarFile.type;
-                } else if (isRandomRequested) {
+                if (isRandomRequested) {
                     // Send the dicebear URL we currently preview as the avatar "base64"
                     payload.avatarBase64 = currentAvatar;
-                }
-
-                // Show spinner on avatar
-                const avatarOverlay = document.getElementById('avatarOverlay');
-                if (avatarOverlay) {
-                    avatarOverlay.innerHTML = spinnerSvg();
-                    avatarOverlay.style.opacity = '1';
                 }
 
                 // call our secure backend function
@@ -216,10 +184,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 originalHandle = result.handle;
                 originalAvatar = result.avatar;
                 currentAvatar = result.avatar;
-                selectedAvatarFile = null;
                 isRandomRequested = false;
 
-                // update image src in case the backend gave us the definitive URL
                 if (avatarPreview) {
                     avatarPreview.src = currentAvatar;
                 }
@@ -231,16 +197,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // button reverts to active state to let them try again
                 saveBtn.disabled = false;
                 saveBtn.style.cursor = 'pointer';
+            } finally {
+                toggleAvatarSpinner(false);
+                saveBtn.textContent = originalText;
             }
-
-            // Restore overlay
-            const avatarOverlay = document.getElementById('avatarOverlay');
-            if (avatarOverlay) {
-                avatarOverlay.innerHTML = 'CHANGE';
-                avatarOverlay.style.opacity = '';
-            }
-
-            saveBtn.textContent = originalText;
         });
     }
 

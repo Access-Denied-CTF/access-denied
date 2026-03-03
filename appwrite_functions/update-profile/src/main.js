@@ -1,9 +1,4 @@
-import { Client, Users, Storage, ID } from 'node-appwrite';
-import { InputFile } from 'node-appwrite/file';
-
-const BUCKET_ID = 'avatars';
-const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-const MAX_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
+import { Client, Users } from 'node-appwrite';
 
 export default async ({ req, res, log, error }) => {
     try {
@@ -20,7 +15,6 @@ export default async ({ req, res, log, error }) => {
             .setKey(process.env.APPWRITE_API_KEY);
 
         const users = new Users(client);
-        const storage = new Storage(client);
 
         // get current user to check auth and existing prefs
         let user;
@@ -37,43 +31,12 @@ export default async ({ req, res, log, error }) => {
             // avatarBase64 will actually just contain the dicebear URL in this case.
             finalAvatarUrl = avatarBase64;
             log(`Saved random dicebear avatar for ${userId}`);
-        } else if (avatarBase64 && mimeType) {
-            // Convert base64 to buffer
-            const base64Data = avatarBase64.replace(/^data:image\/\w+;base64,/, "");
-            const buffer = Buffer.from(base64Data, 'base64');
-
-            // Validate type
-            if (!ALLOWED_MIME_TYPES.includes(mimeType)) {
-                return res.json({ ok: false, message: 'Invalid image format. Only JPG, PNG, GIF, WEBP allowed.' }, 400);
-            }
-
-            // Validate size
-            if (buffer.length > MAX_SIZE_BYTES) {
-                return res.json({ ok: false, message: 'Image too large. Maximum size is 10MB.' }, 400);
-            }
-
-            try {
-                // Upload to storage bucket as admin
-                const ext = mimeType.split('/')[1] === 'jpeg' ? 'jpg' : mimeType.split('/')[1];
-                const file = InputFile.fromBuffer(buffer, `avatar_${userId}_${Date.now()}.${ext}`);
-                const uploadedFile = await storage.createFile(BUCKET_ID, ID.unique(), file);
-
-                // Construct the view URL
-                const endpoint = process.env.APPWRITE_FUNCTION_API_ENDPOINT || 'https://fra.cloud.appwrite.io/v1';
-                const projectId = process.env.APPWRITE_FUNCTION_PROJECT_ID || 'access-denied-competition';
-
-                finalAvatarUrl = `${endpoint}/storage/buckets/${BUCKET_ID}/files/${uploadedFile.$id}/view?project=${projectId}`;
-                log(`Uploaded new avatar for ${userId}: ${uploadedFile.$id}`);
-            } catch (storageErr) {
-                error(`Storage upload failed: ${storageErr.message}`);
-                return res.json({ ok: false, message: 'Failed to save uploaded image.' }, 500);
-            }
         }
 
         // Update user name if handle changed
-        const newHandle = handle || user.name;
+        const newHandle = handle || user.name || 'Hacker';
         if (newHandle !== user.name) {
-            await users.updateName(newHandle);
+            await users.updateName(userId, newHandle);
         }
 
         // Update preferences
