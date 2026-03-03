@@ -12,40 +12,33 @@ const functions = new Functions(client);
 const POLL_INTERVAL = 1500;
 const MAX_POLLS = 40; // 60s max wait
 
-// helper to call appwrite functions using async execution + polling
-// avoids the 30s sync timeout that kills slow functions
+// helper to call appwrite functions synchronously
 export async function callFunction(functionId, data = {}) {
-    // fire the function asynchronously
     const execution = await functions.createExecution(
         functionId,
         JSON.stringify(data),
-        true  // async - wont block, returns immediately
+        false // strictly false (sync) to get the responseBody back
     );
 
-    // poll until done
-    return pollExecution(functionId, execution.$id);
-}
-
-async function pollExecution(functionId, executionId) {
-    for (let i = 0; i < MAX_POLLS; i++) {
-        const result = await functions.getExecution(functionId, executionId);
-
-        if (result.status === 'completed') {
-            if (result.responseBody) {
-                return JSON.parse(result.responseBody);
-            }
-            throw new Error('Function returned no response');
+    if (execution.status === 'completed') {
+        if (execution.responseBody) {
+            return JSON.parse(execution.responseBody);
         }
-
-        if (result.status === 'failed') {
-            throw new Error('Function execution failed');
-        }
-
-        // still running, wait before next check
-        await new Promise(r => setTimeout(r, POLL_INTERVAL));
+        return { ok: true };
     }
 
-    throw new Error('Function timed out');
+    if (execution.status === 'failed') {
+        // try to parse the error from stderr if available
+        let errMsg = 'Function execution failed';
+        if (execution.responseBody && execution.responseBody.includes('message')) {
+            try {
+                errMsg = JSON.parse(execution.responseBody).message || errMsg;
+            } catch { }
+        }
+        throw new Error(errMsg);
+    }
+
+    throw new Error(`Unexpected execution status: ${execution.status}`);
 }
 
 export { client, account };
