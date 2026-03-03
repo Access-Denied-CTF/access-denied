@@ -312,7 +312,7 @@ export async function handleOAuthCallback() {
     const params = new URLSearchParams(window.location.search);
 
     if (params.get('error') === 'oauth') {
-        console.warn('[OAuth] Callback returned with error=oauth (cancelled or failed)');
+        alert('Google OAuth Error returned from Appwrite :(');
         showToast('Google sign-in was cancelled or failed.', 'error');
         window.history.replaceState({}, '', window.location.pathname);
         return;
@@ -324,56 +324,53 @@ export async function handleOAuthCallback() {
 
         console.log('[OAuth] Google callback detected', { userId: userId ? 'present' : 'missing', secret: secret ? 'present' : 'missing' });
 
-        // clean url immediately (remove tokens from address bar for security)
+        // clean url immediately
         window.history.replaceState({}, '', window.location.pathname);
-
-        // show fullscreen loader while we validate
         showFullscreenLoader();
 
         try {
-            // create session from the oauth token
-            if (userId && secret) {
-                console.log('[OAuth] Creating session from OAuth token...');
-                await account.createSession(userId, secret);
-                console.log('[OAuth] Session created successfully');
+            if (!userId || !secret) {
+                throw new Error('Missing userId or secret from Appwrite redirect parameters. Reverting to session cookie flow?');
             }
+
+            // create session from the oauth token
+            console.log('[OAuth] Creating session from OAuth token...');
+            await account.createSession(userId, secret);
+            console.log('[OAuth] Session created successfully');
 
             // now get the user
             const user = await account.get();
-            console.log('[OAuth] Got user:', { id: user.$id, email: user.email, name: user.name });
 
-            // client-side domain check (fast feedback)
+            // client-side domain check
             if (!user.email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
-                console.warn(`[OAuth] Domain check failed: ${user.email} not in ${ALLOWED_DOMAIN}`);
                 showToast(`Only ${ALLOWED_DOMAIN} emails are allowed.`, 'error');
             }
 
-            // server-side validation (the real enforcement)
-            console.log(`[OAuth] Calling validate-google-auth for userId: ${user.$id}`);
+            // server-side validation
             const result = await callFunction('validate-google-auth', { userId: user.$id });
-            console.log('[OAuth] validate-google-auth result:', result);
 
             if (!result.ok) {
-                // domain wrong - account already deleted server-side
                 try { await account.deleteSession('current'); } catch { }
                 hideFullscreenLoader();
+                alert(`Domain Validation Error:\n${result.message}`);
                 showToast(result.message, 'error');
                 return;
             }
 
-            // valid! redirect to home
+            // valid!
             showToast(result.message, 'success');
             setTimeout(() => { window.location.href = 'index.html'; }, 1000);
 
         } catch (err) {
-            console.error('[OAuth] Error in handleOAuthCallback:', {
-                message: err.message,
-                code: err.code,
-                type: err.type,
-                full: err
-            });
+            console.error('[OAuth] Error in handleOAuthCallback:', err);
             try { await account.deleteSession('current'); } catch { }
             hideFullscreenLoader();
+
+            // SHOW THE USER EXACTLY WHAT FAILED
+            alert(`DEBUG INFO:\nError: ${err.message}\n` +
+                `userId present: ${!!userId}\n` +
+                `secret present: ${!!secret}`);
+
             showToast('Google sign-in failed. Please try again.', 'error');
         }
     }
