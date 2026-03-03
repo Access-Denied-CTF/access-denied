@@ -93,10 +93,19 @@
     text-transform: uppercase;
 }
 
-.auth-btn:hover {
+.auth-btn:hover:not(:disabled) {
     background-color: var(--dark);
     transform: translateY(-4px);
     box-shadow: 0 6px 0 var(--red);
+}
+
+.auth-btn:disabled {
+    background-color: var(--grey);
+    border-color: var(--grey);
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
 }
 
 /* google btn lol */
