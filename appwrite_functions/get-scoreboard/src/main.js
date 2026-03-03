@@ -1,5 +1,6 @@
 // get-scoreboard - returns top 10 competitors + the calling user's rank
 // sorted by max_phase DESC then updated_at ASC (earlier finish = higher rank)
+// optimized: caches memberships, parallel user fetches, zero duplicate calls
 import { Client, Databases, Users, Teams, Query } from 'node-appwrite';
 
 const DB_ID = 'fair';
@@ -15,56 +16,129 @@ export default async ({ req, res, log, error }) => {
 
         const databases = new Databases(client);
         const users = new Users(client);
-        const teams = new Teams(client);
+        const teamsApi = new Teams(client);
 
-        // grab calling user's id (might be null for unauthenticated visitors)
         const userId = req.headers['x-appwrite-user-id'] || null;
 
-        // fetch ALL progress records sorted by phase desc, then time asc
-        // this gives us the ranking: highest phase first, earliest finisher first
+        // 1. single query to get all progress records
         const allProgress = await databases.listDocuments(DB_ID, PROGRESS_COLLECTION, [
             Query.orderDesc('max_phase'),
             Query.orderAsc('updated_at'),
-            Query.limit(100) // cap at 100 to not overload
+            Query.limit(100)
         ]);
 
         const entries = allProgress.documents;
+        const teamEntries = entries.filter(d => d.entity_type === 'team');
+        const userEntries = entries.filter(d => d.entity_type === 'user');
 
-        // enrich each entry with display info (name, avatar)
-        const enriched = [];
-        for (const doc of entries) {
-            const info = await getEntityInfo(doc, users, teams, log);
-            enriched.push({
-                rank: 0, // set below
-                entity_id: doc.entity_id,
-                entity_type: doc.entity_type,
-                name: info.name,
-                avatars: info.avatars,
-                max_phase: doc.max_phase,
-                updated_at: doc.updated_at
-            });
+        // 2. fetch ALL team memberships in parallel (one call per team, all at once)
+        //    cache: teamId -> { team, memberships, memberProfiles }
+        const teamCache = {};
+        await Promise.all(teamEntries.map(async (doc) => {
+            try {
+                const [team, membershipsRes] = await Promise.all([
+                    teamsApi.get(doc.entity_id),
+                    teamsApi.listMemberships(doc.entity_id)
+                ]);
+                teamCache[doc.entity_id] = {
+                    team,
+                    memberships: membershipsRes.memberships,
+                    memberUserIds: membershipsRes.memberships.map(m => m.userId)
+                };
+            } catch (e) {
+                log(`Could not fetch team ${doc.entity_id}: ${e.message}`);
+                teamCache[doc.entity_id] = { team: null, memberships: [], memberUserIds: [] };
+            }
+        }));
+
+        // 3. build set of all users who are in a team (for filtering solo entries)
+        const usersInTeams = new Set();
+        for (const tc of Object.values(teamCache)) {
+            tc.memberUserIds.forEach(uid => usersInTeams.add(uid));
         }
 
-        // assign ranks (1-indexed)
+        // 4. collect all unique userIds we need to fetch (team members + solo users not in teams)
+        const neededUserIds = new Set();
+        for (const tc of Object.values(teamCache)) {
+            tc.memberUserIds.forEach(uid => neededUserIds.add(uid));
+        }
+        for (const doc of userEntries) {
+            if (!usersInTeams.has(doc.entity_id)) {
+                neededUserIds.add(doc.entity_id);
+            }
+        }
+
+        // 5. fetch ALL user profiles in one parallel batch
+        const userProfileCache = {};
+        await Promise.all([...neededUserIds].map(async (uid) => {
+            try {
+                const user = await users.get(uid);
+                userProfileCache[uid] = {
+                    name: user.prefs?.handle || user.name || 'Unknown Hacker',
+                    avatar: user.prefs?.avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${uid}`
+                };
+            } catch (e) {
+                userProfileCache[uid] = {
+                    name: 'Unknown Hacker',
+                    avatar: `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${uid}`
+                };
+            }
+        }));
+
+        // 6. build enriched list (everything is cached, zero extra API calls)
+        const enriched = [];
+        for (const doc of entries) {
+            if (doc.entity_type === 'user' && usersInTeams.has(doc.entity_id)) {
+                continue; // skip solo entries for users in teams
+            }
+
+            if (doc.entity_type === 'team') {
+                const tc = teamCache[doc.entity_id];
+                const avatars = tc.memberUserIds.map(uid => userProfileCache[uid]?.avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${uid}`);
+
+                enriched.push({
+                    rank: 0,
+                    entity_id: doc.entity_id,
+                    entity_type: 'team',
+                    name: tc.team?.name || 'Unknown Team',
+                    avatars: avatars.length > 0 ? avatars : [`https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${doc.entity_id}`],
+                    max_phase: doc.max_phase,
+                    updated_at: doc.updated_at
+                });
+            } else {
+                const profile = userProfileCache[doc.entity_id];
+                enriched.push({
+                    rank: 0,
+                    entity_id: doc.entity_id,
+                    entity_type: 'user',
+                    name: profile?.name || 'Unknown Hacker',
+                    avatars: [profile?.avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${doc.entity_id}`],
+                    max_phase: doc.max_phase,
+                    updated_at: doc.updated_at
+                });
+            }
+        }
+
+        // assign ranks
         enriched.forEach((entry, i) => { entry.rank = i + 1; });
 
-        // top 10
         const top10 = enriched.slice(0, TOP_COUNT);
 
-        // find the calling user's rank
+        // find calling user's rank
         let myRank = null;
         if (userId) {
-            // first check if user is in a team
             let myEntityId = userId;
             let myEntityType = 'user';
-            try {
-                const memberships = await users.listMemberships(userId);
-                if (memberships.total > 0) {
-                    myEntityId = memberships.memberships[0].teamId;
-                    myEntityType = 'team';
+
+            // check from our cache if they're in a team (no extra API call!)
+            if (usersInTeams.has(userId)) {
+                for (const [teamId, tc] of Object.entries(teamCache)) {
+                    if (tc.memberUserIds.includes(userId)) {
+                        myEntityId = teamId;
+                        myEntityType = 'team';
+                        break;
+                    }
                 }
-            } catch (e) {
-                log(`Could not check memberships for user rank: ${e.message}`);
             }
 
             const myEntry = enriched.find(e =>
@@ -81,14 +155,15 @@ export default async ({ req, res, log, error }) => {
                     entity_type: myEntry.entity_type
                 };
             }
-            // if not found, they havent completed any phase = N/A
         }
+
+        log(`Scoreboard: ${enriched.length} entries, ${Object.keys(teamCache).length} teams, ${Object.keys(userProfileCache).length} user profiles cached`);
 
         return res.json({
             ok: true,
             top10: top10,
-            myRank: myRank, // null means N/A (havent completed any phase)
-            totalParticipants: entries.length
+            myRank: myRank,
+            totalParticipants: enriched.length
         });
 
     } catch (err) {
@@ -96,42 +171,3 @@ export default async ({ req, res, log, error }) => {
         return res.json({ ok: false, message: 'Server error. ' + err.message }, 500);
     }
 };
-
-// fetches display name and avatars for a user or team entity
-async function getEntityInfo(doc, users, teams, log) {
-    try {
-        if (doc.entity_type === 'team') {
-            // get team name + ALL member avatars for the stacked display
-            const team = await teams.get(doc.entity_id);
-            const memberships = await teams.listMemberships(doc.entity_id);
-
-            const avatars = [];
-            for (const m of memberships.memberships) {
-                try {
-                    const memberUser = await users.get(m.userId);
-                    avatars.push(memberUser.prefs?.avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${m.userId}`);
-                } catch (e) {
-                    avatars.push(`https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${m.userId}`);
-                }
-            }
-
-            return {
-                name: team.name,
-                avatars: avatars.length > 0 ? avatars : [`https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${doc.entity_id}`]
-            };
-        } else {
-            // individual user - single avatar in array
-            const user = await users.get(doc.entity_id);
-            return {
-                name: user.prefs?.handle || user.name || 'Unknown Hacker',
-                avatars: [user.prefs?.avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${doc.entity_id}`]
-            };
-        }
-    } catch (e) {
-        log(`Could not fetch entity info for ${doc.entity_type} ${doc.entity_id}: ${e.message}`);
-        return {
-            name: doc.entity_type === 'team' ? 'Unknown Team' : 'Unknown Hacker',
-            avatars: [`https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${doc.entity_id}`]
-        };
-    }
-}
