@@ -136,13 +136,28 @@ document.addEventListener('DOMContentLoaded', async () => {
         randomAvatarBtn.addEventListener('click', () => {
             const seed = Math.random().toString(36).substring(2, 10);
             selectedAvatarFile = null;
-            isRandomRequested = true;
-            currentAvatar = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${seed}`;
-            avatarPreview.src = currentAvatar;
 
-            if (avatarUpload) avatarUpload.value = '';
+            const avatarOverlay = document.getElementById('avatarOverlay');
+            if (avatarOverlay) {
+                avatarOverlay.innerHTML = spinnerSvg();
+                avatarOverlay.style.opacity = '1';
+            }
 
-            checkChanges();
+            // tiny artificial delay just to show the spinner briefly like it's "generating"
+            setTimeout(() => {
+                isRandomRequested = true;
+                currentAvatar = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${seed}`;
+                avatarPreview.src = currentAvatar;
+
+                if (avatarUpload) avatarUpload.value = '';
+
+                if (avatarOverlay) {
+                    avatarOverlay.innerHTML = 'CHANGE';
+                    avatarOverlay.style.opacity = '';
+                }
+
+                checkChanges();
+            }, 400);
         });
     }
 
@@ -176,6 +191,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (selectedAvatarFile) {
                     payload.avatarBase64 = await toBase64(selectedAvatarFile);
                     payload.mimeType = selectedAvatarFile.type;
+                } else if (isRandomRequested) {
+                    // Send the dicebear URL we currently preview as the avatar "base64"
+                    payload.avatarBase64 = currentAvatar;
+                }
+
+                // Show spinner on avatar
+                const avatarOverlay = document.getElementById('avatarOverlay');
+                if (avatarOverlay) {
+                    avatarOverlay.innerHTML = spinnerSvg();
+                    avatarOverlay.style.opacity = '1';
                 }
 
                 // call our secure backend function
@@ -206,6 +231,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // button reverts to active state to let them try again
                 saveBtn.disabled = false;
                 saveBtn.style.cursor = 'pointer';
+            }
+
+            // Restore overlay
+            const avatarOverlay = document.getElementById('avatarOverlay');
+            if (avatarOverlay) {
+                avatarOverlay.innerHTML = 'CHANGE';
+                avatarOverlay.style.opacity = '';
             }
 
             saveBtn.textContent = originalText;

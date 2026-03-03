@@ -1,4 +1,5 @@
-import { Client, Users, Storage, ID, InputFile } from 'node-appwrite';
+import { Client, Users, Storage, ID } from 'node-appwrite';
+import { InputFile } from 'node-appwrite/file';
 
 const BUCKET_ID = 'avatars';
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
@@ -32,11 +33,10 @@ export default async ({ req, res, log, error }) => {
         let finalAvatarUrl = user.prefs?.avatar || '';
 
         // Handle avatar update
-        if (isRandomAvatar) {
-            // Re-roll a dicebear avatar
-            const seed = Math.random().toString(36).substring(2, 10);
-            finalAvatarUrl = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${seed}`;
-            log(`Generated random dicebear avatar for ${userId}`);
+        if (isRandomAvatar && avatarBase64) {
+            // avatarBase64 will actually just contain the dicebear URL in this case.
+            finalAvatarUrl = avatarBase64;
+            log(`Saved random dicebear avatar for ${userId}`);
         } else if (avatarBase64 && mimeType) {
             // Convert base64 to buffer
             const base64Data = avatarBase64.replace(/^data:image\/\w+;base64,/, "");
