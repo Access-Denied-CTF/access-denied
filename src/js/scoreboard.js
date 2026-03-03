@@ -3,11 +3,6 @@ import { callFunction } from './appwrite.js';
 import { initNav } from './nav.js';
 import { showToast } from './toast.js';
 
-// spinner html for loading state
-function spinnerSvg(size = 40) {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
-}
-
 // turns a timestamp into a readable date
 function formatTime(timestamp) {
     if (!timestamp) return '—';
@@ -25,6 +20,19 @@ function rankClass(rank) {
     if (rank === 2) return 'silver';
     if (rank === 3) return 'bronze';
     return '';
+}
+
+// builds stacked avatar html - overlapping circles for teams
+function buildAvatarsHtml(avatars) {
+    if (!avatars || avatars.length === 0) return '';
+    if (avatars.length === 1) {
+        return `<img src="${avatars[0]}" alt="Avatar" class="sb-avatar">`;
+    }
+    // stacked group for 2-3 members
+    const imgs = avatars.map((url, i) =>
+        `<img src="${url}" alt="Avatar" class="sb-avatar" style="z-index: ${avatars.length - i};">`
+    ).join('');
+    return `<div class="sb-avatar-stack">${imgs}</div>`;
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -60,7 +68,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 row.className = `sb-row${entry.rank <= 3 ? ` rank-${entry.rank}` : ''}`;
                 row.innerHTML = `
                     <span class="sb-rank ${rankClass(entry.rank)}">${entry.rank}</span>
-                    <img src="${entry.avatar}" alt="Avatar" class="sb-avatar">
+                    ${buildAvatarsHtml(entry.avatars)}
                     <span class="sb-name">${entry.name} ${entityTag}</span>
                     <span class="sb-phase">${entry.max_phase}/4</span>
                     <span class="sb-time">${formatTime(entry.updated_at)}</span>
@@ -77,7 +85,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <span class="my-rank-label">Your Rank</span>
                     <div class="sb-row" style="border: none; padding: 0;">
                         <span class="sb-rank ${rankClass(result.myRank.rank)}">${result.myRank.rank}</span>
-                        <img src="${result.myRank.avatar}" alt="Avatar" class="sb-avatar">
+                        ${buildAvatarsHtml(result.myRank.avatars)}
                         <span class="sb-name">${result.myRank.name} <span class="sb-entity-tag ${result.myRank.entity_type === 'team' ? 'team-tag' : ''}">${entityLabel}</span></span>
                         <span class="sb-phase">${result.myRank.max_phase}/4</span>
                         <span class="sb-time">${formatTime(result.myRank.updated_at)}</span>

@@ -39,7 +39,7 @@ export default async ({ req, res, log, error }) => {
                 entity_id: doc.entity_id,
                 entity_type: doc.entity_type,
                 name: info.name,
-                avatar: info.avatar,
+                avatars: info.avatars,
                 max_phase: doc.max_phase,
                 updated_at: doc.updated_at
             });
@@ -75,7 +75,7 @@ export default async ({ req, res, log, error }) => {
                 myRank = {
                     rank: myEntry.rank,
                     name: myEntry.name,
-                    avatar: myEntry.avatar,
+                    avatars: myEntry.avatars,
                     max_phase: myEntry.max_phase,
                     updated_at: myEntry.updated_at,
                     entity_type: myEntry.entity_type
@@ -97,40 +97,41 @@ export default async ({ req, res, log, error }) => {
     }
 };
 
-// fetches display name and avatar for a user or team entity
+// fetches display name and avatars for a user or team entity
 async function getEntityInfo(doc, users, teams, log) {
     try {
         if (doc.entity_type === 'team') {
-            // get team name, then get owner's avatar
+            // get team name + ALL member avatars for the stacked display
             const team = await teams.get(doc.entity_id);
             const memberships = await teams.listMemberships(doc.entity_id);
-            const owner = memberships.memberships.find(m => m.roles.includes('owner'));
 
-            let avatar = null;
-            if (owner) {
+            const avatars = [];
+            for (const m of memberships.memberships) {
                 try {
-                    const ownerUser = await users.get(owner.userId);
-                    avatar = ownerUser.prefs?.avatar || null;
-                } catch (e) { /* couldnt get owner avatar, oh well */ }
+                    const memberUser = await users.get(m.userId);
+                    avatars.push(memberUser.prefs?.avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${m.userId}`);
+                } catch (e) {
+                    avatars.push(`https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${m.userId}`);
+                }
             }
 
             return {
                 name: team.name,
-                avatar: avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${doc.entity_id}`
+                avatars: avatars.length > 0 ? avatars : [`https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${doc.entity_id}`]
             };
         } else {
-            // individual user
+            // individual user - single avatar in array
             const user = await users.get(doc.entity_id);
             return {
                 name: user.prefs?.handle || user.name || 'Unknown Hacker',
-                avatar: user.prefs?.avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${doc.entity_id}`
+                avatars: [user.prefs?.avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${doc.entity_id}`]
             };
         }
     } catch (e) {
         log(`Could not fetch entity info for ${doc.entity_type} ${doc.entity_id}: ${e.message}`);
         return {
             name: doc.entity_type === 'team' ? 'Unknown Team' : 'Unknown Hacker',
-            avatar: `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${doc.entity_id}`
+            avatars: [`https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${doc.entity_id}`]
         };
     }
 }

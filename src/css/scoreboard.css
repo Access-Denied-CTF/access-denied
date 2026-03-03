@@ -124,6 +124,24 @@
     object-fit: cover;
 }
 
+/* stacked overlapping avatars for teams */
+.sb-avatar-stack {
+    display: flex;
+    align-items: center;
+}
+
+.sb-avatar-stack .sb-avatar {
+    width: 34px;
+    height: 34px;
+    margin-right: -12px;
+    border: 2.5px solid white;
+    box-shadow: 0 0 0 1.5px var(--dark);
+}
+
+.sb-avatar-stack .sb-avatar:last-child {
+    margin-right: 0;
+}
+
 /* name column */
 .sb-name {
     font-weight: 700;
