@@ -188,14 +188,15 @@
 }
 
 .team-badge {
-    font-size: 0.75rem;
+    font-size: 0.6rem;
     font-weight: 900;
     text-transform: uppercase;
-    padding: 0.2rem 0.6rem;
+    padding: 0.1rem 0.45rem;
     border-radius: 20px;
     background: var(--dark);
     color: white;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
 }
 
 /* progress bar for phase tracking */
