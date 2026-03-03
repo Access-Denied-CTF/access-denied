@@ -232,32 +232,39 @@
     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
 }
 
+.locked-wrapper {
+    position: relative;
+    display: inline-block;
+    width: max-content;
+    cursor: not-allowed;
+}
+
 .locked-btn {
     opacity: 0.6;
     filter: grayscale(0.8);
-    cursor: not-allowed;
-    position: relative;
+    pointer-events: none;
+    /* Let the wrapper handle the hover */
 }
 
 /* custom tooltip for locked challenges */
-.locked-btn:hover::after {
+.locked-wrapper:hover::after {
     /* casual high schooler english per request lol */
     content: "Hold up! The CTF hasn't started yet 🛑";
     position: absolute;
-    bottom: 120%;
+    bottom: calc(100% + 15px);
     left: 50%;
     transform: translateX(-50%);
     background: var(--dark, #4c0900);
     color: white;
-    padding: 0.6rem 1rem;
-    border-radius: 8px;
+    padding: 0.7rem 1.2rem;
+    border-radius: 10px;
     font-size: 0.95rem;
     font-weight: 700;
     white-space: nowrap;
     opacity: 1;
     pointer-events: none;
     z-index: 100;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
     border: 2px solid white;
 }
 

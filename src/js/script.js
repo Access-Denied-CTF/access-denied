@@ -109,13 +109,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     const homeEmail = document.getElementById('homeEmailInput');
     const homeSubmitBtn = document.getElementById('homeSubmitBtn');
     const homeSubmitText = document.getElementById('homeSubmitText');
+    const homeSubmitIcon = document.getElementById('homeSubmitIcon');
 
     if (homeForm && homeEmail && homeSubmitBtn) {
+        // preserve original
+        const originalText = homeSubmitText ? homeSubmitText.textContent : 'start hacking';
+        const spinnerSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
+
+        // immediately show loader
+        if (homeSubmitIcon) homeSubmitIcon.style.display = 'none';
+        if (homeSubmitText) homeSubmitText.innerHTML = spinnerSvg;
+        homeEmail.disabled = true;
+        homeEmail.style.opacity = '0.7';
+
         try {
             const user = await account.get();
             // user is logged in
             homeEmail.value = user.email;
-            homeEmail.disabled = true;
+            homeEmail.disabled = true; // ensure it stays disabled
             homeEmail.style.opacity = '0.7';
             homeEmail.style.cursor = 'not-allowed';
 
@@ -132,7 +143,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 e.preventDefault();
             };
         } catch (err) {
-            // user not logged in, proceed normally
+            // user not logged in, revert UI
+            homeEmail.disabled = false;
+            homeEmail.style.opacity = '1';
+            if (homeSubmitIcon) homeSubmitIcon.style.display = '';
+            if (homeSubmitText) homeSubmitText.textContent = originalText;
+
             homeForm.onsubmit = (e) => {
                 e.preventDefault();
                 const email = encodeURIComponent(homeEmail.value.trim());

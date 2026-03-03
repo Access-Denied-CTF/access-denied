@@ -176,48 +176,7 @@
     text-underline-offset: 4px;
 }
 
-.verify-text {
-    text-align: center;
-    font-size: 1.2rem;
-    line-height: 1.5;
-    font-weight: 500;
-    margin-bottom: 1rem;
-}
 
-/* 6-digit verification code stuff */
-.verify-code-container {
-    display: flex;
-    gap: 0.8rem;
-    justify-content: center;
-    margin: 1.5rem 0;
-}
-
-.verify-code-input {
-    width: 3.5rem;
-    height: 4rem;
-    font-size: 2rem;
-    font-weight: 900;
-    text-align: center;
-    border: 3px solid var(--dark);
-    border-radius: 12px;
-    background: var(--bg);
-    color: var(--dark);
-    font-family: inherit;
-    transition: all 0.2s ease;
-}
-
-.verify-code-input:focus {
-    outline: none;
-    border-color: var(--red);
-    box-shadow: 4px 4px 0px rgba(218, 53, 51, 0.2);
-    transform: translate(-2px, -2px);
-}
-
-.verify-code-input::-webkit-outer-spin-button,
-.verify-code-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
 
 .secondary-btn {
     background-color: white;
@@ -235,99 +194,7 @@
     box-shadow: 0 6px 0 var(--red);
 }
 
-/* Password Strength Meter */
-.password-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
 
-.strength-meter {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0 0.5rem;
-    margin-top: 0.2rem;
-}
-
-.strength-bars {
-    display: flex;
-    gap: 0.4rem;
-    flex: 1;
-}
-
-.strength-bar {
-    height: 6px;
-    flex: 1;
-    border-radius: 4px;
-    background-color: #e0e0e0;
-    transition: background-color 0.3s ease;
-}
-
-.strength-text {
-    font-size: 0.85rem;
-    font-weight: 700;
-    min-width: 70px;
-    text-align: right;
-    color: var(--grey);
-}
-
-/* Color Classes for Strength */
-.strength-1 #bar1 {
-    background-color: #ff4d4d;
-}
-
-.strength-1 .strength-text {
-    color: #ff4d4d;
-}
-
-.strength-2 #bar1,
-.strength-2 #bar2 {
-    background-color: #ffa64d;
-}
-
-.strength-2 .strength-text {
-    color: #ffa64d;
-}
-
-.strength-3 #bar1,
-.strength-3 #bar2,
-.strength-3 #bar3 {
-    background-color: #ffda4d;
-}
-
-.strength-3 .strength-text {
-    color: #dcb300;
-}
-
-.strength-4 #bar1,
-.strength-4 #bar2,
-.strength-4 #bar3,
-.strength-4 #bar4 {
-    background-color: #4CAF50;
-}
-
-.strength-4 .strength-text {
-    color: #4CAF50;
-}
-
-/* Error Text for Confirm Password */
-.error-text {
-    color: var(--red);
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-top: -0.5rem;
-    padding-left: 0.5rem;
-}
-
-/* Success text when passwords match */
-.match-text {
-    color: #2d7d32;
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-top: -0.5rem;
-    padding-left: 0.5rem;
-}
 
 .auth-input.error {
     border-color: var(--red);
