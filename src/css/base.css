@@ -49,3 +49,25 @@ body {
     opacity: 0.2;
     transform: scale(1);
 }
+
+/* inline dark pill badges for BaaS names, sponsors, etc */
+.inline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--dark);
+    color: white;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.88em;
+    white-space: nowrap;
+    vertical-align: middle;
+    text-decoration: none;
+    line-height: 1.6;
+}
+
+.inline-badge img {
+    height: 1.1em;
+    filter: brightness(0) invert(1);
+}

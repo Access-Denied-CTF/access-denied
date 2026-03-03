@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://fra.cloud.appwrite.io; img-src 'self' https://api.dicebear.com data:;">
-    <title>Rules & Prizes - Access Denied? CTF</title>
+    <title>Rules & Awards - Access Denied? CTF</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <meta name="description" content="Rules and Prizes for the Access Denied CTF.">
+    <meta name="description" content="Rules and Awards for the Access Denied CTF.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Permanent+Marker&display=swap"
@@ -18,31 +18,200 @@
     <link rel="stylesheet" href="src/css/footer.css">
     <link rel="stylesheet" href="src/css/about-page.css">
     <style>
-        .prizes-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
+        /* timeline-style prizes */
+        .prizes-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
             margin-top: 2rem;
+            position: relative;
         }
 
-        .prize-card {
+        /* the vertical line connecting phases */
+        .prizes-timeline::before {
+            content: '';
+            position: absolute;
+            left: 28px;
+            top: 20px;
+            bottom: 20px;
+            width: 4px;
+            background: linear-gradient(180deg, var(--red), var(--dark));
+            border-radius: 4px;
+        }
+
+        .prize-phase {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            position: relative;
+        }
+
+        /* phase number circle on the timeline */
+        .prize-phase-num {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.3rem;
+            z-index: 1;
+            box-shadow: 0 4px 12px rgba(76, 9, 0, 0.3);
+        }
+
+        .prize-phase:nth-child(1) .prize-phase-num {
+            background: var(--red);
+        }
+
+        .prize-phase:nth-child(2) .prize-phase-num {
+            background: linear-gradient(135deg, #e91e63, #9c27b0, #2196f3, #4caf50, #ff9800);
+            background-size: 300% 300%;
+            animation: chameleonShift 3s ease infinite;
+        }
+
+        @keyframes chameleonShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .prize-phase:nth-child(3) .prize-phase-num {
+            background: #1a73e8;
+        }
+
+        .prize-phase:nth-child(4) .prize-phase-num {
+            background: linear-gradient(135deg, #f9a825, #ff6f00);
+        }
+
+        /* the content card */
+        .prize-body {
+            flex: 1;
             background: white;
             border: 3px solid var(--dark);
             border-radius: 16px;
-            padding: 1.5rem;
-            box-shadow: 6px 6px 0px var(--dark);
+            padding: 1.2rem 1.5rem;
+            box-shadow: 5px 5px 0px var(--dark);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .prize-card h3 {
-            font-size: 1.5rem;
+        .prize-body:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px var(--dark);
+        }
+
+        .prize-body h3 {
+            font-size: 1.3rem;
             color: var(--red);
-            margin-bottom: 0.5rem;
-            font-weight: 900;
+            margin-bottom: 0.4rem;
         }
 
-        @media (min-width: 768px) {
-            .prizes-grid {
-                grid-template-columns: 1fr 1fr;
+        .prize-body p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Phase 02 mystery card */
+        .prize-body.mystery-card {
+            background: repeating-linear-gradient(-45deg,
+                    var(--dark),
+                    var(--dark) 10px,
+                    #3a0700 10px,
+                    #3a0700 20px);
+            border-style: dashed;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prize-body.mystery-card::before {
+            content: '?';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 7rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .prize-body.mystery-card h3 {
+            color: white;
+        }
+
+        .prize-body.mystery-card p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .prize-body .prize-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .prize-body .prize-detail img {
+            height: 28px;
+            border-radius: 4px;
+        }
+
+        /* side quest card */
+        .side-quest-card {
+            margin-top: 2.5rem;
+            background: white;
+            border: 3px solid #f9a825;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            box-shadow: 5px 5px 0px #f9a825;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .side-quest-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #f9a825;
+        }
+
+        .side-quest-card h3 {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #f9a825;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .prizes-timeline::before {
+                left: 20px;
+            }
+
+            .prize-phase-num {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .prize-phase {
+                gap: 1rem;
+            }
+
+            .side-quest-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .side-quest-card .torta-stack {
+                margin: 0 auto;
             }
         }
     </style>
@@ -99,52 +268,96 @@
     </nav>
 
     <header class="about-hero">
-        <h1 class="about-title">Rules & Rewards</h1>
+        <h1 class="about-title">Rules & Awards</h1>
         <p class="about-subtitle">Everything you need to know before you start hacking.</p>
     </header>
 
     <main class="about-content">
-        <!-- Prizes Section -->
+
+        <!-- Prizes Timeline -->
         <section class="about-block">
-            <h2 class="block-title">THE PRIZES</h2>
+            <h2 class="block-title">THE AWARDS</h2>
             <p class="block-text">
-                Every phase gets you closer to ultimate root access... and real rewards! Whether you're hacking solo or
+                Every phase gets you closer to ultimate root access... and real rewards. Whether you're hacking solo or
                 in a team, here is what is on the line:
             </p>
 
-            <div class="prizes-grid">
-                <div class="prize-card">
-                    <h3>Phase 01</h3>
-                    <p><strong>Solo/Team:</strong> Certificate of Participation for everyone who finishes.</p>
-                    <p>Plus, from <strong>MetrLoom</strong>: Immediate 6-month DataCamp scholarship (all courses, certs,
-                        and a sandbox with 10k AWS credits monthly!).</p>
+            <div class="prizes-timeline">
+
+                <!-- Phase 01 -->
+                <div class="prize-phase">
+                    <div class="prize-phase-num">01</div>
+                    <div class="prize-body">
+                        <h3>The Silent Thief</h3>
+                        <p><span
+                                style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--dark); font-weight: 900; font-size: 0.75rem; margin-right: 0.4rem;">A</span><strong>Solo
+                                & Team: <strong>Certificate</strong> of Participation</strong> for everyone who
+                            finishes.</p>
+                        <p style="margin-top: 0.6rem;"><span
+                                style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--dark); font-weight: 900; font-size: 0.75rem; margin-right: 0.4rem;">B</span>From
+                            <a href="https://metrloom.tech" target="_blank" class="inline-badge"
+                                style="text-decoration: none;"><img src="images/metrloomlogo.png" alt="MetrLoom">
+                                MetrLoom</a>: immediate access to a <strong>6-month DataCamp scholarship</strong> - all
+                            courses, professional certificates, and a sandbox with 10,000 AWS/cloud credits monthly to
+                            practice what you learn!
+                        </p>
+                    </div>
                 </div>
-                <div class="prize-card">
-                    <h3>Phase 02</h3>
-                    <p><strong>Solo/Team:</strong> The prize is completely hidden, random, and its colors shift like a
-                        chameleon (just like the phase mascot) (^-^*)</p>
+
+                <!-- Phase 02 -->
+                <div class="prize-phase">
+                    <div class="prize-phase-num">02</div>
+                    <div class="prize-body mystery-card">
+                        <h3>The Perfect Imposter</h3>
+                        <p><strong>Solo & Team:</strong> The prize is completely <strong>hidden</strong>. It's random,
+                            its colors shift, and it changes every time you look at it... just like a chameleon (^-^*)
+                        </p>
+                        <p style="font-size: 0.82rem; opacity: 0.6; margin-top: 0.3rem;">Hint: the phase mascot is not
+                            random... and neither is this prize.</p>
+                    </div>
                 </div>
-                <div class="prize-card">
-                    <h3>Phase 03</h3>
-                    <p><strong>Solo/Team:</strong> The first 5 hackers (or team equivalents) to finish get a `.tech` or
-                        `.online` domain + 50 EGP cash each.</p>
+
+                <!-- Phase 03 -->
+                <div class="prize-phase">
+                    <div class="prize-phase-num">03</div>
+                    <div class="prize-body">
+                        <h3>The Deep Threat</h3>
+                        <p><strong>Solo & Team:</strong> The first 5 hackers (or teams) to finish each get:</p>
+                        <div class="prize-detail">
+                            <span style="font-size: 1.5rem; font-weight: 900; color: #1a73e8;">50 EGP</span>
+                            <span>cash +</span>
+                            <span style="font-size: 1.5rem; font-weight: 900; color: var(--dark);">.tech / .online
+                                standard domain</span>
+                            <span>for 1 year</span>
+                        </div>
+                        <p style="font-size: 0.82rem; opacity: 0.6; margin-top: 0.5rem;">** If a team finishes, each
+                            member gets a domain + 50 EGP. The team counts towards the 5 spots.</p>
+                    </div>
                 </div>
-                <div class="prize-card">
-                    <h3>Phase 04</h3>
-                    <p><strong>Solo/Team:</strong> The very first to complete this takes the grand prize of <strong>1000
-                            EGP</strong>. (If a team wins, it's divided among members).</p>
+
+                <!-- Phase 04 -->
+                <div class="prize-phase">
+                    <div class="prize-phase-num">04</div>
+                    <div class="prize-body">
+                        <h3>The System Ghost</h3>
+                        <p><strong>Solo & Team:</strong> The very first hacker or team to complete this phase takes the
+                            grand prize:</p>
+                        <div class="prize-detail">
+                            <span style="font-size: 2rem; font-weight: 900; color: #ff6f00;">1000
+                                EGP</span>
+                        </div>
+                        <p style="font-size: 0.82rem; opacity: 0.6; margin-top: 0.5rem;">** If a team wins, the prize is
+                            split equally among members.</p>
+                    </div>
                 </div>
+
             </div>
 
-            <div class="prize-card" style="margin-top: 1.5rem; border-color: #f9a825;">
-                <h3 style="color: #f9a825;">Side Quest!</h3>
-                <p>The first person to share a working solution for <strong>Phase 02</strong> in a public group will
-                    receive exactly <strong>2 Cakes (Tortas)</strong> as a thank you for sharing knowledge! :)</p>
-                <div style="display: flex; gap: 0; margin-top: 1rem;">
-                    <img src="images/1Torta.png" alt="Cake" style="width: 60px; transform: rotate(-10deg);">
-                    <img src="images/1Torta.png" alt="Cake"
-                        style="width: 60px; transform: rotate(15deg); margin-left: -20px; filter: hue-rotate(45deg);">
-                </div>
+            <!-- Side Quest -->
+            <div class="side-quest-card">
+                <h3>Side Quest!</h3>
+                <p>The first person to share a working solution for <strong>Phase 02</strong> in a public group gets
+                    exactly <strong>2 Cakes (Tortas)</strong> as a thank you for sharing knowledge! :)</p>
             </div>
         </section>
 
@@ -155,11 +368,12 @@
                 <li><strong>No Jumping:</strong> You must complete the phases in order. The difficulty ramps up, so you
                     can't just skip ahead.</li>
                 <li><strong>Team Sizes:</strong> You can play solo or in a team of up to exactly 3 members. Manage your
-                    team in the Account page!</li>
+                    team in the <a href="account.html" style="color: var(--red); font-weight: bold;">Account page</a>!
+                </li>
                 <li><strong>Respect the infrastructure:</strong> Do not launch DDoS attacks or use automated noisy
                     scanners that overwhelm our servers. The target is logic, not bandwidth.</li>
-                <li><strong>No player versus player:</strong> Collaboration is encouraged, but actively sabotaging other
-                    participants is grounds for an immediate ban.</li>
+                <li><strong>No player versus player:</strong> Collaboration is encouraged, but actively messing with
+                    other participants is grounds for an immediate ban.</li>
                 <li><strong>Leaderboard:</strong> When you join a team, your individual ranking is hidden and you appear
                     under your team only — even if your solo rank was higher. If you leave the team later, your
                     individual ranking will be restored.</li>
@@ -174,12 +388,11 @@
         <section class="about-block intro-block" style="margin-top: 3rem; text-align: center;">
             <p class="block-text">
                 This CTF is proudly supported by
-                <img src="images/metrloomlogo.png" alt="MetrLoom"
-                    style="height: 1.2em; vertical-align: middle; filter: invert(1); margin: 0 0.4rem;">
-                <strong>MetrLoom</strong> and
-                <img src="images/Assiut STEM school logo-white.svg" alt="STEM Assiut"
-                    style="height: 1.5em; vertical-align: middle; filter: invert(1); margin: 0 0.4rem;">
-                <strong>Assiut STEM School</strong>.
+                <a href="https://metrloom.tech" target="_blank" class="inline-badge" style="text-decoration: none;"><img
+                        src="images/metrloomlogo.png" alt="MetrLoom"> MetrLoom</a> and
+                <a href="https://stemassiut.tech" target="_blank" class="inline-badge"
+                    style="text-decoration: none;"><img src="images/Assiut STEM school logo-white.svg" alt="STEM"
+                        style="height: 1.3em;"> Assiut STEM School</a>.
             </p>
         </section>
     </main>
@@ -193,7 +406,7 @@
                 &copy; 2026 Access Denied CTF. None of this is real btw.
             </div>
             <div class="footer-links">
-                <a href="rules.html">Rules</a>
+                <a href="rules.html">Rules & Awards</a>
                 <a href="scoreboard.html">Scoreboard</a>
             </div>
         </div>
