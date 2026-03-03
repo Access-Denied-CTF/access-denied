@@ -95,7 +95,7 @@ function initLogin() {
         // domain check client-side
         const normalizedEmail = email.toLowerCase();
         if (!ALLOWED_DOMAINS.some(domain => normalizedEmail.endsWith(domain))) {
-            showToast(`Only ${ALLOWED_DOMAINS.join(' and ')} emails are allowed.`, 'error');
+            showToast(`Only @stemassiut.moe.edu.eg emails are allowed.`, 'error');
             emailInput.classList.add('error');
             return;
         }
@@ -157,8 +157,9 @@ function initSignup() {
         }
 
         // domain check client-side
-        if (!email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
-            showToast(`Only ${ALLOWED_DOMAIN} emails can register.`, 'error');
+        const normalizedEmail = email.toLowerCase();
+        if (!ALLOWED_DOMAINS.some(domain => normalizedEmail.endsWith(domain))) {
+            showToast(`Only @stemassiut.moe.edu.eg emails can register.`, 'error');
             return;
         }
 
@@ -274,8 +275,8 @@ export async function handleOAuthCallback() {
             const user = await account.get();
 
             // client-side domain check
-            if (!user.email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
-                showToast(`Only ${ALLOWED_DOMAIN} emails are allowed.`, 'error');
+            if (!ALLOWED_DOMAINS.some(domain => user.email.toLowerCase().endsWith(domain))) {
+                showToast(`Only @stemassiut.moe.edu.eg emails are allowed.`, 'error');
             }
 
             // server-side validation (sets handle + avatar for first-timers, nukes wrong domains)
