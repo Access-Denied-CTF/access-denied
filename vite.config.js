@@ -10,6 +10,7 @@ export default defineConfig({
                 account: resolve(__dirname, 'account.html'),
                 login: resolve(__dirname, 'login.html'),
                 signup: resolve(__dirname, 'signup.html'),
+                scoreboard: resolve(__dirname, 'scoreboard.html'),
             },
         },
     },
