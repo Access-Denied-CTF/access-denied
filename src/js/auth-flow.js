@@ -92,11 +92,11 @@ function initLogin() {
             return;
         }
 
-        // domain check client-side
-        if (!email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
-            showToast(`Only ${ALLOWED_DOMAIN} emails can log in.`, 'error');
-            return;
-        }
+        // domain check client-side (TEMPORARILY DISABLED FOR TESTING)
+        // if (!email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
+        //     showToast(`Only ${ALLOWED_DOMAIN} emails can log in.`, 'error');
+        //     return;
+        // }
 
         const btn = document.getElementById('loginBtn');
         setLoading(btn, true, 'Send Magic Link');
@@ -146,11 +146,11 @@ function initSignup() {
             return;
         }
 
-        // domain check client-side
-        if (!email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
-            showToast(`Only ${ALLOWED_DOMAIN} emails can register.`, 'error');
-            return;
-        }
+        // domain check client-side (TEMPORARILY DISABLED FOR TESTING)
+        // if (!email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
+        //     showToast(`Only ${ALLOWED_DOMAIN} emails can register.`, 'error');
+        //     return;
+        // }
 
         const btn = document.getElementById('signupBtn');
         setLoading(btn, true, 'Send Magic Link');

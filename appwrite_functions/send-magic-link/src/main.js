@@ -30,10 +30,10 @@ export default async ({ req, res, log, error }) => {
             return res.json({ ok: false, message: 'Handle is required for signup.' }, 400);
         }
 
-        // domain check
-        if (!email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
-            return res.json({ ok: false, message: `Only ${ALLOWED_DOMAIN} emails are allowed.` }, 403);
-        }
+        // domain check (TEMPORARILY DISABLED FOR TESTING)
+        // if (!email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
+        //     return res.json({ ok: false, message: `Only ${ALLOWED_DOMAIN} emails are allowed.` }, 403);
+        // }
 
         const client = new Client()
             .setEndpoint(process.env.APPWRITE_FUNCTION_API_ENDPOINT)
