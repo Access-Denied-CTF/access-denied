@@ -1,0 +1,8 @@
+Function ID: upsert-progress
+Description: Creates or updates a progress row in the 'progress' collection for a user or team. Phase can only increase (never decrease) to prevent cheating. Validates that the calling user owns the entity or is a member of the team.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> Your Appwrite API key with Databases write + Teams read + Users read permissions.
+
+Permissions:
+- Execute access: All users (Only authenticated users can call, server validates ownership/membership)

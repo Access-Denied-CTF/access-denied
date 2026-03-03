@@ -193,7 +193,47 @@
     text-transform: uppercase;
     padding: 0.2rem 0.6rem;
     border-radius: 20px;
-    background: var(--red);
+    background: var(--dark);
     color: white;
     letter-spacing: 1px;
+}
+
+/* progress bar for phase tracking */
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.progress-bar-track {
+    position: relative;
+    height: 14px;
+    background: var(--bg);
+    border: 2px solid var(--dark);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), #ff6b6b);
+    border-radius: 8px;
+    transition: width 0.6s ease;
+    width: 0%;
+}
+
+/* lil dividers between the 4 phases */
+.progress-marker {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--dark);
+    opacity: 0.3;
+}
+
+.progress-text {
+    font-size: 0.85rem;
+    color: var(--grey);
+    font-weight: 600;
 }

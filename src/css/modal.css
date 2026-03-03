@@ -1,0 +1,107 @@
+/* custom modal styles - replaces all those ugly native browser popups */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    padding: 1rem;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+}
+
+/* the actual card that pops in */
+.modal-card {
+    background: white;
+    border: 4px solid var(--dark);
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 10px 10px 0px var(--dark);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.25s ease;
+}
+
+.modal-overlay.active .modal-card {
+    transform: scale(1) translateY(0);
+}
+
+/* wider variant for invite modals and stuff */
+.modal-card.wide {
+    max-width: 560px;
+}
+
+.modal-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--dark);
+    letter-spacing: -2px;
+    text-align: center;
+}
+
+.modal-message {
+    font-size: 1.05rem;
+    color: var(--grey);
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* input field inside prompt modals */
+.modal-input {
+    padding: 1rem 1.2rem;
+    border: 3px solid var(--dark);
+    border-radius: 12px;
+    font-size: 1.1rem;
+    background: var(--bg);
+    font-family: inherit;
+    color: var(--dark);
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.modal-input:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 4px 4px 0px rgba(218, 53, 51, 0.2);
+    transform: translate(-2px, -2px);
+}
+
+/* buttons row at the bottom */
+.modal-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.modal-actions .auth-btn {
+    flex: 1;
+}
+
+@media (max-width: 500px) {
+    .modal-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .modal-title {
+        font-size: 1.6rem;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+}

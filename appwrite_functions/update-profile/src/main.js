@@ -1,14 +1,29 @@
+// update-profile - handles name and avatar changes
+// sanitizes all input before saving
 import { Client, Users } from 'node-appwrite';
+
+// strips html to prevent xss through handles
+function sanitize(str) {
+    return str.replace(/<[^>]*>/g, '').trim();
+}
+
+// validates that a url looks like a legit dicebear avatar
+function isValidAvatarUrl(url) {
+    try {
+        const parsed = new URL(url);
+        return parsed.hostname === 'api.dicebear.com' && parsed.pathname.includes('bottts-neutral');
+    } catch {
+        return false;
+    }
+}
 
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-        // we dont need userId from body anymore, too dangerous!
         const { handle, avatarBase64, isRandomAvatar } = body;
 
-        // get the real user id from appwrite's secure headers - no spoofing possible here!
+        // get the real user id from appwrite's secure headers - no spoofing possible!
         const userId = req.headers['x-appwrite-user-id'];
-
         if (!userId) {
             return res.json({ ok: false, message: 'Unauthorized. Who are you?' }, 401);
         }
@@ -20,7 +35,7 @@ export default async ({ req, res, log, error }) => {
 
         const users = new Users(client);
 
-        // get current user to check auth and existing prefs
+        // get current user
         let user;
         try {
             user = await users.get(userId);
@@ -30,20 +45,25 @@ export default async ({ req, res, log, error }) => {
 
         let finalAvatarUrl = user.prefs?.avatar || '';
 
-        // Handle avatar update
+        // handle avatar update - only allow dicebear URLs
         if (isRandomAvatar && avatarBase64) {
-            // avatarBase64 will actually just contain the dicebear URL in this case.
+            if (!isValidAvatarUrl(avatarBase64)) {
+                return res.json({ ok: false, message: 'Invalid avatar URL.' }, 400);
+            }
             finalAvatarUrl = avatarBase64;
             log(`Saved random dicebear avatar for ${userId}`);
         }
 
-        // Update user name if handle changed
-        const newHandle = handle || user.name || 'Hacker';
+        // sanitize handle and enforce length limits
+        let newHandle = sanitize(handle || user.name || 'Hacker');
+        if (newHandle.length < 1) newHandle = 'Hacker';
+        if (newHandle.length > 64) newHandle = newHandle.substring(0, 64);
+
         if (newHandle !== user.name) {
             await users.updateName(userId, newHandle);
         }
 
-        // Update preferences
+        // update preferences
         await users.updatePrefs(userId, {
             ...user.prefs,
             handle: newHandle,

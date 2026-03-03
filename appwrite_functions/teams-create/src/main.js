@@ -1,4 +1,11 @@
+// teams-create - creates a new team and adds the creator
+// sanitizes input and sets up invite token in prefs
 import { Client, Teams, Users } from 'node-appwrite';
+
+// strips html tags so nobody injects scripts via team names
+function sanitize(str) {
+    return str.replace(/<[^>]*>/g, '').trim();
+}
 
 function generateToken() {
     return Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 10);
@@ -7,17 +14,14 @@ function generateToken() {
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-        // Team name must be provided (or generate a random cool name)
-        let teamName = body.name || 'Anonymous Hackers';
 
-        // Ensure name is clean
-        teamName = teamName.trim();
+        // sanitize the team name
+        let teamName = sanitize(body.name || 'Anonymous Hackers');
         if (teamName.length < 1 || teamName.length > 32) {
             return res.json({ ok: false, message: 'Team name must be between 1 and 32 characters.' }, 400);
         }
 
         const userId = req.headers['x-appwrite-user-id'];
-
         if (!userId) {
             return res.json({ ok: false, message: 'Unauthorized. Log in first, hacker.' }, 401);
         }
@@ -30,7 +34,7 @@ export default async ({ req, res, log, error }) => {
         const teams = new Teams(client);
         const users = new Users(client);
 
-        // Security check: Verify user isn't already in a team they own/are part of.
+        // make sure user isnt already in a team
         try {
             const userMemberships = await users.listMemberships(userId);
             if (userMemberships.total > 0) {
@@ -40,24 +44,18 @@ export default async ({ req, res, log, error }) => {
             log(`Could not check user memberships: ${e.message}`);
         }
 
-        // Generate invite token
+        // generate invite token
         const inviteToken = generateToken();
 
-        // Let Appwrite generate the ID
+        // create the team (appwrite generates the ID)
         const team = await teams.create('unique()', teamName);
 
-        // Update prefs with the token and phase
+        // store only the invite token in prefs now (phase moved to progress collection)
         await teams.updatePrefs(team.$id, {
-            inviteToken: inviteToken,
-            phase: 0
+            inviteToken: inviteToken
         });
 
-        // Add the creating user to the team
-        // We don't need their email for this, Appwrite can add by userId
-        // wait, teams.createMembership requires email or phone. But we can't easily get it without Users API.
-        // Let's just use the `teams.createMembership` using their userId as target?
-        // Appwrite docs say: teams.createMembership(teamId, roles, email, userId, phone)
-        // Note: one of email, userId, phone is required.
+        // add the creator to the team
         await teams.createMembership(team.$id, ['owner'], undefined, userId);
 
         log(`Team ${team.$id} created by ${userId}`);
@@ -67,7 +65,6 @@ export default async ({ req, res, log, error }) => {
             message: 'Team created successfully!',
             teamId: team.$id,
             inviteToken: inviteToken,
-            phase: 0,
             name: teamName
         });
 

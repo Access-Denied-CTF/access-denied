@@ -1,40 +1,31 @@
-// teams.js - Handles all teams related UI logic for the account page
+// teams.js - all the team UI logic for the account page
+// uses our custom modal system instead of those nasty browser popups
 import { teams, callFunction } from './appwrite.js';
 import { showToast } from './toast.js';
+import { showConfirm, showPrompt, showInviteModal } from './modal.js';
 
 export let currentTeam = null;
 
-// DOM Elements
+// DOM refs
 const teamLoader = document.getElementById('teamLoader');
 const noTeamState = document.getElementById('noTeamState');
 const hasTeamState = document.getElementById('hasTeamState');
 const createTeamBtn = document.getElementById('createTeamBtn');
 const teamNameInput = document.getElementById('teamNameInput');
 const saveTeamNameBtn = document.getElementById('saveTeamNameBtn');
-const teamPhaseDisplay = document.getElementById('teamPhaseDisplay');
 const teamCount = document.getElementById('teamCount');
 const teamMembersList = document.getElementById('teamMembersList');
 const inviteLinkInput = document.getElementById('inviteLinkInput');
 const copyInviteBtn = document.getElementById('copyInviteBtn');
 const regenInviteBtn = document.getElementById('regenInviteBtn');
 const leaveTeamBtn = document.getElementById('leaveTeamBtn');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
 
-// Modal Elements
-const modalsContainer = document.getElementById('modalsContainer');
-const inviteModal = document.getElementById('inviteModal');
-const acceptInviteBtn = document.getElementById('acceptInviteBtn');
-const declineInviteBtn = document.getElementById('declineInviteBtn');
-
-const createTeamModal = document.getElementById('createTeamModal');
-const createTeamModalInput = document.getElementById('createTeamModalInput');
-const cancelCreateTeamBtn = document.getElementById('cancelCreateTeamBtn');
-const confirmCreateTeamBtn = document.getElementById('confirmCreateTeamBtn');
-
-const confirmModal = document.getElementById('confirmModal');
-const confirmModalTitle = document.getElementById('confirmModalTitle');
-const confirmModalDesc = document.getElementById('confirmModalDesc');
-const cancelConfirmBtn = document.getElementById('cancelConfirmBtn');
-const acceptConfirmBtn = document.getElementById('acceptConfirmBtn');
+// spinner svg for inside buttons
+function spinnerSvg(size = 20, color = "currentColor") {
+    return `<svg class="btn-spinner" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" style="vertical-align: middle;"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
+}
 
 function setLoader(state) {
     if (teamLoader) teamLoader.style.display = state ? 'flex' : 'none';
@@ -42,93 +33,94 @@ function setLoader(state) {
     if (hasTeamState && state) hasTeamState.style.display = 'none';
 }
 
-function generateAvatar(seed) {
-    return `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${seed}`;
-}
-
-// spinner svg for inside buttons
-function spinnerSvg(size = 20, color = "currentColor") {
-    return `<svg class="btn-spinner" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" style="vertical-align: middle;"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
-}
-
 export async function initTeams() {
     setLoader(true);
-    await fetchAndRenderTeam(); // get user team first
-    await checkInviteLink();    // check invite using team context
+    await fetchAndRenderTeam();
+    await checkInviteLink();
     setupEventListeners();
 }
 
+// checks if there's an invite token in the URL and shows the join modal
 async function checkInviteLink() {
     const urlParams = new URLSearchParams(window.location.search);
     const inviteParam = urlParams.get('invite');
 
-    if (inviteParam) {
-        // format expected: teamId_inviteToken
-        const parts = inviteParam.split('_');
-        if (parts.length === 2) {
-            const inviteTeamId = parts[0];
+    if (!inviteParam) return;
 
-            if (currentTeam) {
-                if (currentTeam.$id === inviteTeamId) {
-                    showToast('You are already in this team!', 'info');
-                } else {
-                    showToast('You are already in another team. Leave it first to join a new one.', 'error');
-                }
-                window.history.replaceState({}, document.title, window.location.pathname);
-                return;
-            }
+    // format: teamId_inviteToken
+    const parts = inviteParam.split('_');
+    if (parts.length !== 2) return;
 
-            inviteModal.style.display = 'flex';
+    const inviteTeamId = parts[0];
 
-            acceptInviteBtn.onclick = async () => {
-                const originalText = acceptInviteBtn.textContent;
-                acceptInviteBtn.disabled = true;
-                acceptInviteBtn.innerHTML = spinnerSvg(20, "white");
-
-                try {
-                    const res = await callFunction('teams-join', {
-                        teamId: parts[0],
-                        inviteToken: parts[1]
-                    });
-
-                    if (res.ok) {
-                        showToast('Joined team successfully!', 'success');
-                        inviteModal.style.display = 'none';
-                        window.history.replaceState({}, document.title, window.location.pathname);
-                        setLoader(true);
-                        await fetchAndRenderTeam();
-                    } else {
-                        showToast(res.message || 'Failed to join team.', 'error');
-                    }
-                } catch (err) {
-                    showToast(err.message, 'error');
-                } finally {
-                    acceptInviteBtn.disabled = false;
-                    acceptInviteBtn.textContent = originalText;
-                }
-            };
-
-            declineInviteBtn.onclick = () => {
-                inviteModal.style.display = 'none';
-                window.history.replaceState({}, document.title, window.location.pathname);
-            };
+    // if user already has a team, show appropriate message
+    if (currentTeam) {
+        if (currentTeam.$id === inviteTeamId) {
+            showToast('You are already in this team!', 'info');
+        } else {
+            showToast('You are already in another team. Leave it first to join a new one.', 'error');
         }
+        window.history.replaceState({}, document.title, window.location.pathname);
+        return;
     }
+
+    // show our custom invite modal
+    showInviteModal(
+        // on confirm (join)
+        async (modal) => {
+            modal.setLoading(true);
+            try {
+                const res = await callFunction('teams-join', {
+                    teamId: parts[0],
+                    inviteToken: parts[1]
+                });
+
+                if (res.ok) {
+                    showToast('Joined team successfully!', 'success');
+                    modal.close();
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                    setLoader(true);
+                    await fetchAndRenderTeam();
+                } else {
+                    showToast(res.message || 'Failed to join team.', 'error');
+                    modal.setLoading(false);
+                }
+            } catch (err) {
+                showToast(err.message, 'error');
+                modal.setLoading(false);
+            }
+        },
+        // on decline
+        () => {
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    );
 }
 
+// fetches team data and renders the right state
 async function fetchAndRenderTeam() {
     try {
-        // Appwrite user can list the teams they belong to
         const userTeams = await teams.list();
 
         if (userTeams.total > 0) {
-            currentTeam = userTeams.teams[0]; // strictly 1 team per user for this UI
+            currentTeam = userTeams.teams[0];
 
-            // fetch members and prefs
-            const membersList = await teams.listMemberships(currentTeam.$id);
-            const teamPrefs = currentTeam.prefs || {};
+            // get real member data from our secure function
+            try {
+                const memberData = await callFunction('get-team-members', {
+                    teamId: currentTeam.$id
+                });
 
-            renderHasTeamState(currentTeam, membersList.memberships, teamPrefs);
+                if (memberData.ok) {
+                    renderHasTeamState(currentTeam, memberData.members, memberData.progress);
+                } else {
+                    // fallback: use basic team data if function fails
+                    renderHasTeamStateFallback(currentTeam);
+                }
+            } catch (err) {
+                console.error('get-team-members failed, using fallback:', err);
+                renderHasTeamStateFallback(currentTeam);
+            }
         } else {
             currentTeam = null;
             renderNoTeamState();
@@ -146,42 +138,37 @@ function renderNoTeamState() {
     hasTeamState.style.display = 'none';
 }
 
-function renderHasTeamState(team, members, prefs) {
+// main render with real member data from our function
+function renderHasTeamState(team, members, progress) {
     setLoader(false);
     noTeamState.style.display = 'none';
     hasTeamState.style.display = 'flex';
 
-    // update simple stats
     teamNameInput.value = team.name;
-    teamPhaseDisplay.textContent = prefs.phase || '0';
-    teamCount.textContent = `${members.length} / 3`; // Max 3 members limit
+    teamCount.textContent = `${members.length} / 3`;
 
     // invite link
     const inviteDomain = window.location.origin + window.location.pathname;
-    const token = prefs.inviteToken || '';
+    const token = team.prefs?.inviteToken || '';
     inviteLinkInput.value = `${inviteDomain}?invite=${team.$id}_${token}`;
 
-    // render members list
+    // render progress bar (4 phases total)
+    const phase = progress?.max_phase || 0;
+    updateProgressBar(phase);
+
+    // render members list with real data
     teamMembersList.innerHTML = '';
     members.forEach(member => {
-        // users don't have public avatars by default in teams so we fall back to dicebear based on their id
-        // wait, we update their pref.avatar in update-profile!
-        // sadly teams.listMemberships doesn't return full user prefs, just name, email, userId etc.
-        // we'll just use their name as seed or empty string for dicebear if we cant get it
-
-        const memberName = member.userName || member.userName || 'Unknown Hacker';
-        const memberEmail = member.userEmail || 'Hidden';
-        const avatar = generateAvatar(member.userId || memberName);
-
-        const badge = member.roles.includes('owner') ? `<span class="team-badge">Creator</span>` : '';
+        const avatar = member.avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${member.userId}`;
+        const badge = member.isOwner ? `<span class="team-badge">Creator</span>` : '';
 
         const row = document.createElement('div');
         row.className = 'team-member-row';
         row.innerHTML = `
             <img src="${avatar}" alt="Avatar" class="team-member-avatar">
             <div class="team-member-info">
-                <span class="team-member-name">${memberName} ${badge}</span>
-                <span class="team-member-email">${memberEmail}</span>
+                <span class="team-member-name">${member.name || 'Unknown Hacker'} ${badge}</span>
+                <span class="team-member-email">${member.email || 'Hidden'}</span>
             </div>
         `;
         teamMembersList.appendChild(row);
@@ -190,45 +177,81 @@ function renderHasTeamState(team, members, prefs) {
     saveTeamNameBtn.disabled = true;
 }
 
+// fallback render if get-team-members function isnt deployed yet
+function renderHasTeamStateFallback(team) {
+    setLoader(false);
+    noTeamState.style.display = 'none';
+    hasTeamState.style.display = 'flex';
+
+    teamNameInput.value = team.name;
+    const prefs = team.prefs || {};
+
+    // invite link
+    const inviteDomain = window.location.origin + window.location.pathname;
+    const token = prefs.inviteToken || '';
+    inviteLinkInput.value = `${inviteDomain}?invite=${team.$id}_${token}`;
+
+    updateProgressBar(0);
+    teamMembersList.innerHTML = '<p style="opacity: 0.6; font-size: 0.9rem;">Loading members...</p>';
+    teamCount.textContent = '? / 3';
+
+    saveTeamNameBtn.disabled = true;
+}
+
+// updates the progress bar segments (4 phases)
+function updateProgressBar(phase) {
+    if (!progressFill || !progressText) return;
+
+    const totalPhases = 4;
+    const percentage = Math.min((phase / totalPhases) * 100, 100);
+    progressFill.style.width = `${percentage}%`;
+
+    if (phase === 0) {
+        progressText.textContent = 'No phases completed yet';
+    } else if (phase >= totalPhases) {
+        progressText.textContent = 'All phases completed!';
+    } else {
+        progressText.textContent = `Phase ${phase} of ${totalPhases} completed`;
+    }
+}
+
 function setupEventListeners() {
 
-    // Create Team
+    // Create Team - uses our custom prompt modal now
     if (createTeamBtn) {
-        createTeamBtn.addEventListener('click', () => {
-            createTeamModalInput.value = "Anonymous Hackers";
-            createTeamModal.style.display = 'flex';
+        createTeamBtn.addEventListener('click', async () => {
+            const desiredName = await showPrompt(
+                'Name Your Squad',
+                'Pick a cool name for your hacker team (max 32 chars)',
+                'e.g. Shadow Raccoons',
+                'Anonymous Hackers'
+            );
 
-            cancelCreateTeamBtn.onclick = () => {
-                createTeamModal.style.display = 'none';
-            };
+            // null means they cancelled
+            if (desiredName === null) return;
 
-            confirmCreateTeamBtn.onclick = async () => {
-                const desiredName = createTeamModalInput.value.trim() || 'Anonymous Hackers';
-                createTeamModal.style.display = 'none';
+            const originalText = createTeamBtn.textContent;
+            createTeamBtn.disabled = true;
+            createTeamBtn.innerHTML = spinnerSvg(20, "white");
 
-                const originalText = createTeamBtn.textContent;
-                createTeamBtn.disabled = true;
-                createTeamBtn.innerHTML = spinnerSvg(20, "white");
-
-                try {
-                    const res = await callFunction('teams-create', { name: desiredName });
-                    if (res.ok) {
-                        showToast('Team Created!', 'success');
-                        await fetchAndRenderTeam();
-                    } else {
-                        showToast(res.message || 'Failed to create team.', 'error');
-                    }
-                } catch (err) {
-                    showToast(err.message, 'error');
-                } finally {
-                    createTeamBtn.disabled = false;
-                    createTeamBtn.textContent = originalText;
+            try {
+                const res = await callFunction('teams-create', { name: desiredName || 'Anonymous Hackers' });
+                if (res.ok) {
+                    showToast('Team Created!', 'success');
+                    await fetchAndRenderTeam();
+                } else {
+                    showToast(res.message || 'Failed to create team.', 'error');
                 }
-            };
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                createTeamBtn.disabled = false;
+                createTeamBtn.textContent = originalText;
+            }
         });
     }
 
-    // Check name changes
+    // name input change tracking
     if (teamNameInput) {
         teamNameInput.addEventListener('input', () => {
             if (currentTeam && teamNameInput.value.trim() !== currentTeam.name) {
@@ -239,7 +262,7 @@ function setupEventListeners() {
         });
     }
 
-    // Save Name
+    // save team name
     if (saveTeamNameBtn) {
         saveTeamNameBtn.addEventListener('click', async () => {
             if (!currentTeam) return;
@@ -287,85 +310,79 @@ function setupEventListeners() {
         });
     }
 
-    // regenerate invite link
+    // regenerate invite link - uses custom confirm now
     if (regenInviteBtn) {
-        regenInviteBtn.addEventListener('click', () => {
+        regenInviteBtn.addEventListener('click', async () => {
             if (!currentTeam) return;
 
-            confirmModalTitle.textContent = "Regenerate Link?";
-            confirmModalDesc.textContent = "Are you sure? The old invite link will stop working instantly.";
-            confirmModal.style.display = 'flex';
+            const confirmed = await showConfirm(
+                'Regenerate Link?',
+                'The old invite link will stop working instantly. Anyone who has it wont be able to join anymore.',
+                'Regenerate',
+                'Keep It'
+            );
 
-            cancelConfirmBtn.onclick = () => {
-                confirmModal.style.display = 'none';
-            };
+            if (!confirmed) return;
 
-            acceptConfirmBtn.onclick = async () => {
-                confirmModal.style.display = 'none';
-                regenInviteBtn.disabled = true;
+            regenInviteBtn.disabled = true;
 
-                try {
-                    const res = await callFunction('teams-update', {
-                        teamId: currentTeam.$id,
-                        action: 'regenerate_link'
-                    });
+            try {
+                const res = await callFunction('teams-update', {
+                    teamId: currentTeam.$id,
+                    action: 'regenerate_link'
+                });
 
-                    if (res.ok) {
-                        showToast('Invite link regenerated!', 'success');
-                        // update UI simply
-                        const inviteDomain = window.location.origin + window.location.pathname;
-                        inviteLinkInput.value = `${inviteDomain}?invite=${currentTeam.$id}_${res.inviteToken}`;
-                    } else {
-                        showToast(res.message || 'Failed to regenerate link.', 'error');
-                    }
-                } catch (err) {
-                    showToast(err.message, 'error');
-                } finally {
-                    regenInviteBtn.disabled = false;
+                if (res.ok) {
+                    showToast('Invite link regenerated!', 'success');
+                    const inviteDomain = window.location.origin + window.location.pathname;
+                    inviteLinkInput.value = `${inviteDomain}?invite=${currentTeam.$id}_${res.inviteToken}`;
+                } else {
+                    showToast(res.message || 'Failed to regenerate link.', 'error');
                 }
-            };
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                regenInviteBtn.disabled = false;
+            }
         });
     }
 
-    // leave team
+    // leave team - uses custom confirm now
     if (leaveTeamBtn) {
-        leaveTeamBtn.addEventListener('click', () => {
+        leaveTeamBtn.addEventListener('click', async () => {
             if (!currentTeam) return;
 
-            confirmModalTitle.textContent = "Leave Team?";
-            confirmModalDesc.textContent = "Are you sure you want to leave this team? If you are the last member, the team will be deleted FOREVER.";
-            confirmModal.style.display = 'flex';
+            const confirmed = await showConfirm(
+                'Leave Team?',
+                'Are you sure you want to leave? If you are the last member, the team will be deleted FOREVER.',
+                'Leave',
+                'Stay'
+            );
 
-            cancelConfirmBtn.onclick = () => {
-                confirmModal.style.display = 'none';
-            };
+            if (!confirmed) return;
 
-            acceptConfirmBtn.onclick = async () => {
-                confirmModal.style.display = 'none';
+            const originalText = leaveTeamBtn.textContent;
+            leaveTeamBtn.disabled = true;
+            leaveTeamBtn.innerHTML = spinnerSvg(20, "white");
 
-                const originalText = leaveTeamBtn.textContent;
-                leaveTeamBtn.disabled = true;
-                leaveTeamBtn.innerHTML = spinnerSvg(20, "white");
+            try {
+                const res = await callFunction('teams-leave', {
+                    teamId: currentTeam.$id
+                });
 
-                try {
-                    const res = await callFunction('teams-leave', {
-                        teamId: currentTeam.$id
-                    });
-
-                    if (res.ok) {
-                        showToast('Left the team.', 'success');
-                        currentTeam = null;
-                        await fetchAndRenderTeam();
-                    } else {
-                        showToast(res.message || 'Failed to leave team.', 'error');
-                    }
-                } catch (err) {
-                    showToast(err.message, 'error');
-                } finally {
-                    leaveTeamBtn.disabled = false;
-                    leaveTeamBtn.textContent = originalText;
+                if (res.ok) {
+                    showToast('Left the team.', 'success');
+                    currentTeam = null;
+                    await fetchAndRenderTeam();
+                } else {
+                    showToast(res.message || 'Failed to leave team.', 'error');
                 }
-            };
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                leaveTeamBtn.disabled = false;
+                leaveTeamBtn.textContent = originalText;
+            }
         });
     }
 }

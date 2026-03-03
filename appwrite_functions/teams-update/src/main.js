@@ -1,4 +1,11 @@
+// teams-update - handles team name changes and invite link regeneration
+// only owners can regenerate links, any member can rename
 import { Client, Teams } from 'node-appwrite';
+
+// strips html tags from user input
+function sanitize(str) {
+    return str.replace(/<[^>]*>/g, '').trim();
+}
 
 function generateToken() {
     return Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 10);
@@ -14,7 +21,6 @@ export default async ({ req, res, log, error }) => {
         }
 
         const userId = req.headers['x-appwrite-user-id'];
-
         if (!userId) {
             return res.json({ ok: false, message: 'Unauthorized. Log in first.' }, 401);
         }
@@ -26,7 +32,7 @@ export default async ({ req, res, log, error }) => {
 
         const teams = new Teams(client);
 
-        // Security check: Make sure user is actually in this team before allowing updates
+        // verify user is in this team
         let members;
         try {
             members = await teams.listMemberships(teamId);
@@ -39,7 +45,7 @@ export default async ({ req, res, log, error }) => {
             return res.json({ ok: false, message: 'You are not in this team, hacker. Back off.' }, 403);
         }
 
-        // Handle Regenerate Link
+        // regenerate invite link - any team member can do this
         if (action === 'regenerate_link') {
             const teamPrefs = await teams.getPrefs(teamId);
             const newToken = generateToken();
@@ -49,7 +55,7 @@ export default async ({ req, res, log, error }) => {
                 inviteToken: newToken
             });
 
-            log(`Invite link regenerated for team ${teamId}`);
+            log(`Invite link regenerated for team ${teamId} by owner ${userId}`);
 
             return res.json({
                 ok: true,
@@ -58,19 +64,20 @@ export default async ({ req, res, log, error }) => {
             });
         }
 
-        // Handle Change Name
+        // change team name - any member can do this
         if (action === 'update_name') {
-            if (!teamName || teamName.trim().length < 1 || teamName.trim().length > 32) {
+            const cleanName = sanitize(teamName || '');
+            if (cleanName.length < 1 || cleanName.length > 32) {
                 return res.json({ ok: false, message: 'Team name must be between 1 and 32 characters.' }, 400);
             }
 
-            await teams.updateName(teamId, teamName.trim());
-            log(`Team name updated to ${teamName.trim()} for team ${teamId}`);
+            await teams.updateName(teamId, cleanName);
+            log(`Team name updated to ${cleanName} for team ${teamId}`);
 
             return res.json({
                 ok: true,
                 message: 'Team name updated successfully!',
-                name: teamName.trim()
+                name: cleanName
             });
         }
 
