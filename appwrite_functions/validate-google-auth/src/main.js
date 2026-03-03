@@ -15,11 +15,14 @@ function escapeHtml(str) {
 
 export default async ({ req, res, log, error }) => {
     try {
+        // the body might be empty now, but that's fine
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-        const { userId } = body;
+
+        // get the real user id from appwrite's secure headers - fiddler cant touch this!
+        const userId = req.headers['x-appwrite-user-id'];
 
         if (!userId) {
-            return res.json({ ok: false, message: 'Missing user ID.' }, 400);
+            return res.json({ ok: false, message: 'Unauthorized. Who are you?' }, 401);
         }
 
         const client = new Client()

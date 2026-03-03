@@ -3,10 +3,14 @@ import { Client, Users } from 'node-appwrite';
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-        const { userId, handle, avatarBase64, mimeType, isRandomAvatar } = body;
+        // we dont need userId from body anymore, too dangerous!
+        const { handle, avatarBase64, isRandomAvatar } = body;
+
+        // get the real user id from appwrite's secure headers - no spoofing possible here!
+        const userId = req.headers['x-appwrite-user-id'];
 
         if (!userId) {
-            return res.json({ ok: false, message: 'Missing user ID.' }, 400);
+            return res.json({ ok: false, message: 'Unauthorized. Who are you?' }, 401);
         }
 
         const client = new Client()

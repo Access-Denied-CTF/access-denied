@@ -278,7 +278,8 @@ export async function handleOAuthCallback() {
             }
 
             // server-side validation (sets handle + avatar for first-timers, nukes wrong domains)
-            const result = await callFunction('validate-google-auth', { userId: user.$id });
+            // no need to send userId, the backend gets it from the session headers automatically!
+            const result = await callFunction('validate-google-auth', {});
 
             if (!result.ok) {
                 try { await account.deleteSession('current'); } catch { }

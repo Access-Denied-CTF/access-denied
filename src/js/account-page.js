@@ -160,8 +160,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 toggleAvatarSpinner(true);
 
                 // prepare payload for our backend function
+                // no need to send userId anymore, the backend knows who we are!
                 const payload = {
-                    userId: user.$id,
                     handle: currentHandle,
                     isRandomAvatar: isRandomRequested
                 };
