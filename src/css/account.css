@@ -266,3 +266,13 @@
     line-height: 1.5;
     margin: 0;
 }
+
+@media (max-width: 480px) {
+    .account-section {
+        padding: 2rem 5% 4rem;
+    }
+
+    .account-card {
+        padding: 2rem 1.5rem;
+    }
+}

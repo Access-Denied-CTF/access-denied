@@ -17,204 +17,7 @@
     <link rel="stylesheet" href="src/css/nav.css">
     <link rel="stylesheet" href="src/css/footer.css">
     <link rel="stylesheet" href="src/css/about-page.css">
-    <style>
-        /* timeline-style prizes */
-        .prizes-timeline {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            margin-top: 2rem;
-            position: relative;
-        }
-
-        /* the vertical line connecting phases */
-        .prizes-timeline::before {
-            content: '';
-            position: absolute;
-            left: 28px;
-            top: 20px;
-            bottom: 20px;
-            width: 4px;
-            background: linear-gradient(180deg, var(--red), var(--dark));
-            border-radius: 4px;
-        }
-
-        .prize-phase {
-            display: flex;
-            gap: 1.5rem;
-            padding: 1.5rem 0;
-            position: relative;
-        }
-
-        /* phase number circle on the timeline */
-        .prize-phase-num {
-            flex-shrink: 0;
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: var(--dark);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 1.3rem;
-            z-index: 1;
-            box-shadow: 0 4px 12px rgba(76, 9, 0, 0.3);
-        }
-
-        .prize-phase:nth-child(1) .prize-phase-num {
-            background: var(--red);
-        }
-
-        .prize-phase:nth-child(2) .prize-phase-num {
-            background: linear-gradient(135deg, #e91e63, #9c27b0, #2196f3, #4caf50, #ff9800);
-            background-size: 300% 300%;
-            animation: chameleonShift 3s ease infinite;
-        }
-
-        @keyframes chameleonShift {
-
-            0%,
-            100% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-        }
-
-        .prize-phase:nth-child(3) .prize-phase-num {
-            background: #1a73e8;
-        }
-
-        .prize-phase:nth-child(4) .prize-phase-num {
-            background: linear-gradient(135deg, #f9a825, #ff6f00);
-        }
-
-        /* the content card */
-        .prize-body {
-            flex: 1;
-            background: white;
-            border: 3px solid var(--dark);
-            border-radius: 16px;
-            padding: 1.2rem 1.5rem;
-            box-shadow: 5px 5px 0px var(--dark);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .prize-body:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 7px 7px 0px var(--dark);
-        }
-
-        .prize-body h3 {
-            font-size: 1.3rem;
-            color: var(--red);
-            margin-bottom: 0.4rem;
-        }
-
-        .prize-body p {
-            font-size: 0.92rem;
-            line-height: 1.6;
-            color: var(--dark);
-            margin-bottom: 0.3rem;
-        }
-
-        /* Phase 02 mystery card */
-        .prize-body.mystery-card {
-            background: repeating-linear-gradient(-45deg,
-                    var(--dark),
-                    var(--dark) 10px,
-                    #3a0700 10px,
-                    #3a0700 20px);
-            border-style: dashed;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .prize-body.mystery-card::before {
-            content: '?';
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 7rem;
-            font-weight: 900;
-            color: rgba(255, 255, 255, 0.08);
-            pointer-events: none;
-            line-height: 1;
-        }
-
-        .prize-body.mystery-card h3 {
-            color: white;
-        }
-
-        .prize-body.mystery-card p {
-            color: rgba(255, 255, 255, 0.85);
-        }
-
-        .prize-body .prize-detail {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        .prize-body .prize-detail img {
-            height: 28px;
-            border-radius: 4px;
-        }
-
-        /* side quest card */
-        .side-quest-card {
-            margin-top: 2.5rem;
-            background: white;
-            border: 3px solid #f9a825;
-            border-radius: 16px;
-            padding: 1.5rem 2rem;
-            box-shadow: 5px 5px 0px #f9a825;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .side-quest-card:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 7px 7px 0px #f9a825;
-        }
-
-        .side-quest-card h3 {
-            font-size: 1.3rem;
-            font-weight: 900;
-            color: #f9a825;
-            margin-bottom: 0.5rem;
-        }
-
-        @media (max-width: 600px) {
-            .prizes-timeline::before {
-                left: 20px;
-            }
-
-            .prize-phase-num {
-                width: 40px;
-                height: 40px;
-                font-size: 1rem;
-            }
-
-            .prize-phase {
-                gap: 1rem;
-            }
-
-            .side-quest-card {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .side-quest-card .torta-stack {
-                margin: 0 auto;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="src/css/rules-page.css">
 </head>
 
 <body>
@@ -287,14 +90,14 @@
                 <!-- Phase 01 -->
                 <div class="prize-phase">
                     <div class="prize-phase-num">01</div>
-                    <div class="prize-body">
+                    <div class="prize-body prize-card-one">
                         <h3>The Silent Thief</h3>
                         <p><span
-                                style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--dark); font-weight: 900; font-size: 0.75rem; margin-right: 0.4rem;">A</span><strong>Solo
+                                style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); font-weight: 900; font-size: 0.75rem; margin-right: 0.4rem;">A</span><strong>Solo
                                 & Team: <strong>Certificate</strong> of Participation</strong> for everyone who
                             finishes.</p>
                         <p style="margin-top: 0.6rem;"><span
-                                style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--dark); font-weight: 900; font-size: 0.75rem; margin-right: 0.4rem;">B</span>From
+                                style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); font-weight: 900; font-size: 0.75rem; margin-right: 0.4rem;">B</span>From
                             <a href="https://metrloom.tech" target="_blank" class="inline-badge"
                                 style="text-decoration: none;"><img src="images/metrloomlogo.png" alt="MetrLoom">
                                 MetrLoom</a>: immediate access to a <strong>6-month DataCamp scholarship</strong> - all
@@ -320,7 +123,7 @@
                 <!-- Phase 03 -->
                 <div class="prize-phase">
                     <div class="prize-phase-num">03</div>
-                    <div class="prize-body">
+                    <div class="prize-body prize-card-three">
                         <h3>The Deep Threat</h3>
                         <p><strong>Solo & Team:</strong> The first 5 hackers (or teams) to finish each get:</p>
                         <div class="prize-detail">
@@ -338,12 +141,12 @@
                 <!-- Phase 04 -->
                 <div class="prize-phase">
                     <div class="prize-phase-num">04</div>
-                    <div class="prize-body">
+                    <div class="prize-body prize-card-four">
                         <h3>The System Ghost</h3>
                         <p><strong>Solo & Team:</strong> The very first hacker or team to complete this phase takes the
                             grand prize:</p>
                         <div class="prize-detail">
-                            <span style="font-size: 2rem; font-weight: 900; color: #ff6f00;">1000
+                            <span style="font-size: 2rem; font-weight: 900; color: #1c2a38;">1000
                                 EGP</span>
                         </div>
                         <p style="font-size: 0.82rem; opacity: 0.6; margin-top: 0.5rem;">** If a team wins, the prize is

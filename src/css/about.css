@@ -63,6 +63,12 @@
     .about-hero-text .info-text {
         text-align: left;
     }
+
+    .about-hero-text,
+    .about-details {
+        min-width: 100%;
+        width: 100%;
+    }
 }
 
 @media (max-width: 480px) {

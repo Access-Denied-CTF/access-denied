@@ -483,6 +483,33 @@
     }
 }
 
+@media (max-width: 480px) {
+    .phase-card {
+        padding: 2.5rem 1.5rem;
+        min-height: auto;
+    }
+
+    .card-title {
+        font-size: 2.3rem;
+    }
+
+    .card-desc {
+        font-size: 1.1rem;
+    }
+
+    .card-action {
+        font-size: 1.05rem;
+        padding: 1rem 1.5rem;
+    }
+
+    .raccoon-img,
+    .card-img {
+        max-width: 220px;
+        width: 85%;
+        margin-top: 2rem;
+    }
+}
+
 /* bonus card stuff idrk */
 .bonus-wrapper {
     max-width: 1400px;

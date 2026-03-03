@@ -253,4 +253,16 @@
     .sb-name {
         font-size: 0.9rem;
     }
+
+    .scoreboard-section {
+        padding: 2rem 5% 4rem;
+    }
+
+    .scoreboard-card {
+        padding: 1rem;
+    }
+
+    .my-rank-section {
+        padding: 1rem 1.2rem;
+    }
 }
