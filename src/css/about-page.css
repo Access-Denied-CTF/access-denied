@@ -135,7 +135,29 @@
     }
 
     .about-block {
-        padding: 2rem;
-        box-shadow: 8px 8px 0px var(--dark);
+        padding: 1.5rem;
+        box-shadow: 5px 5px 0px var(--dark);
+        border-width: 3px;
+    }
+
+    .about-content {
+        padding: 0 5% 4rem;
+        gap: 2.5rem;
+    }
+
+    .block-title {
+        font-size: 2rem;
+    }
+
+    .block-text {
+        font-size: 1.1rem;
+    }
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rules-list li {
+        font-size: 1.05rem;
     }
 }

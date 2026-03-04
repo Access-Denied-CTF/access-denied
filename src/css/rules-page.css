@@ -304,6 +304,29 @@
     }
 
     .prize-phase {
-        gap: 1rem;
+        gap: 0.8rem;
+    }
+
+    .prize-body {
+        padding: 1rem;
+        box-shadow: 4px 4px 0px var(--dark);
+        border-width: 2px;
+    }
+
+    .prize-card-three {
+        box-shadow: 4px 4px 0px #1d2445;
+    }
+
+    .prize-card-four {
+        box-shadow: 4px 4px 0px #1c2a38;
+    }
+
+    .prize-body.mystery-card {
+        box-shadow: 4px 4px 0px var(--dark), 0 0 15px rgba(218, 53, 51, 0.2);
+    }
+
+    .side-quest-card {
+        padding: 1.2rem;
+        box-shadow: 4px 4px 0px #f9a825;
     }
 }

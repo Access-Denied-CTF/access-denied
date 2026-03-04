@@ -6,6 +6,7 @@
     background-color: #ededed;
     border-top: 3px dashed rgba(0, 0, 0, 0.1);
     box-shadow: inset 0 20px 40px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
 }
 
 /* big marker title thingy */
@@ -128,9 +129,7 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
     scroll-behavior: smooth;
-    width: 100vw;
-    max-width: 100vw;
-    margin-left: calc(-50vw + 50%);
+    width: 100%;
     position: relative;
     box-sizing: border-box;
 }
@@ -597,5 +596,9 @@
 
     .bonus-card .card-content {
         max-width: 100% !important;
+    }
+
+    .bonus-card {
+        box-shadow: 0 8px 20px rgba(218, 53, 51, 0.15);
     }
 }
