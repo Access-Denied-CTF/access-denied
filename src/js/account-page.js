@@ -2,11 +2,8 @@ import { account, callFunction } from './appwrite.js';
 import { showToast } from './toast.js';
 import { initNav } from './nav.js';
 import { initTeams } from './teams.js';
+import { getSpinnerSvg, setBtnLoading } from './utils.js';
 
-// spinner svg for inside buttons and avatar overlay
-function spinnerSvg(size = 22, color = "white") {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
-}
 
 document.addEventListener('DOMContentLoaded', async () => {
     initNav();
@@ -108,7 +105,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         avatarLoaderOverlay.style.transition = 'opacity 0.2s ease';
         avatarLoaderOverlay.style.pointerEvents = 'none'; // doesn't block clicks
 
-        avatarLoaderOverlay.innerHTML = spinnerSvg(36, "white");
+        avatarLoaderOverlay.innerHTML = getSpinnerSvg(36, false);
         avatarWrapper.appendChild(avatarLoaderOverlay);
     }
 
@@ -153,10 +150,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             const originalText = saveBtn.textContent;
-            saveBtn.disabled = true;
-            saveBtn.innerHTML = spinnerSvg();
-            saveBtn.style.opacity = '1';
-            saveBtn.style.cursor = 'not-allowed';
+            setBtnLoading(saveBtn, true, originalText, false);
 
             try {
                 // Show spinner on avatar
@@ -198,11 +192,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             } catch (err) {
                 showToast(err.message || 'Failed to update profile.', 'error');
                 // button reverts to active state to let them try again
-                saveBtn.disabled = false;
+                setBtnLoading(saveBtn, false, originalText, false);
                 saveBtn.style.cursor = 'pointer';
             } finally {
                 toggleAvatarSpinner(false);
-                saveBtn.textContent = originalText;
+                setBtnLoading(saveBtn, false, originalText, false);
             }
         });
     }

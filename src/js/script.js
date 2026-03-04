@@ -1,4 +1,5 @@
 import { account } from './appwrite.js';
+import { getSpinnerSvg } from './utils.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
     const footprintsContainer = document.getElementById('footprints');
@@ -120,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (homeSubmitIcon) homeSubmitIcon.style.display = 'none';
 
         // cute little spinner
-        const spinnerSvg = `<svg class="btn-spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="margin-right: 8px; vertical-align: middle;"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
+        const spinnerSvg = getSpinnerSvg(20, false);
         homeSubmitBtn.insertAdjacentHTML('afterbegin', spinnerSvg);
 
         try {

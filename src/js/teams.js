@@ -3,6 +3,7 @@
 import { teams, callFunction } from './appwrite.js';
 import { showToast } from './toast.js';
 import { showConfirm, showPrompt, showInviteModal } from './modal.js';
+import { setBtnLoading } from './utils.js';
 
 export let currentTeam = null;
 
@@ -25,10 +26,7 @@ const soloProgressSection = document.getElementById('soloProgressSection');
 const soloProgressFill = document.getElementById('soloProgressFill');
 const soloProgressText = document.getElementById('soloProgressText');
 
-// spinner svg for inside buttons
-function spinnerSvg(size = 20, color = "currentColor") {
-    return `<svg class="btn-spinner" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" style="vertical-align: middle;"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
-}
+// spinner imported from utils
 
 function setLoader(state) {
     if (teamLoader) teamLoader.style.display = state ? 'flex' : 'none';
@@ -264,8 +262,7 @@ function setupEventListeners() {
             if (desiredName === null) return;
 
             const originalText = createTeamBtn.textContent;
-            createTeamBtn.disabled = true;
-            createTeamBtn.innerHTML = spinnerSvg(20, "white");
+            setBtnLoading(createTeamBtn, true, originalText, false);
 
             try {
                 const res = await callFunction('teams-create', { name: desiredName || 'Anonymous Hackers' });
@@ -278,8 +275,7 @@ function setupEventListeners() {
             } catch (err) {
                 showToast(err.message, 'error');
             } finally {
-                createTeamBtn.disabled = false;
-                createTeamBtn.textContent = originalText;
+                setBtnLoading(createTeamBtn, false, originalText, false);
             }
         });
     }
@@ -306,8 +302,7 @@ function setupEventListeners() {
             }
 
             const originalText = saveTeamNameBtn.textContent;
-            saveTeamNameBtn.disabled = true;
-            saveTeamNameBtn.innerHTML = spinnerSvg(18, "white");
+            setBtnLoading(saveTeamNameBtn, true, originalText, false);
 
             try {
                 const res = await callFunction('teams-update', {
@@ -395,8 +390,7 @@ function setupEventListeners() {
             if (!confirmed) return;
 
             const originalText = leaveTeamBtn.textContent;
-            leaveTeamBtn.disabled = true;
-            leaveTeamBtn.innerHTML = spinnerSvg(20, "white");
+            setBtnLoading(leaveTeamBtn, true, originalText, false);
 
             try {
                 const res = await callFunction('teams-leave', {
@@ -413,8 +407,7 @@ function setupEventListeners() {
             } catch (err) {
                 showToast(err.message, 'error');
             } finally {
-                leaveTeamBtn.disabled = false;
-                leaveTeamBtn.textContent = originalText;
+                setBtnLoading(leaveTeamBtn, false, originalText, false);
             }
         });
     }

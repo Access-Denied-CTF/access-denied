@@ -1,10 +1,7 @@
 // modal.js - custom popup system so we never use those ugly browser alerts again
 // supports confirm, prompt, and alert dialogs, all promise-based
 
-// lil helper to make the spinner svg for buttons
-function spinnerSvg(size = 20, color = "white") {
-    return `<svg class="btn-spinner" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" style="vertical-align: middle;"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
-}
+import { getSpinnerSvg, setBtnLoading } from './utils.js';
 
 // creates and shows a modal overlay, returns references to the elements
 function createModal({ title, message, wide = false }) {
@@ -183,14 +180,7 @@ export function showInviteModal(onConfirm, onDecline) {
     const modal = {
         close: () => destroyModal(overlay),
         setLoading: (loading) => {
-            if (loading) {
-                joinBtn.disabled = true;
-                joinBtn.dataset.originalText = joinBtn.textContent;
-                joinBtn.innerHTML = spinnerSvg(20, 'white');
-            } else {
-                joinBtn.disabled = false;
-                joinBtn.textContent = joinBtn.dataset.originalText || 'Join Team';
-            }
+            setBtnLoading(joinBtn, loading, "Join Team", false);
         }
     };
 

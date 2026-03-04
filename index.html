@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="src/css/about.css">
     <link rel="stylesheet" href="src/css/footer.css">
     <link rel="stylesheet" href="src/css/cards.css">
+    <link rel="stylesheet" href="src/css/bonus-card.css">
+    <link rel="stylesheet" href="src/css/roadmap.css">
     <link rel="stylesheet" href="src/css/toast.css">
 </head>
 
@@ -267,53 +269,42 @@
         </div>
 
         <!-- Mini Prizes Roadmap (full width, below about section) -->
-        <div style="max-width: 1200px; margin: 3rem auto 0; padding: 0 5%;">
-            <p
-                style="font-weight: 900; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.5; margin-bottom: 1rem;">
-                Rewards Roadmap</p>
-            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-                <a href="rules.html"
-                    style="text-decoration: none; flex: 1; min-width: 140px; background: var(--red); background-image: radial-gradient(circle at top right, rgba(255,255,255,0.1) 0%, transparent 60%); color: white; border: 2px solid var(--dark); border-radius: 12px; padding: 1rem; box-shadow: 3px 3px 0px var(--dark); transition: transform 0.15s; display: flex; flex-direction: column;">
-                    <span style="font-weight: 900; font-size: 0.7rem; opacity: 0.7; display: block;">PHASE 01</span>
-                    <span
-                        style="font-weight: 900; font-size: 1.1rem; line-height: 1.2; margin-bottom: 0.4rem;">Certificate
-                        + DataCamp</span>
-                    <span style="font-size: 0.85rem; line-height: 1.4; opacity: 0.9; margin-top: auto;">Participation
-                        cert + 6 months DataCamp with DataLab.</span>
+        <div class="roadmap-container">
+            <p class="roadmap-label">Rewards Roadmap</p>
+            <div class="roadmap-grid">
+                <!-- Card 1 -->
+                <a href="rules.html" class="roadmap-card phase-1">
+                    <span class="roadmap-card-phase">PHASE 01</span>
+                    <span class="roadmap-card-title">Certificate + DataCamp</span>
+                    <span class="roadmap-card-desc">Participation cert + 6 months DataCamp with DataLab.</span>
                 </a>
-                <a href="rules.html"
-                    style="text-decoration: none; flex: 1; min-width: 140px; background: repeating-linear-gradient(-45deg, var(--dark), var(--dark) 6px, #3a0700 6px, #3a0700 12px); color: white; border: 2px dashed rgba(255,255,255,0.2); border-radius: 12px; padding: 1rem; box-shadow: 3px 3px 0px var(--dark); position: relative; overflow: hidden; transition: transform 0.15s; display: flex; flex-direction: column;">
-                    <span
-                        style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 4rem; font-weight: 900; color: rgba(255,255,255,0.04); z-index: 0;">?</span>
-                    <div style="position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%;">
-                        <span style="font-weight: 900; font-size: 0.7rem; opacity: 0.7; display: block;">PHASE 02</span>
-                        <span
-                            style="font-weight: 900; font-size: 1.1rem; line-height: 1.2; margin-bottom: 0.4rem;">Hidden
-                            (^-^*)</span>
-                        <span style="font-size: 0.85rem; line-height: 1.4; opacity: 0.8; margin-top: auto;">The prize
-                            shifts and changes like a chameleon.</span>
+
+                <!-- Card 2 -->
+                <a href="rules.html" class="roadmap-card phase-2">
+                    <div class="roadmap-card-content">
+                        <span class="roadmap-card-phase">PHASE 02</span>
+                        <span class="roadmap-card-title">Hidden (^-^*)</span>
+                        <span class="roadmap-card-desc">The prize shifts and changes like a chameleon.</span>
                     </div>
                 </a>
-                <a href="rules.html"
-                    style="text-decoration: none; flex: 1; min-width: 140px; background: linear-gradient(135deg, #f3f3f3, #fff); color: #1d2445; border: 2px solid #1d2445; border-radius: 12px; padding: 1rem; box-shadow: 3px 3px 0px #1d2445; transition: transform 0.15s; display: flex; flex-direction: column;">
-                    <span style="font-weight: 900; font-size: 0.7rem; opacity: 0.5; display: block;">PHASE 03</span>
-                    <span style="font-weight: 900; font-size: 1.1rem; line-height: 1.2; margin-bottom: 0.4rem;">50 EGP +
-                        Domain</span>
-                    <span style="font-size: 0.85rem; line-height: 1.4; opacity: 0.8; margin-top: auto;">First 5 get cash
-                        and a .tech/.online standard domain (1 Year).</span>
+
+                <!-- Card 3 -->
+                <a href="rules.html" class="roadmap-card phase-3">
+                    <span class="roadmap-card-phase">PHASE 03</span>
+                    <span class="roadmap-card-title">50 EGP + Domain</span>
+                    <span class="roadmap-card-desc">First 5 get cash and a .tech/.online standard domain (1
+                        Year).</span>
                 </a>
-                <a href="rules.html"
-                    style="text-decoration: none; flex: 1; min-width: 140px; background: #ffd043; color: #1c2a38; border: 2px solid #1c2a38; border-radius: 12px; padding: 1rem; box-shadow: 3px 3px 0px #1c2a38; transition: transform 0.15s; display: flex; flex-direction: column;">
-                    <span style="font-weight: 900; font-size: 0.7rem; opacity: 0.5; display: block;">PHASE 04</span>
-                    <span style="font-weight: 900; font-size: 1.1rem; line-height: 1.2; margin-bottom: 0.4rem;">1000
-                        EGP</span>
-                    <span style="font-size: 0.85rem; line-height: 1.4; opacity: 0.8; margin-top: auto;">Grand prize for
-                        the first hacker or team to finish.</span>
+
+                <!-- Card 4 -->
+                <a href="rules.html" class="roadmap-card phase-4">
+                    <span class="roadmap-card-phase">PHASE 04</span>
+                    <span class="roadmap-card-title">1000 EGP</span>
+                    <span class="roadmap-card-desc">Grand prize for the first hacker or team to finish.</span>
                 </a>
             </div>
-            <a href="rules.html"
-                style="display: inline-block; margin-top: 0.8rem; font-size: 0.78rem; font-weight: 700; color: var(--red); text-decoration: underline;">See
-                full Rules & Awards →</a>
+
+            <a href="rules.html" class="roadmap-link">See full Rules & Awards →</a>
         </div>
 
         <div class="bonus-wrapper">

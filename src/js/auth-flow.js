@@ -3,25 +3,9 @@
 import { account, callFunction } from './appwrite.js';
 import { showToast } from './toast.js';
 import { initNav } from './nav.js';
+import { setBtnLoading } from './utils.js';
 
 const ALLOWED_DOMAINS = ['@stemassiut.moe.edu.eg', '@7210533.xyz'];
-
-// spinner svg for buttons - white for primary, dark for secondary
-function spinnerSvg(dark = false) {
-    const color = dark ? '#4c0900' : 'white';
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>`;
-}
-
-function setLoading(btn, loading, originalText, isDark = false) {
-    if (loading) {
-        btn.disabled = true;
-        btn.dataset.originalText = originalText || btn.textContent;
-        btn.innerHTML = spinnerSvg(isDark);
-    } else {
-        btn.disabled = false;
-        btn.textContent = btn.dataset.originalText || originalText;
-    }
-}
 
 // fullscreen overlay loader for oauth redirects
 function showFullscreenLoader() {
@@ -100,7 +84,7 @@ function initLogin() {
             return;
         }
         const btn = document.getElementById('loginBtn');
-        setLoading(btn, true, 'Send Magic Link');
+        setBtnLoading(btn, true, 'Send Magic Link');
 
         try {
             const result = await callFunction('send-magic-link', { email, type: 'login' });
@@ -117,11 +101,11 @@ function initLogin() {
                 setTimeout(() => { window.location.href = 'signup.html'; }, 1500);
             } else {
                 showToast(result.message, 'error');
-                setLoading(btn, false, 'Send Magic Link');
+                setBtnLoading(btn, false, 'Send Magic Link');
             }
         } catch (err) {
             showToast('Failed to send magic link. Try again.', 'error');
-            setLoading(btn, false, 'Send Magic Link');
+            setBtnLoading(btn, false, 'Send Magic Link');
         }
     });
 
@@ -164,7 +148,7 @@ function initSignup() {
         }
 
         const btn = document.getElementById('signupBtn');
-        setLoading(btn, true, 'Send Magic Link');
+        setBtnLoading(btn, true, 'Send Magic Link');
 
         try {
             const result = await callFunction('send-magic-link', { email, handle, type: 'signup' });
@@ -181,11 +165,11 @@ function initSignup() {
                 setTimeout(() => { window.location.href = 'login.html'; }, 1500);
             } else {
                 showToast(result.message, 'error');
-                setLoading(btn, false, 'Send Magic Link');
+                setBtnLoading(btn, false, 'Send Magic Link');
             }
         } catch (err) {
             showToast('Failed to send magic link. Try again.', 'error');
-            setLoading(btn, false, 'Send Magic Link');
+            setBtnLoading(btn, false, 'Send Magic Link');
         }
     });
 
