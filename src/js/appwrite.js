@@ -2,7 +2,7 @@
 import { Client, Account, Functions, Teams } from 'appwrite';
 
 const client = new Client()
-    .setEndpoint('https://fra.cloud.appwrite.io/v1')
+    .setEndpoint('https://backend.access.denied.online/v1')
     .setProject('access-denied-competition');
 
 const account = new Account(client);
