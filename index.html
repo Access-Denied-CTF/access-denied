@@ -4,11 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-    font-src https://fonts.gstatic.com; connect-src 'self' https://backend.access.denied.online; img-src 'self'
-    https://api.dicebear.com data:;">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://scripts.simpleanalyticscdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://backend.access.denied.online; img-src 'self' https://api.dicebear.com https://queue.simpleanalyticscdn.com data:;">
     <title>Access Denied? .... OR Maybe not? - CTF</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" href="favicon.png">
     <meta name="description" content="Join our CTF competition: Access Denied? .... OR Maybe not?">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +32,7 @@
     <nav class="navbar">
         <div class="logo-wrapper">
             <a href="#" class="logo-link">
-                <img src="Access Denied Logo.svg" alt="Access Denied Logo" class="logo-img">
+                <img src="Access Denied Logo.png" alt="Access Denied Logo" class="logo-img">
             </a>
         </div>
         <div class="nav-links">
@@ -76,7 +75,7 @@
 
     <main class="hero">
         <div class="hero-left">
-            <img src="Rak.svg" alt="Raccoon Mascot" class="mascot" id="raccoon">
+            <img src="racoon.png" alt="Raccoon Mascot" class="mascot" id="raccoon">
         </div>
 
         <div class="hero-right">
@@ -346,7 +345,7 @@
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-logo">
-                <img src="Access Denied Logo.svg" alt="Access Denied Logo" class="logo-img-small">
+                <img src="Access Denied Logo.png" alt="Access Denied Logo" class="logo-img-small">
             </div>
             <div class="footer-copy">
                 &copy; 2026 Access Denied CTF. None of this is real btw.
@@ -367,6 +366,10 @@
         initNav();
         handleOAuthCallback();
     </script>
+    <!-- 100% privacy-first analytics -->
+    <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt=""
+            referrerpolicy="no-referrer-when-downgrade" /></noscript>
 </body>
 
 </html>
