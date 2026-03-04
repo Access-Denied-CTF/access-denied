@@ -1,9 +1,11 @@
+import logoUrl from '../../AccessDeniedLogo.png';
+
 export function initFooter() {
     const footerTemplate = `
         <footer class="site-footer">
             <div class="footer-container">
                 <div class="footer-logo">
-                    <img src="AccessDeniedLogo.png" alt="Access Denied Logo" class="logo-img-small">
+                    <img src="${logoUrl}" alt="Access Denied Logo" class="logo-img-small">
                 </div>
                 
                 <div class="footer-info">
