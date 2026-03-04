@@ -23,7 +23,8 @@ Standard Operating Procedures:
 End of line. Welcome to the grid.`,
         timestamp: '2020-01-15T09:30:00Z',
         pinned: true,
-        category: 'announcement'
+        category: 'announcement',
+        reactions: [{ emoji: '🔥', count: 34 }, { emoji: '🛡️', count: 18 }, { emoji: '👋', count: 27 }]
     },
     {
         id: 'msg-002',
@@ -38,7 +39,8 @@ End of line. Welcome to the grid.`,
 Stay paranoid, stay safe.`,
         timestamp: '2020-01-22T14:15:00Z',
         pinned: true,
-        category: 'rules'
+        category: 'rules',
+        reactions: [{ emoji: '💀', count: 22 }, { emoji: '🔒', count: 15 }, { emoji: '👀', count: 9 }]
     },
     {
         id: 'msg-003',
@@ -53,7 +55,8 @@ quick stats drop:
 thinking about running some cool events or hackathons soon? lmk what u guys think. vibes are immaculate rn, keep it up!! 🚀`,
         timestamp: '2020-02-10T18:45:00Z',
         pinned: false,
-        category: 'milestone'
+        category: 'milestone',
+        reactions: [{ emoji: '🚀', count: 41 }, { emoji: '🎉', count: 33 }, { emoji: '💯', count: 12 }]
     },
     {
         id: 'msg-004',
@@ -66,7 +69,8 @@ This infrastructure pivot will significantly improve latency and fault tolerance
 All member profiles and authentication state vectors will be migrated seamlessly. No action is required on your part. Expect brief localized outages.`,
         timestamp: '2020-02-20T11:00:00Z',
         pinned: false,
-        category: 'maintenance'
+        category: 'maintenance',
+        reactions: [{ emoji: '👍', count: 14 }, { emoji: '⚙️', count: 8 }]
     },
     {
         id: 'msg-005',
@@ -76,7 +80,8 @@ All member profiles and authentication state vectors will be migrated seamlessly
 To the developers in the room: The platform structures our permissions robustly. The backend instance is identified as 'access-denied-competition'. I have configured the rulesets meticulously to lock down member data. If you decide to probe the perimeter... ensure you leave no footprint.`,
         timestamp: '2020-02-24T20:30:00Z',
         pinned: false,
-        category: 'update'
+        category: 'update',
+        reactions: [{ emoji: '🔥', count: 19 }, { emoji: '👀', count: 26 }, { emoji: '🤔', count: 7 }]
     },
     {
         id: 'msg-006',
@@ -88,7 +93,8 @@ where do you see the dev world in 2026? will AI literally code everything for us
 made a quick anonymous tally form to collect your wildest predictions. gonna compile the answers next week, should be hilarious to read in a few years: https://tally.so/r/NpAaWQ`,
         timestamp: '2020-03-05T16:20:00Z',
         pinned: false,
-        category: 'fun'
+        category: 'fun',
+        reactions: [{ emoji: '🤖', count: 31 }, { emoji: '😂', count: 24 }, { emoji: '🔮', count: 16 }]
     },
     {
         id: 'msg-007',
@@ -103,7 +109,8 @@ Upcoming feature deployments:
 Reminder: 7 accounts currently have incomplete verification vectors. If you do not resolve this via your account portal, the system script will automatically terminate your session state next week. Compliance is mandatory.`,
         timestamp: '2020-04-12T10:00:00Z',
         pinned: false,
-        category: 'update'
+        category: 'update',
+        reactions: [{ emoji: '👍', count: 11 }, { emoji: '⚠️', count: 5 }]
     },
     {
         id: 'msg-008',
@@ -118,7 +125,8 @@ Reminder: 7 accounts currently have incomplete verification vectors. If you do n
 If you find a zero-day in our config, DM me immediately. You'll get a bounty and my respect. Exploit it, and I will find you.`,
         timestamp: '2020-05-18T13:45:00Z',
         pinned: false,
-        category: 'security'
+        category: 'security',
+        reactions: [{ emoji: '🔐', count: 28 }, { emoji: '💀', count: 14 }, { emoji: '🫡', count: 9 }]
     },
     {
         id: 'msg-009',
@@ -133,7 +141,8 @@ prize: ultimate bragging rights and a legendary badge on your profile 🏆
 i'll open the submission channel soon. get those keyboards ready! ⌨️🔥`,
         timestamp: '2020-05-25T09:15:00Z',
         pinned: false,
-        category: 'event'
+        category: 'event',
+        reactions: [{ emoji: '🏆', count: 37 }, { emoji: '⌨️', count: 20 }, { emoji: '🔥', count: 15 }]
     },
     {
         id: 'msg-010',
@@ -145,7 +154,8 @@ just wanna say a quick thank you to everyone being so chill and helpful in the g
 keep spreading the word to fellow devs! our invite process is manual but always open for the right people.`,
         timestamp: '2020-07-03T19:00:00Z',
         pinned: false,
-        category: 'milestone'
+        category: 'milestone',
+        reactions: [{ emoji: '🎉', count: 48 }, { emoji: '❤️', count: 35 }, { emoji: '🚀', count: 22 }]
     },
     {
         id: 'msg-011',
@@ -164,6 +174,7 @@ Your performance has exceeded initial simulations. In 2021, I will deploy enhanc
 System powering down for the cycle. Happy New Year.`,
         timestamp: '2020-12-28T15:30:00Z',
         pinned: false,
-        category: 'milestone'
+        category: 'milestone',
+        reactions: [{ emoji: '🎆', count: 52 }, { emoji: '❤️', count: 44 }, { emoji: '🥳', count: 38 }, { emoji: '🙏', count: 21 }]
     }
 ];
