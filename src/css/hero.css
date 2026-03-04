@@ -187,4 +187,9 @@
     .signup-form {
         width: 100%;
     }
+
+    .mascot {
+        max-width: 90%;
+        height: auto;
+    }
 }

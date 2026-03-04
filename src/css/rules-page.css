@@ -276,6 +276,8 @@
     font-size: 0.95rem;
     line-height: 1.6;
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    word-break: break-word;
+    /* prevent long words forcing overflow */
 }
 
 .rules-list li:last-child {
