@@ -3,10 +3,10 @@ export function initFooter() {
         <footer class="site-footer">
             <div class="footer-container">
                 <div class="footer-logo">
-                    <img src="Access Denied Logo.png" alt="Access Denied Logo" class="logo-img-small">
+                    <img src="AccessDeniedLogo.png" alt="Access Denied Logo" class="logo-img-small">
                 </div>
                 
-                <div class="footer-center">
+                <div class="footer-info">
                     <div class="footer-copy">
                         &copy; 2026 Access Denied CTF.
                     </div>
@@ -32,7 +32,6 @@ export function initFooter() {
     if (placeholder) {
         placeholder.innerHTML = footerTemplate;
     } else {
-        // Fallback: append to body if placeholder not found (for safety)
         if (!document.querySelector('.site-footer')) {
             document.body.insertAdjacentHTML('beforeend', footerTemplate);
         }
