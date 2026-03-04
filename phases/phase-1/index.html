@@ -35,7 +35,7 @@
                     <span class="channel-hash">#</span>
                     <span class="channel-name">general</span>
                 </a>
-                <a href="#" class="channel-item disabled">
+                <a href="#" class="channel-item" data-channel="development">
                     <span class="channel-hash">#</span>
                     <span class="channel-name">development</span>
                     <svg class="channel-lock" width="14" height="14" viewBox="0 0 24 24" fill="none"
@@ -44,7 +44,7 @@
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
                 </a>
-                <a href="#" class="channel-item disabled">
+                <a href="#" class="channel-item" data-channel="help">
                     <span class="channel-hash">#</span>
                     <span class="channel-name">help</span>
                     <svg class="channel-lock" width="14" height="14" viewBox="0 0 24 24" fill="none"
@@ -53,7 +53,7 @@
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
                 </a>
-                <a href="#" class="channel-item disabled">
+                <a href="#" class="channel-item" data-channel="off-topic">
                     <span class="channel-hash">#</span>
                     <span class="channel-name">off-topic</span>
                     <svg class="channel-lock" width="14" height="14" viewBox="0 0 24 24" fill="none"
@@ -151,30 +151,7 @@
             <div class="members-header" style="margin-top: 1rem;">
                 <h4>Offline — <span id="memberCount">Loading...</span></h4>
             </div>
-            <div class="member-item offline">
-                <div class="member-avatar">B</div>
-                <div class="member-info">
-                    <span class="member-name">ByteBandit</span>
-                </div>
-            </div>
-            <div class="member-item offline">
-                <div class="member-avatar">N</div>
-                <div class="member-info">
-                    <span class="member-name">NullPointer</span>
-                </div>
-            </div>
-            <div class="member-item offline">
-                <div class="member-avatar">W</div>
-                <div class="member-info">
-                    <span class="member-name">WhiteHat_99</span>
-                </div>
-            </div>
-            <div class="member-item offline">
-                <div class="member-avatar">X</div>
-                <div class="member-info">
-                    <span class="member-name">x0r_m4ster</span>
-                </div>
-            </div>
+            <div id="offlineMembersList"></div>
             <p class="members-note" style="margin-top: 1rem; text-align: center;">...and others</p>
         </aside>
     </div>

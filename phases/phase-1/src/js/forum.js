@@ -17,9 +17,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     await loadUserProfile(user);
     renderMessages();
-    await loadMemberCount();
-    initTour();
     setupChannels();
+
+    const totalMembers = await loadMemberCount();
+    await loadOfflineMembers(totalMembers);
+    initTour();
 });
 
 function setupChannels() {
@@ -48,6 +50,22 @@ function setupChannels() {
                 if (channelTopic) channelTopic.textContent = 'Open discussion for the community.';
                 if (messageInput) messageInput.placeholder = 'Forum is temporarily closed for new messages.';
                 renderGeneralMessages();
+            } else {
+                if (channelTopic) channelTopic.textContent = 'Restricted access.';
+                if (messageInput) messageInput.placeholder = 'You do not have permission to send messages here.';
+
+                if (messagesContainer) {
+                    messagesContainer.innerHTML = `
+                        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--forum-text-muted); padding: 2rem;">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1rem; opacity: 0.5;">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <h3 style="color: var(--forum-text); margin-bottom: 0.5rem;">Access Denied</h3>
+                            <p>You do not have permission to view the message history of #${channelName}.</p>
+                        </div>
+                    `;
+                }
             }
         });
     });
@@ -190,15 +208,90 @@ function renderMessages() {
 
 async function loadMemberCount() {
     const countEl = document.getElementById('memberCount');
-
+    let total = 0;
     try {
         const result = await databases.listDocuments(PHASE_ONE_DB, COMMUNITY_COLLECTION, [
             Query.limit(1)
         ]);
-        if (countEl) countEl.textContent = `${result.total} members`;
+        total = result.total;
+        if (countEl) countEl.textContent = `${total} members`;
     } catch {
         if (countEl) countEl.textContent = 'Unable to load';
     }
+    return total || 200; // Fallback so math works
+}
+
+async function loadOfflineMembers(totalCount) {
+    const listEl = document.getElementById('offlineMembersList');
+    if (!listEl) return;
+
+    listEl.innerHTML = `
+        <div style="display: flex; justify-content: center; padding: 1rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--forum-text-muted)" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
+                <path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite" /></path>
+            </svg>
+        </div>
+    `;
+
+    try {
+        const maxOffset = Math.max(0, totalCount - 15);
+        const randomOffset = Math.floor(Math.random() * maxOffset);
+
+        const result = await databases.listDocuments(PHASE_ONE_DB, COMMUNITY_COLLECTION, [
+            Query.limit(15),
+            Query.select(['displayName', '$id']),
+            Query.offset(randomOffset)
+        ]);
+
+        listEl.innerHTML = '';
+
+        result.documents.forEach(doc => {
+            const name = doc.displayName || 'Unknown User';
+            const initial = name.charAt(0).toUpperCase();
+
+            const div = document.createElement('div');
+            div.className = 'member-item offline';
+            div.innerHTML = `
+                <div class="member-avatar">${initial}</div>
+                <div class="member-info">
+                    <span class="member-name">${name}</span>
+                </div>
+            `;
+
+            div.addEventListener('click', () => showMemberPopup(name));
+            listEl.appendChild(div);
+        });
+    } catch (err) {
+        listEl.innerHTML = '<p class="members-note" style="text-align:center;">Failed to load members.</p>';
+    }
+}
+
+function showMemberPopup(name) {
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay open';
+    overlay.style.zIndex = '9999';
+    overlay.innerHTML = `
+        <div class="modal open" style="background: var(--forum-sidebar); border: 1px solid var(--forum-divider); border-radius: 8px; padding: 2rem; min-width: 300px; text-align: center;">
+            <div style="margin: 0 auto 1rem auto; width: 64px; height: 64px; border-radius: 50%; background: var(--forum-divider); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--forum-text); font-weight: bold;">
+                ${name.charAt(0).toUpperCase()}
+            </div>
+            <h3 style="color: var(--forum-text); font-size: 1.2rem; margin-bottom: 0.5rem;">${name}</h3>
+            <span style="background: rgba(255,255,255,0.05); color: var(--forum-text-muted); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.05em;">Member</span>
+            
+            <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--forum-divider);">
+                <button class="nav-btn" style="width: 100%; border-radius: 4px; padding: 0.6rem; border: none; background: #5865f2; color: white; font-weight: 600; cursor: pointer; text-align: center; justify-content: center;">Close Profile</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const closeBtn = overlay.querySelector('button');
+    closeBtn.addEventListener('click', () => overlay.remove());
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.remove();
+    });
 }
 
 function formatMessageContent(content) {
