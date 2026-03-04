@@ -5,6 +5,6 @@
     "main": "src/main.js",
     "dependencies": {
         "node-appwrite": "^13.0.0",
-        "nodemailer": "^6.9.0"
+        "resend": "^3.2.0"
     }
 }
