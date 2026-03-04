@@ -1,0 +1,168 @@
+.account-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.account-loader {
+    display: flex;
+    justify-content: center;
+    padding: 4rem;
+}
+
+.account-details {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.account-notice {
+    display: flex;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem;
+    background-color: rgba(88, 101, 242, 0.1);
+    border: 1px solid rgba(88, 101, 242, 0.3);
+    border-radius: 8px;
+    align-items: flex-start;
+}
+
+.account-notice svg {
+    color: #5865f2;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.notice-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--forum-text);
+    margin-bottom: 0.3rem;
+}
+
+.notice-desc {
+    font-size: 0.8rem;
+    color: var(--forum-text-muted);
+    line-height: 1.4;
+}
+
+.account-card {
+    background-color: var(--forum-sidebar);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid var(--forum-divider);
+}
+
+.account-avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--forum-divider);
+}
+
+.account-avatar-large {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #5865f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+}
+
+.account-role-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: #5865f2;
+    color: white;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    letter-spacing: 0.03rem;
+}
+
+.account-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.field-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--forum-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+}
+
+.field-value {
+    font-size: 0.95rem;
+    color: var(--forum-text);
+    padding: 0.7rem 0.9rem;
+    background-color: var(--forum-input);
+    border-radius: 6px;
+    border: 1px solid var(--forum-divider);
+    cursor: not-allowed;
+    user-select: text;
+}
+
+.field-sensitive {
+    color: #f0b132;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.field-bio {
+    min-height: 60px;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--forum-text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.15s ease;
+    padding: 0.5rem 0;
+}
+
+.back-link:hover {
+    color: var(--forum-text);
+}
+
+@media (max-width: 768px) {
+    .account-content {
+        padding: 1.5rem 1rem;
+    }
+
+    .account-card {
+        padding: 1.5rem;
+    }
+
+    .account-avatar-large {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+}

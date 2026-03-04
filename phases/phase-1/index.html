@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://scripts.simpleanalyticscdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://backend.access.denied.online; img-src 'self' https://api.dicebear.com https://queue.simpleanalyticscdn.com data:;">
+    <title>ByteVault Community</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/forum.css">
+    <link rel="stylesheet" href="src/css/sidebar.css">
+    <link rel="stylesheet" href="src/css/messages.css">
+    <link rel="stylesheet" href="src/css/hint-bar.css">
+    <link rel="stylesheet" href="src/css/tour.css">
+</head>
+
+<body>
+    <div class="hint-bar" id="hintBar">
+        <div class="hint-bar-content">
+            <svg class="hint-bar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 16v-4"></path>
+                <path d="M12 8h.01"></path>
+            </svg>
+            <span class="hint-bar-text">Phase 1 - Educational Mode. Use the lightbulb button to toggle hints and restart
+                the guided tour.</span>
+            <button class="hint-bar-close" id="hintBarClose" title="Close">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="forum-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2 class="server-name">ByteVault</h2>
+                <p class="server-tagline">Developer Community</p>
+            </div>
+
+            <div class="channel-list">
+                <div class="channel-category">TEXT CHANNELS</div>
+                <a href="#" class="channel-item active">
+                    <span class="channel-hash">#</span>
+                    <span class="channel-name">announcements</span>
+                    <svg class="channel-lock" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </a>
+                <a href="#" class="channel-item disabled">
+                    <span class="channel-hash">#</span>
+                    <span class="channel-name">general</span>
+                    <svg class="channel-lock" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="account.html" class="profile-link" id="profileLink">
+                    <div class="profile-avatar" id="sidebarAvatar">?</div>
+                    <span class="profile-name" id="sidebarUsername">Loading...</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="channel-header">
+                <span class="channel-hash-large">#</span>
+                <h3 class="channel-title">announcements</h3>
+                <span class="channel-topic">Admin-only channel. Important updates and community news.</span>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+                <div class="messages-loader" id="messagesLoader">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b5bac1" stroke-width="2.5"
+                        stroke-linecap="round">
+                        <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
+                        <path d="M12 2a10 10 0 0 1 10 10">
+                            <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12"
+                                dur="0.7s" repeatCount="indefinite" />
+                        </path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="message-input-area">
+                <div class="message-input-wrapper">
+                    <input type="text" class="message-input" placeholder="This channel is read-only" disabled>
+                    <svg class="input-lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+            </div>
+        </main>
+
+        <aside class="members-panel" id="membersPanel">
+            <div class="members-header">
+                <h4>Members</h4>
+            </div>
+            <div class="members-count">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span id="memberCount">Loading...</span>
+            </div>
+            <p class="members-note">Member list is not publicly visible.</p>
+        </aside>
+    </div>
+
+    <button class="hint-toggle-btn" id="hintToggle" title="Toggle hints">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6"></path>
+            <path d="M10 22h4"></path>
+            <path
+                d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14">
+            </path>
+        </svg>
+    </button>
+
+    <script type="module" src="src/js/forum.js"></script>
+    <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt=""
+            referrerpolicy="no-referrer-when-downgrade" /></noscript>
+</body>
+
+</html>

@@ -1,0 +1,128 @@
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background-color: var(--forum-sidebar);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--forum-darker);
+}
+
+.sidebar-header {
+    padding: 1.2rem 1rem;
+    border-bottom: 2px solid var(--forum-darker);
+}
+
+.server-name {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--forum-text);
+    letter-spacing: -0.5px;
+}
+
+.server-tagline {
+    font-size: 0.75rem;
+    color: var(--forum-text-muted);
+    margin-top: 0.2rem;
+}
+
+.channel-list {
+    flex: 1;
+    padding: 0.8rem 0;
+    overflow-y: auto;
+}
+
+.channel-category {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--forum-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    padding: 1rem 1rem 0.4rem;
+}
+
+.channel-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    margin: 0.1rem 0.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--forum-text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.1s ease, color 0.1s ease;
+    gap: 0.4rem;
+}
+
+.channel-item:hover {
+    background-color: var(--forum-hover);
+    color: var(--forum-text);
+}
+
+.channel-item.active {
+    background-color: var(--forum-hover);
+    color: #fff;
+    font-weight: 600;
+}
+
+.channel-item.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.channel-hash {
+    font-size: 1.2rem;
+    font-weight: 600;
+    opacity: 0.6;
+    margin-right: 0.2rem;
+}
+
+.channel-lock {
+    margin-left: auto;
+    opacity: 0.4;
+    flex-shrink: 0;
+}
+
+.sidebar-footer {
+    padding: 0.8rem;
+    border-top: 2px solid var(--forum-darker);
+    background-color: var(--forum-darker);
+}
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    padding: 0.4rem;
+    border-radius: 6px;
+    transition: background-color 0.1s ease;
+}
+
+.profile-link:hover {
+    background-color: var(--forum-hover);
+}
+
+.profile-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--forum-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+}
+
+.profile-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--forum-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

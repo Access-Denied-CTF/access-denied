@@ -515,3 +515,22 @@
 }
 
 /* bonus card moved to its own file so this one isn't super cluttered */
+
+/* dynamic card button states */
+.done-btn {
+    background: #16a34a !important;
+    color: white !important;
+    cursor: pointer !important;
+    border-color: #15803d !important;
+    box-shadow: 4px 4px 0px rgba(21, 128, 61, 0.3) !important;
+}
+
+.done-btn:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 8px 8px 0px rgba(21, 128, 61, 0.4) !important;
+}
+
+.start-btn,
+.continue-btn {
+    cursor: pointer;
+}

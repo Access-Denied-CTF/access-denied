@@ -1,0 +1,8 @@
+Function ID: 1-start-phase
+Description: Initializes Phase 1 for the calling user/team. Assigns a random community member identity and a random target member. Stores the flag (target's recovery_phrase) in PhaseOne/flags. Supports reset to regenerate assignments.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> API key with Databases read/write + Users read + Teams read permissions.
+
+Permissions:
+- Execute access: All users

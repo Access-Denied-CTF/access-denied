@@ -117,7 +117,7 @@
             <div class="challenges-scroll-container" id="phasesScroll">
 
                 <!-- Phase 1 -->
-                <div class="phase-card card-one">
+                <div class="phase-card card-one" data-phase="1">
                     <div class="card-content">
                         <div class="phase-number">01</div>
                         <h3 class="card-title">The Silent Thief</h3>
@@ -137,7 +137,7 @@
                 </div>
 
                 <!-- Phase 2 -->
-                <div class="phase-card card-two">
+                <div class="phase-card card-two" data-phase="2">
                     <div class="card-content">
                         <div class="phase-number">02</div>
                         <h3 class="card-title">The Perfect Imposter</h3>
@@ -156,7 +156,7 @@
                 </div>
 
                 <!-- Phase 3 -->
-                <div class="phase-card card-three">
+                <div class="phase-card card-three" data-phase="3">
                     <div class="card-content">
                         <div class="phase-number">03</div>
                         <h3 class="card-title">The Deep Threat</h3>
@@ -176,7 +176,7 @@
                 </div>
 
                 <!-- Phase 4 -->
-                <div class="phase-card card-four">
+                <div class="phase-card card-four" data-phase="4">
                     <div class="card-content">
                         <div class="phase-number">04</div>
                         <h3 class="card-title">The System Ghost</h3>
@@ -350,9 +350,11 @@
         import { initNav } from './src/js/nav.js';
         import { handleOAuthCallback } from './src/js/auth-flow.js';
         import { initFooter } from './src/js/footer.js';
+        import { initPhaseCards } from './src/js/phase-cards.js';
         initNav();
         handleOAuthCallback();
         initFooter();
+        initPhaseCards();
     </script>
     <!-- 100% privacy-first analytics -->
     <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>

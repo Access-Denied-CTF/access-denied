@@ -52,7 +52,11 @@ export default async ({ req, res, log, error }) => {
                     entity_type: entityType,
                     max_phase: doc.max_phase,
                     started: true,
-                    updated_at: doc.updated_at
+                    updated_at: doc.updated_at,
+                    phase_1_status: doc.phase_1_status || 'locked',
+                    phase_2_status: doc.phase_2_status || 'locked',
+                    phase_3_status: doc.phase_3_status || 'locked',
+                    phase_4_status: doc.phase_4_status || 'locked'
                 });
             }
         } catch (e) {
@@ -65,7 +69,11 @@ export default async ({ req, res, log, error }) => {
             entity_id: entityId,
             entity_type: entityType,
             max_phase: 0,
-            started: false
+            started: false,
+            phase_1_status: 'locked',
+            phase_2_status: 'locked',
+            phase_3_status: 'locked',
+            phase_4_status: 'locked'
         });
 
     } catch (err) {

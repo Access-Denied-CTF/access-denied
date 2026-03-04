@@ -1,0 +1,8 @@
+Function ID: 1-seed-community
+Description: One-time function to populate the community-members collection with 200 fake users. Run manually once. Creates diverse members with realistic data including unique recovery phrases.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> API key with Databases write permissions.
+
+Permissions:
+- Execute access: Admin only (run manually from console)

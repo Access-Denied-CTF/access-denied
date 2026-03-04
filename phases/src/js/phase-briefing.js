@@ -1,0 +1,222 @@
+import { account, callFunction } from '../../../src/js/appwrite.js';
+import { showToast } from '../../../src/js/toast.js';
+import { setBtnLoading } from '../../../src/js/utils.js';
+import { showConfirm } from '../../../src/js/modal.js';
+import { PHASES } from './phase-data.js';
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const params = new URLSearchParams(window.location.search);
+    const phaseNum = parseInt(params.get('phase'));
+    const phaseData = PHASES[phaseNum];
+
+    if (!phaseData) {
+        showToast('Invalid phase.', 'error');
+        setTimeout(() => { window.location.href = '../index.html'; }, 1000);
+        return;
+    }
+
+    const loader = document.getElementById('pageLoader');
+    const content = document.getElementById('briefingContent');
+    const sandboxOverlay = document.getElementById('sandboxOverlay');
+
+    let user;
+    try {
+        user = await account.get();
+    } catch {
+        showToast('You need to log in first.', 'error');
+        setTimeout(() => { window.location.href = '../login.html'; }, 1000);
+        return;
+    }
+
+    let phaseInfo;
+    try {
+        phaseInfo = await callFunction(`1-get-phase-info`, { phase: phaseNum });
+    } catch {
+        showToast('Failed to load phase info.', 'error');
+        setTimeout(() => { window.location.href = '../index.html'; }, 1500);
+        return;
+    }
+
+    if (!phaseInfo.ok) {
+        showToast(phaseInfo.message || 'You cannot access this phase yet.', 'error');
+        setTimeout(() => { window.location.href = '../index.html'; }, 1500);
+        return;
+    }
+
+    renderPhaseInfo(phaseData, phaseNum);
+    renderActions(phaseInfo, phaseData, phaseNum, sandboxOverlay);
+
+    loader.style.display = 'none';
+    content.style.display = '';
+});
+
+function renderPhaseInfo(data, num) {
+    document.getElementById('phaseNum').textContent = `PHASE ${data.num}`;
+    document.getElementById('phaseTitle').textContent = data.title;
+    document.getElementById('phaseTagline').textContent = data.tagline;
+    document.getElementById('phaseDesc').innerHTML = data.description;
+    document.getElementById('phaseLayers').textContent = data.layers;
+    document.getElementById('phaseReward').textContent = data.reward;
+    document.getElementById('phaseMascot').src = data.mascotPath;
+    document.title = `Phase ${data.num}: ${data.title} - Access Denied? CTF`;
+}
+
+function renderActions(phaseInfo, phaseData, phaseNum, sandboxOverlay) {
+    const container = document.getElementById('phaseActions');
+    container.innerHTML = '';
+
+    if (phaseInfo.status === 'completed') {
+        renderCompletedState(container, phaseData);
+        return;
+    }
+
+    if (phaseInfo.status === 'started') {
+        renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phaseInfo);
+        return;
+    }
+
+    renderReadyState(container, phaseData, phaseNum, sandboxOverlay);
+}
+
+function renderCompletedState(container, phaseData) {
+    const rewardCard = document.createElement('div');
+    rewardCard.className = 'reward-card';
+
+    let rewardHtml = '<h3>Phase Complete!</h3>';
+
+    if (phaseData.rewardLinks && phaseData.rewardLinks.length > 0) {
+        phaseData.rewardLinks.forEach(link => {
+            rewardHtml += `<p><a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}</a></p>`;
+            if (link.note) {
+                rewardHtml += `<p style="font-size:0.9rem;opacity:0.8;">${link.note}</p>`;
+            }
+        });
+    }
+
+    if (phaseData.rewardNote) {
+        rewardHtml += `<p style="margin-top:1rem;font-size:0.95rem;">${phaseData.rewardNote}</p>`;
+    }
+
+    rewardCard.innerHTML = rewardHtml;
+    container.appendChild(rewardCard);
+}
+
+function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phaseInfo) {
+    const card = document.createElement('div');
+    card.className = 'phase-mission-card';
+
+    let missionHtml = '<h3>Your Mission</h3>';
+    if (phaseInfo.targetUsername) {
+        missionHtml += `<p>Find the <strong>recovery phrase</strong> of the member with username: <strong>${phaseInfo.targetUsername}</strong></p>`;
+    }
+    missionHtml += `<p style="margin-top:0.8rem;font-size:0.95rem;color:var(--grey);">Enter the flag below when you find it. You can also open the phase in a new tab.</p>`;
+    card.innerHTML = missionHtml;
+    container.appendChild(card);
+
+    const flagRow = document.createElement('div');
+    flagRow.className = 'flag-input-row';
+    const flagInput = document.createElement('input');
+    flagInput.type = 'text';
+    flagInput.className = 'auth-input';
+    flagInput.placeholder = 'Enter the flag here...';
+    flagInput.id = 'flagInput';
+    const verifyBtn = document.createElement('button');
+    verifyBtn.type = 'button';
+    verifyBtn.className = 'auth-btn';
+    verifyBtn.textContent = 'Verify';
+    verifyBtn.id = 'verifyFlagBtn';
+    flagRow.appendChild(flagInput);
+    flagRow.appendChild(verifyBtn);
+    container.appendChild(flagRow);
+
+    verifyBtn.addEventListener('click', async () => {
+        const flag = flagInput.value.trim();
+        if (!flag) {
+            showToast('Enter the flag first.', 'error');
+            return;
+        }
+        setBtnLoading(verifyBtn, true, 'Verify');
+        try {
+            const result = await callFunction('1-verify-flag', { phase: phaseNum, flag });
+            if (result.ok && result.correct) {
+                showToast('Correct! Phase completed!', 'success');
+                setTimeout(() => window.location.reload(), 1500);
+            } else {
+                showToast(result.message || 'Incorrect flag. Try again.', 'error');
+                setBtnLoading(verifyBtn, false, 'Verify');
+            }
+        } catch {
+            showToast('Verification failed. Try again.', 'error');
+            setBtnLoading(verifyBtn, false, 'Verify');
+        }
+    });
+
+    flagInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyBtn.click();
+    });
+
+    const openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.className = 'auth-btn';
+    openBtn.textContent = 'Open Phase';
+    openBtn.style.backgroundColor = 'var(--dark)';
+    openBtn.addEventListener('click', () => {
+        window.open(phaseData.phaseUrl, '_blank');
+    });
+    container.appendChild(openBtn);
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'auth-btn reset-btn';
+    resetBtn.textContent = 'Reset Sandbox';
+    resetBtn.addEventListener('click', async () => {
+        const confirmed = await showConfirm(
+            'Reset Sandbox?',
+            'This will regenerate your environment and flag. Your old flag will no longer work. Are you sure?',
+            'Reset',
+            'Cancel'
+        );
+        if (!confirmed) return;
+        sandboxOverlay.style.display = 'flex';
+        try {
+            const result = await callFunction('1-start-phase', { phase: phaseNum, reset: true });
+            if (result.ok) {
+                showToast('Sandbox reset. New flag generated.', 'success');
+                setTimeout(() => window.location.reload(), 1000);
+            } else {
+                showToast(result.message || 'Reset failed.', 'error');
+                sandboxOverlay.style.display = 'none';
+            }
+        } catch {
+            showToast('Reset failed. Try again.', 'error');
+            sandboxOverlay.style.display = 'none';
+        }
+    });
+    container.appendChild(resetBtn);
+}
+
+function renderReadyState(container, phaseData, phaseNum, sandboxOverlay) {
+    const startBtn = document.createElement('button');
+    startBtn.type = 'button';
+    startBtn.className = 'auth-btn';
+    startBtn.textContent = 'Start Phase';
+    startBtn.id = 'startPhaseBtn';
+
+    startBtn.addEventListener('click', async () => {
+        sandboxOverlay.style.display = 'flex';
+        try {
+            const result = await callFunction('1-start-phase', { phase: phaseNum });
+            if (result.ok) {
+                window.open(phaseData.phaseUrl, '_blank');
+                setTimeout(() => window.location.reload(), 500);
+            } else {
+                showToast(result.message || 'Failed to start phase.', 'error');
+                sandboxOverlay.style.display = 'none';
+            }
+        } catch {
+            showToast('Failed to start phase. Try again.', 'error');
+            sandboxOverlay.style.display = 'none';
+        }
+    });
+    container.appendChild(startBtn);
+}

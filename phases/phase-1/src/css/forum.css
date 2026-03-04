@@ -1,0 +1,77 @@
+:root {
+    --forum-bg: #313338;
+    --forum-sidebar: #2b2d31;
+    --forum-darker: #1e1f22;
+    --forum-text: #dbdee1;
+    --forum-text-muted: #949ba4;
+    --forum-text-dim: #6d6f78;
+    --forum-accent: #5865f2;
+    --forum-green: #23a559;
+    --forum-divider: #3f4147;
+    --forum-hover: #35373c;
+    --forum-input: #383a40;
+    --forum-admin: #f0b132;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background-color: var(--forum-bg);
+    color: var(--forum-text);
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.forum-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .members-panel {
+        display: none;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        height: 100%;
+        z-index: 1000;
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .forum-layout {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .channel-header {
+        padding: 0.8rem 1rem;
+    }
+
+    .channel-title {
+        font-size: 1rem;
+    }
+
+    .channel-topic {
+        display: none;
+    }
+}
