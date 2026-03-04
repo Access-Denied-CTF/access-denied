@@ -1,3 +1,8 @@
+import rac2Img from '../../../images/Rac-2.png';
+import chameleonImg from '../../../images/surr-chameleon.svg';
+import octopusImg from '../../../images/urban-line-octopus.svg';
+import creatureImg from '../../../images/surr-creature-2.svg';
+
 export const PHASES = {
     1: {
         num: '01',
@@ -8,7 +13,7 @@ export const PHASES = {
 <p>Once you start, you can come back to this page anytime to enter the flag you found. The phase will open in a new tab so you can work on it side by side.</p>`,
         layers: '1',
         reward: 'Certificate + 6-Month DataCamp Premium',
-        mascotPath: '../images/Rac-2.png',
+        mascotPath: rac2Img,
         phaseUrl: 'phase-1/index.html',
         rewardLinks: [
             {
@@ -26,7 +31,7 @@ export const PHASES = {
         description: '<p>Details coming soon...</p>',
         layers: '?',
         reward: 'Hidden (^-^*)',
-        mascotPath: '../images/surr-chameleon.svg',
+        mascotPath: chameleonImg,
         phaseUrl: null,
         rewardLinks: [],
         rewardNote: ''
@@ -38,7 +43,7 @@ export const PHASES = {
         description: '<p>Details coming soon...</p>',
         layers: '?',
         reward: '50 EGP + Domain (.tech/.online)',
-        mascotPath: '../images/urban-line-octopus.svg',
+        mascotPath: octopusImg,
         phaseUrl: null,
         rewardLinks: [],
         rewardNote: ''
@@ -50,7 +55,7 @@ export const PHASES = {
         description: '<p>Details coming soon...</p>',
         layers: '?',
         reward: '1000 EGP Grand Prize',
-        mascotPath: '../images/surr-creature-2.svg',
+        mascotPath: creatureImg,
         phaseUrl: null,
         rewardLinks: [],
         rewardNote: ''

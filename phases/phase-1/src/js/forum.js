@@ -1,6 +1,5 @@
 import { account, databases } from './forum-appwrite.js';
-import { MESSAGES, ADMIN_USER } from './admin-messages.js';
-import { initHintBar } from './hint-bar.js';
+import { MESSAGES, ADMINS } from './admin-messages.js';
 import { initTour } from './tour.js';
 import { Query } from 'appwrite';
 
@@ -19,9 +18,54 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadUserProfile(user);
     renderMessages();
     await loadMemberCount();
-    initHintBar();
     initTour();
+    setupChannels();
 });
+
+function setupChannels() {
+    const channels = document.querySelectorAll('.channel-item');
+    const messagesContainer = document.getElementById('messagesContainer');
+    const channelTitle = document.querySelector('.channel-title');
+    const channelTopic = document.querySelector('.channel-topic');
+    const messageInput = document.querySelector('.message-input');
+
+    channels.forEach(channel => {
+        channel.addEventListener('click', (e) => {
+            e.preventDefault();
+            const channelName = channel.dataset.channel;
+            if (!channelName) return;
+
+            // Update active state
+            channels.forEach(c => c.classList.remove('active'));
+            channel.classList.add('active');
+
+            // Update header
+            if (channelTitle) channelTitle.textContent = channelName;
+
+            if (channelName === 'announcements') {
+                if (channelTopic) channelTopic.textContent = 'Admin-only channel. Important updates and community news.';
+                if (messageInput) messageInput.placeholder = 'This channel is read-only';
+                renderMessages();
+            } else {
+                if (channelTopic) channelTopic.textContent = 'General discussion for ' + channelName + '.';
+                if (messageInput) messageInput.placeholder = 'You do not have permission to send messages here.';
+
+                if (messagesContainer) {
+                    messagesContainer.innerHTML = `
+                        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--forum-text-muted); padding: 2rem;">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1rem; opacity: 0.5;">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <h3 style="color: var(--forum-text); margin-bottom: 0.5rem;">Access Denied</h3>
+                            <p>You do not have permission to view the message history of #${channelName}.</p>
+                        </div>
+                    `;
+                }
+            }
+        });
+    });
+}
 
 async function loadUserProfile(user) {
     const sidebarUsername = document.getElementById('sidebarUsername');
@@ -78,15 +122,16 @@ function renderMessages() {
         }
 
         const contentHtml = formatMessageContent(msg.content);
+        const author = ADMINS[msg.author] || ADMINS['sys0'];
 
         group.innerHTML = `
             <div class="message-wrapper">
-                <div class="message-avatar admin-avatar">${ADMIN_USER.avatar}</div>
+                <div class="message-avatar admin-avatar" style="background-color: ${author.color}">${author.avatar}</div>
                 <div class="message-body">
                     ${pinnedHtml}
                     <div class="message-header">
-                        <span class="message-author admin-name">${ADMIN_USER.username}</span>
-                        <span class="message-badge">Admin</span>
+                        <span class="message-author admin-name" style="color: ${author.color}">${author.username}</span>
+                        <span class="message-badge" style="background-color: ${author.color}">${author.role}</span>
                         <span class="message-timestamp">${formatTimestamp(msg.timestamp)}</span>
                     </div>
                     <div class="message-text">${contentHtml}</div>
@@ -96,6 +141,11 @@ function renderMessages() {
 
         container.appendChild(group);
     });
+
+    // Discord style - scroll to bottom on load
+    setTimeout(() => {
+        container.scrollTop = container.scrollHeight;
+    }, 10);
 }
 
 async function loadMemberCount() {

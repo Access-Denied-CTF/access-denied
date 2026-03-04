@@ -89,9 +89,29 @@ function resolvePhaseStatus(progress, phaseNum) {
 }
 
 export async function initPhaseCards() {
+    // Set all buttons to loading state initially
+    import('./utils.js').then(({ getSpinnerSvg }) => {
+        for (let i = 1; i <= PHASE_COUNT; i++) {
+            const btn = getCardButton(i);
+            if (btn) {
+                btn.innerHTML = `${getSpinnerSvg(18, false)} Loading...`;
+                btn.classList.add('locked-btn');
+                btn.style.cursor = 'wait';
+            }
+        }
+    });
+
     try {
         await account.get();
     } catch {
+        // If not logged in, revert loading text if desired, or let resolvePhaseStatus handle default view.
+        for (let i = 1; i <= PHASE_COUNT; i++) {
+            const btn = getCardButton(i);
+            updateCardButton(btn, 'locked', i);
+        }
+        // phase 1 should be unlocked for guests too as per existing logic
+        const btn1 = getCardButton(1);
+        updateCardButton(btn1, 'unlocked', 1);
         return;
     }
 

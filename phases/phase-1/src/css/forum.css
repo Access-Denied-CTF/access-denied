@@ -75,3 +75,28 @@ body {
         display: none;
     }
 }
+
+/* Custom Scrollbar - Discord Style */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--forum-darker);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--forum-divider);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--forum-darker) transparent;
+}
