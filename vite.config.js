@@ -3,6 +3,7 @@ import { resolve } from 'path';
 
 export default defineConfig({
     build: {
+        sourcemap: false,
         rollupOptions: {
             input: {
                 main: resolve(__dirname, 'index.html'),
