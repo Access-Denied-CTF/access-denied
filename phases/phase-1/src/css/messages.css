@@ -216,7 +216,6 @@
     background-color: var(--forum-sidebar);
     border-left: 1px solid var(--forum-darker);
     padding: 1rem;
-    overflow-y: auto;
 }
 
 .members-header h4 {
@@ -249,41 +248,6 @@
     font-size: 0.8rem;
     color: var(--forum-text-dim);
     line-height: 1.4;
-}
-
-.reactions-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-top: 0.4rem;
-}
-
-.reaction-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.15rem 0.5rem;
-    background-color: rgba(88, 101, 242, 0.15);
-    border: 1px solid rgba(88, 101, 242, 0.3);
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.reaction-pill:hover {
-    background-color: rgba(88, 101, 242, 0.25);
-    border-color: rgba(88, 101, 242, 0.5);
-}
-
-.reaction-emoji {
-    font-size: 0.85rem;
-    line-height: 1;
-}
-
-.reaction-count {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--forum-text-muted);
 }
 
 .member-item {

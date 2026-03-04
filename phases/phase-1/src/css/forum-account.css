@@ -4,6 +4,7 @@
     padding: 2rem;
     display: flex;
     flex-direction: column;
+    min-height: 0;
 }
 
 .account-loader {
@@ -90,6 +91,29 @@
     padding: 0.25rem 0.6rem;
     border-radius: 4px;
     letter-spacing: 0.03rem;
+    width: fit-content;
+}
+
+.account-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.account-display-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--forum-text);
+}
+
+.field-warning {
+    color: #f0b132;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-left: 0.5rem;
 }
 
 .account-fields {

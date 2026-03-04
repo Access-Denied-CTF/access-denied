@@ -88,6 +88,9 @@
     padding: 0.8rem;
     border-top: 2px solid var(--forum-darker);
     background-color: var(--forum-darker);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
 }
 
 .profile-link {
@@ -98,6 +101,8 @@
     padding: 0.4rem;
     border-radius: 6px;
     transition: background-color 0.1s ease;
+    flex: 1;
+    min-width: 0;
 }
 
 .profile-link:hover {
@@ -125,4 +130,22 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.sidebar-exit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: var(--forum-text-muted);
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.sidebar-exit-btn:hover {
+    background-color: var(--forum-hover);
+    color: var(--forum-text);
 }
