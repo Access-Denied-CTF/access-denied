@@ -24,7 +24,7 @@ export async function initNav() {
         const user = await account.get();
 
         // user is logged in - show "account"
-        accountLink.href = 'account.html';
+        accountLink.href = '/account.html';
         accountLink.innerHTML = `
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -35,7 +35,7 @@ export async function initNav() {
         `;
     } catch {
         // not logged in - show "sign in"
-        accountLink.href = 'login.html';
+        accountLink.href = '/login.html';
         accountLink.innerHTML = `
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">

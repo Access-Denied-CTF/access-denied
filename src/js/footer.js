@@ -23,8 +23,8 @@ export function initFooter() {
                 </div>
 
                 <div class="footer-links">
-                    <a href="rules.html">Rules</a>
-                    <a href="scoreboard.html">Scoreboard</a>
+                    <a href="/rules.html">Rules</a>
+                    <a href="/scoreboard.html">Scoreboard</a>
                 </div>
             </div>
         </footer>

@@ -3,10 +3,10 @@ import { account, callFunction } from './appwrite.js';
 const PHASE_COUNT = 4;
 
 const PHASE_URLS = {
-    1: 'phases/phase-briefing.html?phase=1',
-    2: 'phases/phase-briefing.html?phase=2',
-    3: 'phases/phase-briefing.html?phase=3',
-    4: 'phases/phase-briefing.html?phase=4'
+    1: '/phases/phase-briefing.html?phase=1',
+    2: '/phases/phase-briefing.html?phase=2',
+    3: '/phases/phase-briefing.html?phase=3',
+    4: '/phases/phase-briefing.html?phase=4'
 };
 
 const lockSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

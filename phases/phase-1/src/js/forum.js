@@ -240,14 +240,14 @@ async function loadOfflineMembers(totalCount) {
 
         const result = await databases.listDocuments(PHASE_ONE_DB, COMMUNITY_COLLECTION, [
             Query.limit(15),
-            Query.select(['displayName', '$id']),
+            Query.select(['display_name', '$id']),
             Query.offset(randomOffset)
         ]);
 
         listEl.innerHTML = '';
 
         result.documents.forEach(doc => {
-            const name = doc.displayName || 'Unknown User';
+            const name = doc.display_name || 'Unknown User';
             const initial = name.charAt(0).toUpperCase();
 
             const div = document.createElement('div');
