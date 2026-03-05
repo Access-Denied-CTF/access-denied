@@ -5,6 +5,32 @@ const PHASE_ONE_DB = 'PhaseOne';
 const COMMUNITY_COLLECTION = 'community-members';
 
 document.addEventListener('DOMContentLoaded', async () => {
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    if (mobileMenuBtn && sidebar && sidebarOverlay) {
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.add('show');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('show');
+        });
+
+        const channels = document.querySelectorAll('.channel-item');
+        channels.forEach(channel => {
+            channel.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('open');
+                    sidebarOverlay.classList.remove('show');
+                }
+            });
+        });
+    }
+
     let user;
     try {
         user = await account.get();

@@ -182,6 +182,8 @@ async function loadUserProfile(user) {
 
 function renderMessages() {
     const container = document.getElementById('messagesContainer');
+    if (!container) return;
+
     const loader = document.getElementById('messagesLoader');
     if (loader) loader.remove();
 
