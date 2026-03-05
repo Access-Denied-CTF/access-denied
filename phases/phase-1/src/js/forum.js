@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadUserProfile(user);
     renderMessages();
     setupChannels();
+    setupOnlineMembers();
 
     const totalMembers = await loadMemberCount();
     await loadOfflineMembers(totalMembers);
@@ -239,7 +240,7 @@ async function loadOfflineMembers(totalCount) {
         const randomOffset = Math.floor(Math.random() * maxOffset);
 
         const result = await databases.listDocuments(PHASE_ONE_DB, COMMUNITY_COLLECTION, [
-            Query.limit(15),
+            Query.limit(5),
             Query.select(['display_name', '$id']),
             Query.offset(randomOffset)
         ]);
@@ -267,17 +268,34 @@ async function loadOfflineMembers(totalCount) {
     }
 }
 
-function showMemberPopup(name) {
+function setupOnlineMembers() {
+    const onlineMembers = document.querySelectorAll('.online-member');
+    onlineMembers.forEach(member => {
+        member.style.cursor = 'pointer';
+        member.addEventListener('click', () => {
+            const name = member.dataset.name;
+            const role = member.dataset.role;
+            const color = member.dataset.color || 'var(--forum-text)';
+            showMemberPopup(name, role, color);
+        });
+    });
+}
+
+function showMemberPopup(name, role = 'Member', color = 'var(--forum-text)') {
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay open';
     overlay.style.zIndex = '9999';
+
+    // Some basic parsing if CSS variables are passed as color to use in styles
+    const bgColor = color.startsWith('var') || color.startsWith('#') ? color : 'var(--forum-divider)';
+
     overlay.innerHTML = `
         <div class="modal open" style="background: var(--forum-sidebar); border: 1px solid var(--forum-divider); border-radius: 8px; padding: 2rem; min-width: 300px; text-align: center;">
-            <div style="margin: 0 auto 1rem auto; width: 64px; height: 64px; border-radius: 50%; background: var(--forum-divider); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--forum-text); font-weight: bold;">
+            <div style="margin: 0 auto 1rem auto; width: 64px; height: 64px; border-radius: 50%; background: ${bgColor}; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; font-weight: bold;">
                 ${name.charAt(0).toUpperCase()}
             </div>
-            <h3 style="color: var(--forum-text); font-size: 1.2rem; margin-bottom: 0.5rem;">${name}</h3>
-            <span style="background: rgba(255,255,255,0.05); color: var(--forum-text-muted); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.05em;">Member</span>
+            <h3 style="color: ${bgColor === 'var(--forum-divider)' ? 'var(--forum-text)' : bgColor}; font-size: 1.2rem; margin-bottom: 0.5rem;">${name}</h3>
+            <span style="background: rgba(255,255,255,0.05); color: var(--forum-text-muted); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.05em;">${role}</span>
             
             <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--forum-divider);">
                 <button class="nav-btn" style="width: 100%; border-radius: 4px; padding: 0.6rem; border: none; background: #5865f2; color: white; font-weight: 600; cursor: pointer; text-align: center; justify-content: center;">Close Profile</button>
