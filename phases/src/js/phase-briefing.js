@@ -107,7 +107,7 @@ function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phas
 
     let missionHtml = '<h3>Your Mission</h3>';
     if (phaseInfo.targetUsername) {
-        missionHtml += `<p>Find the <strong>recovery phrase</strong> of the member with username: <strong>${phaseInfo.targetUsername}</strong></p>`;
+        missionHtml += `<p>Find the <strong>recovery phrase (it's something like second password :)</strong> of the member with username: <strong>${phaseInfo.targetUsername}</strong></p>`;
     }
     missionHtml += `<p style="margin-top:0.8rem;font-size:0.95rem;color:var(--grey);">Enter the flag below when you find it. You can also open the phase in a new tab.</p>`;
     card.innerHTML = missionHtml;
