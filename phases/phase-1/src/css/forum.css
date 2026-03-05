@@ -62,6 +62,21 @@ body {
     }
 }
 
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+}
+
+.sidebar-overlay.show {
+    display: block;
+}
+
 @media (max-width: 480px) {
     .channel-header {
         padding: 0.8rem 1rem;

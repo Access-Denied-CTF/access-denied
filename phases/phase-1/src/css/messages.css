@@ -22,6 +22,16 @@
     opacity: 0.6;
 }
 
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--forum-text);
+    cursor: pointer;
+    padding: 0.2rem;
+    margin-right: 0.5rem;
+}
+
 .channel-title {
     font-size: 1.1rem;
     font-weight: 700;
@@ -322,5 +332,9 @@
 
     .message-text {
         font-size: 0.9rem;
+    }
+
+    .mobile-menu-btn {
+        display: block;
     }
 }
