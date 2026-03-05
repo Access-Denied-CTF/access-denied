@@ -7,23 +7,6 @@ const PHASE_ONE_DB = 'PhaseOne';
 const COMMUNITY_COLLECTION = 'community-members';
 
 document.addEventListener('DOMContentLoaded', async () => {
-    let user;
-    try {
-        user = await account.get();
-    } catch {
-        window.location.href = '../../login.html';
-        return;
-    }
-
-    await loadUserProfile(user);
-    renderMessages();
-    setupChannels();
-    setupOnlineMembers();
-
-    const totalMembers = await loadMemberCount();
-    await loadOfflineMembers(totalMembers);
-    initTour();
-
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const sidebar = document.getElementById('sidebar');
     const sidebarOverlay = document.getElementById('sidebarOverlay');
@@ -49,6 +32,25 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         });
     }
+
+    let user;
+    try {
+        user = await account.get();
+    } catch {
+        window.location.href = '../../login.html';
+        return;
+    }
+
+    await loadUserProfile(user);
+    renderMessages();
+    setupChannels();
+    setupOnlineMembers();
+
+    const totalMembers = await loadMemberCount();
+    await loadOfflineMembers(totalMembers);
+    initTour();
+
+
 });
 
 function setupChannels() {
