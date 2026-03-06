@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    renderPhaseInfo(phaseData);
+    renderPhaseInfo(phaseData, phaseNum);
     renderActions(phaseInfo, phaseData, phaseNum, sandboxOverlay);
 
     loader.style.display = 'none';
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 // fills in the phase metadata fields on the page
-function renderPhaseInfo(data) {
+function renderPhaseInfo(data, phaseNum) {
     document.getElementById('phaseNum').textContent = `PHASE ${data.num}`;
     document.getElementById('phaseTitle').textContent = data.title;
     document.getElementById('phaseTagline').textContent = data.tagline;
@@ -66,6 +66,9 @@ function renderPhaseInfo(data) {
         settingCard.style.display = '';
         settingCard.innerHTML = `<h3>Setting</h3><p>${escapeHtml(data.setting)}</p>`;
     }
+
+    // show general mission text before starting
+    renderMissionPreview(phaseNum);
 }
 
 // decides which action state to render based on phase status
@@ -74,7 +77,7 @@ function renderActions(phaseInfo, phaseData, phaseNum, sandboxOverlay) {
     container.innerHTML = '';
 
     if (phaseInfo.status === 'completed') {
-        renderCompletedState(container, phaseData);
+        renderCompletedState(container, phaseData, phaseNum);
         return;
     }
 
@@ -86,12 +89,45 @@ function renderActions(phaseInfo, phaseData, phaseNum, sandboxOverlay) {
     renderReadyState(container, phaseData, phaseNum, sandboxOverlay);
 }
 
+// shows the general mission text before the phase is started
+function renderMissionPreview(phaseNum) {
+    const missionCard = document.getElementById('phaseSetting')?.parentElement?.querySelector('.phase-mission-card');
+    if (missionCard) return;
+
+    const container = document.getElementById('phaseSetting');
+    if (!container) return;
+
+    const card = document.createElement('div');
+    card.className = 'phase-mission-card';
+    card.id = 'missionPreview';
+
+    let html = '<h3>Your Mission</h3>';
+    if (phaseNum === 1) {
+        html += `<p>Find a specific member's <strong>recovery phrase</strong> (a second password). The exact member will be revealed once you start the phase.</p>`;
+    } else if (phaseNum === 2) {
+        html += `<p>Access the <strong>SuperAdmin dashboard</strong> of the Correctora AI employee portal and extract the <strong>AI Provider API Key</strong>. This key controls the company's entire AI grammar engine — losing it means anyone could hijack the service.</p>`;
+    }
+
+    if (html !== '<h3>Your Mission</h3>') {
+        card.innerHTML = html;
+        container.after(card);
+    }
+}
+
 // shows reward links for completed phases
-function renderCompletedState(container, phaseData) {
+function renderCompletedState(container, phaseData, phaseNum) {
+    // remove preview card
+    const preview = document.getElementById('missionPreview');
+    if (preview) preview.remove();
+
     const rewardCard = document.createElement('div');
     rewardCard.className = 'reward-card';
 
     let rewardHtml = '<h3>Phase Complete!</h3>';
+
+    if (phaseNum === 2) {
+        rewardHtml += `<p style="font-size:0.9rem;opacity:0.85;margin-bottom:0.5rem;">We'll send your prize details to your email as soon as possible. Stay tuned!</p>`;
+    }
 
     if (phaseData.rewardLinks && phaseData.rewardLinks.length > 0) {
         phaseData.rewardLinks.forEach(link => {
@@ -112,6 +148,10 @@ function renderCompletedState(container, phaseData) {
 
 // shows mission details, flag input, open/reset buttons for in-progress phases
 function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phaseInfo) {
+    // remove preview card since we now show full details
+    const preview = document.getElementById('missionPreview');
+    if (preview) preview.remove();
+
     const card = document.createElement('div');
     card.className = 'phase-mission-card';
 

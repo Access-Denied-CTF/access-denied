@@ -2,7 +2,7 @@
 import { requireAuth, escapeHtml, getEmployeeAvatar } from './correctora-utils.js';
 import { callFunction } from '../../../../src/js/appwrite.js';
 import { showToast } from '../../../../src/js/toast.js';
-import { EMPLOYEES, TICKETS, RELEASES, STATUS } from './portal-data.js';
+import { EMPLOYEES, TICKETS, RELEASES, STATUS, ERRORS } from './portal-data.js';
 
 // portal state
 let currentSection = 'overview';
@@ -77,7 +77,7 @@ function renderSection(section) {
     }
 }
 
-// renders the overview section with status, releases, and superadmin panels
+// renders the overview section with status, releases, errors, and superadmin panels
 function renderOverview(container) {
     container.innerHTML = `
         <h2 class="portal-page-title">Overview</h2>
@@ -85,6 +85,7 @@ function renderOverview(container) {
             ${buildStatusCard()}
             ${buildReleasesCard()}
         </div>
+        ${buildErrorsCard()}
         ${currentRole === 'superAdmin' ? buildApiKeyCard() : ''}
     `;
 
@@ -151,6 +152,38 @@ function buildReleasesCard() {
             </div>
             <div class="portal-card-body">
                 <div class="releases-list">${releasesHtml}</div>
+            </div>
+        </div>
+    `;
+}
+
+// builds the recent errors card html
+function buildErrorsCard() {
+    const errorsHtml = ERRORS.map(e => `
+        <div class="error-item error-level-${escapeHtml(e.level)}">
+            <div class="error-header">
+                <span class="error-level">${escapeHtml(e.level)}</span>
+                <span class="error-service">${escapeHtml(e.service)}</span>
+                <span class="error-time">${escapeHtml(e.timestamp)}</span>
+            </div>
+            <p class="error-message">${escapeHtml(e.message)}</p>
+            ${e.count > 1 ? `<span class="error-count">${e.count} occurrences</span>` : ''}
+        </div>
+    `).join('');
+
+    return `
+        <div class="portal-card errors-card">
+            <div class="portal-card-header">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <h3>Recent Errors</h3>
+                <span class="error-total">${ERRORS.length} entries</span>
+            </div>
+            <div class="portal-card-body">
+                <div class="errors-list">${errorsHtml}</div>
             </div>
         </div>
     `;

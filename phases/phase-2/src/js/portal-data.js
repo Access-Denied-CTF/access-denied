@@ -34,3 +34,12 @@ export const STATUS = {
     activeUsers: '28,451',
     lastCheck: '2 minutes ago'
 };
+
+export const ERRORS = [
+    { timestamp: 'Mar 06, 10:42 AM', level: 'error', service: 'grammar-engine', message: 'Model inference timeout after 30s — request dropped', count: 23 },
+    { timestamp: 'Mar 06, 09:15 AM', level: 'warning', service: 'api-gateway', message: 'Rate limit threshold reached for free-tier pool (85%)', count: 7 },
+    { timestamp: 'Mar 05, 11:58 PM', level: 'error', service: 'auth-service', message: 'OAuth token refresh failed — upstream provider 503', count: 4 },
+    { timestamp: 'Mar 05, 06:30 PM', level: 'warning', service: 'grammar-engine', message: 'Fallback model activated — primary model memory threshold exceeded', count: 12 },
+    { timestamp: 'Mar 05, 02:12 PM', level: 'error', service: 'document-parser', message: 'PDF extraction failed — unsupported encoding (CP-1256)', count: 1 },
+    { timestamp: 'Mar 04, 09:45 AM', level: 'warning', service: 'api-gateway', message: 'SSL handshake latency spike detected (avg 340ms)', count: 3 }
+];

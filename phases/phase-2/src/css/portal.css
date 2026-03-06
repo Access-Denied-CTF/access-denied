@@ -604,6 +604,117 @@ body {
     letter-spacing: 0.05em;
 }
 
+/* ── errors card ── */
+
+.errors-card {
+    margin-bottom: 1.2rem;
+}
+
+.error-total {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--corr-text-muted);
+    padding: 0.15rem 0.5rem;
+    background: var(--corr-surface);
+    border: 1px solid var(--corr-border);
+    border-radius: 4px;
+}
+
+.errors-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.error-item {
+    padding: 0.7rem 0.85rem;
+    border-radius: 8px;
+    background: var(--corr-bg);
+    border: 1px solid var(--corr-border);
+}
+
+.error-level-error {
+    border-left: 3px solid var(--corr-danger);
+}
+
+.error-level-warning {
+    border-left: 3px solid var(--corr-warn);
+}
+
+.error-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.error-level {
+    font-size: 0.58rem;
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.error-level-error .error-level {
+    background: rgba(248, 81, 73, 0.12);
+    color: #f85149;
+    border: 1px solid rgba(248, 81, 73, 0.2);
+}
+
+.error-level-warning .error-level {
+    background: rgba(210, 153, 34, 0.12);
+    color: #e3b341;
+    border: 1px solid rgba(210, 153, 34, 0.2);
+}
+
+.error-service {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--corr-text-secondary);
+    font-family: 'SFMono-Regular', 'Consolas', monospace;
+}
+
+.error-time {
+    font-size: 0.65rem;
+    color: var(--corr-text-muted);
+    margin-left: auto;
+}
+
+.error-message {
+    font-size: 0.8rem;
+    color: var(--corr-text);
+    line-height: 1.5;
+}
+
+.error-count {
+    display: inline-block;
+    margin-top: 0.3rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--corr-text-muted);
+}
+
+/* ── toast overrides for dark theme ── */
+
+.toast {
+    background: #111111;
+    color: var(--corr-text);
+    border-color: var(--corr-border);
+    box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.4);
+}
+
+.toast.success {
+    border-color: var(--corr-green);
+    box-shadow: 6px 6px 0px var(--corr-green);
+}
+
+.toast.error {
+    border-color: var(--corr-danger);
+    box-shadow: 6px 6px 0px var(--corr-danger);
+}
+
 /* ── responsive ── */
 
 @media (max-width: 1024px) {

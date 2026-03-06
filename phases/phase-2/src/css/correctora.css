@@ -93,21 +93,23 @@ body {
 .corr-emp-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--corr-text-muted);
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--corr-text-secondary);
     text-decoration: none;
-    padding: 0.35rem 0.75rem;
-    border-radius: 6px;
-    border: 1px solid var(--corr-border);
+    padding: 0.5rem 1.1rem;
+    border-radius: 8px;
+    border: 1px solid var(--corr-border-hover);
+    background: var(--corr-elevated);
     transition: all 0.2s ease;
 }
 
 .corr-emp-btn:hover {
-    color: var(--corr-text-secondary);
-    border-color: var(--corr-border-hover);
-    background: var(--corr-elevated);
+    color: var(--corr-text);
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 }
 
 .corr-nav-right {
