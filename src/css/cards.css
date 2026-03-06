@@ -251,7 +251,7 @@
 /* custom tooltip for locked challenges */
 .locked-btn:hover::after {
     /* casual high schooler english per request */
-    content: "Hold up! The CTF hasn't started yet.";
+    content: "Solve the previous phase first!";
     position: absolute;
     bottom: calc(100% + 15px);
     left: 50%;
