@@ -1,13 +1,12 @@
-// check-progress - returns the current progress for a user (solo or team)
-// if in a team, returns team progress. if solo, returns individual progress.
+// returns current progress for a user or their team
 import { Client, Databases, Teams, Users, Query } from 'node-appwrite';
 
 const DB_ID = 'fair';
 const PROGRESS_COLLECTION = 'progress';
 
+// main handler - resolves entity, fetches progress doc, returns phase statuses
 export default async ({ req, res, log, error }) => {
     try {
-        // grab the real user from appwrite's secure headers
         const userId = req.headers['x-appwrite-user-id'];
         if (!userId) {
             return res.json({ ok: false, message: 'Unauthorized. Log in first.' }, 401);
@@ -22,14 +21,12 @@ export default async ({ req, res, log, error }) => {
         const users = new Users(client);
         const teams = new Teams(client);
 
-        // step 1: check if user is in a team
         let entityId = userId;
         let entityType = 'user';
 
         try {
             const memberships = await users.listMemberships(userId);
             if (memberships.total > 0) {
-                // user is in a team, use team progress
                 entityId = memberships.memberships[0].teamId;
                 entityType = 'team';
             }
@@ -37,7 +34,6 @@ export default async ({ req, res, log, error }) => {
             log(`Could not check memberships: ${e.message}`);
         }
 
-        // step 2: fetch progress from collection
         try {
             const docs = await databases.listDocuments(DB_ID, PROGRESS_COLLECTION, [
                 Query.equal('entity_id', [entityId]),
@@ -63,7 +59,6 @@ export default async ({ req, res, log, error }) => {
             log(`Could not fetch progress: ${e.message}`);
         }
 
-        // no progress row found - they havent completed any phase yet
         return res.json({
             ok: true,
             entity_id: entityId,

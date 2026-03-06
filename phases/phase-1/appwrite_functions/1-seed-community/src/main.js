@@ -1,3 +1,4 @@
+// populates the phase 1 community collection with 200 fake members
 import { Client, Databases, ID } from 'node-appwrite';
 
 const PHASE_ONE_DB = 'PhaseOne';
@@ -104,6 +105,7 @@ const NOUNS = [
     'ridge', 'pearl', 'flame', 'grove', 'dusk', 'reef'
 ];
 
+// builds a 4-word phrase with a random number suffix
 function generateRecoveryPhrase() {
     const parts = [];
     for (let i = 0; i < 4; i++) {
@@ -114,6 +116,7 @@ function generateRecoveryPhrase() {
     return parts.join('-') + '-' + num;
 }
 
+// random international phone number
 function generatePhone() {
     const prefix = PHONE_PREFIXES[Math.floor(Math.random() * PHONE_PREFIXES.length)];
     let number = '';
@@ -123,6 +126,7 @@ function generatePhone() {
     return `${prefix} ${number.slice(0, 3)}-${number.slice(3, 6)}-${number.slice(6)}`;
 }
 
+// random date in 2019-2020
 function generateJoinDate() {
     const year = 2019 + Math.floor(Math.random() * 2);
     const month = Math.floor(Math.random() * 12) + 1;
@@ -130,6 +134,7 @@ function generateJoinDate() {
     return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
+// main handler - creates admin + 199 random members and inserts them all
 export default async ({ req, res, log, error }) => {
     try {
         const client = new Client()

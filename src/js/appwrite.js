@@ -1,4 +1,4 @@
-// appwrite client setup - our gateway to the backend
+// appwrite client setup
 import { Client, Account, Functions, Teams } from 'appwrite';
 
 const client = new Client()
@@ -7,40 +7,49 @@ const client = new Client()
 
 const account = new Account(client);
 const functions = new Functions(client);
-
-// poll interval for async function execution
-const POLL_INTERVAL = 1500;
-const MAX_POLLS = 40; // 60s max wait
-
-// helper to call appwrite functions synchronously
-export async function callFunction(functionId, data = {}) {
-    const execution = await functions.createExecution(
-        functionId,
-        JSON.stringify(data),
-        false // strictly false (sync) to get the responseBody back
-    );
-
-    if (execution.status === 'completed') {
-        if (execution.responseBody) {
-            return JSON.parse(execution.responseBody);
-        }
-        return { ok: true };
-    }
-
-    if (execution.status === 'failed') {
-        // try to parse the error from stderr if available
-        let errMsg = 'Function execution failed';
-        if (execution.responseBody && execution.responseBody.includes('message')) {
-            try {
-                errMsg = JSON.parse(execution.responseBody).message || errMsg;
-            } catch { }
-        }
-        throw new Error(errMsg);
-    }
-
-    throw new Error(`Unexpected execution status: ${execution.status}`);
-}
-
 const teams = new Teams(client);
+
+// prevents duplicate simultaneous calls to the same function
+const inflight = new Map();
+
+// calls an appwrite function synchronously, deduplicates in-flight requests
+export async function callFunction(functionId, data = {}) {
+    const key = functionId + ':' + JSON.stringify(data);
+    if (inflight.has(key)) return inflight.get(key);
+
+    const promise = (async () => {
+        const execution = await functions.createExecution(
+            functionId,
+            JSON.stringify(data),
+            false
+        );
+
+        if (execution.status === 'completed') {
+            if (execution.responseBody) {
+                return JSON.parse(execution.responseBody);
+            }
+            return { ok: true };
+        }
+
+        if (execution.status === 'failed') {
+            let errMsg = 'Function execution failed';
+            if (execution.responseBody && execution.responseBody.includes('message')) {
+                try {
+                    errMsg = JSON.parse(execution.responseBody).message || errMsg;
+                } catch { }
+            }
+            throw new Error(errMsg);
+        }
+
+        throw new Error(`Unexpected execution status: ${execution.status}`);
+    })();
+
+    inflight.set(key, promise);
+    try {
+        return await promise;
+    } finally {
+        inflight.delete(key);
+    }
+}
 
 export { client, account, teams };

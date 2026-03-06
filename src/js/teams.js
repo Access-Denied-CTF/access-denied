@@ -1,13 +1,11 @@
-// teams.js - all the team UI logic for the account page
-// uses our custom modal system instead of those nasty browser popups
+// team management ui for the account page
 import { teams, callFunction } from './appwrite.js';
 import { showToast } from './toast.js';
 import { showConfirm, showPrompt, showInviteModal } from './modal.js';
-import { setBtnLoading } from './utils.js';
+import { setBtnLoading, escapeHtml } from './utils.js';
 
 export let currentTeam = null;
 
-// DOM refs
 const teamLoader = document.getElementById('teamLoader');
 const noTeamState = document.getElementById('noTeamState');
 const hasTeamState = document.getElementById('hasTeamState');
@@ -26,14 +24,14 @@ const soloProgressSection = document.getElementById('soloProgressSection');
 const soloProgressFill = document.getElementById('soloProgressFill');
 const soloProgressText = document.getElementById('soloProgressText');
 
-// spinner imported from utils
-
+// toggles the loading spinner overlay
 function setLoader(state) {
     if (teamLoader) teamLoader.style.display = state ? 'flex' : 'none';
     if (noTeamState && state) noTeamState.style.display = 'none';
     if (hasTeamState && state) hasTeamState.style.display = 'none';
 }
 
+// entry point - loads team data and sets up ui
 export async function initTeams() {
     setLoader(true);
     await fetchAndRenderTeam();
@@ -41,20 +39,18 @@ export async function initTeams() {
     setupEventListeners();
 }
 
-// checks if there's an invite token in the URL and shows the join modal
+// handles ?invite= param, shows join modal if present
 async function checkInviteLink() {
     const urlParams = new URLSearchParams(window.location.search);
     const inviteParam = urlParams.get('invite');
 
     if (!inviteParam) return;
 
-    // format: teamId_inviteToken
     const parts = inviteParam.split('_');
     if (parts.length !== 2) return;
 
     const inviteTeamId = parts[0];
 
-    // if user already has a team, show appropriate message
     if (currentTeam) {
         if (currentTeam.$id === inviteTeamId) {
             showToast('You are already in this team!', 'info');
@@ -65,9 +61,7 @@ async function checkInviteLink() {
         return;
     }
 
-    // show our custom invite modal
     showInviteModal(
-        // on confirm (join)
         async (modal) => {
             modal.setLoading(true);
             try {
@@ -93,14 +87,13 @@ async function checkInviteLink() {
                 showToast(err.message, 'error');
             }
         },
-        // on decline
         () => {
             window.history.replaceState({}, document.title, window.location.pathname);
         }
     );
 }
 
-// fetches team data and renders the right state
+// loads team list and renders either has-team or no-team state
 async function fetchAndRenderTeam() {
     try {
         const userTeams = await teams.list();
@@ -108,7 +101,6 @@ async function fetchAndRenderTeam() {
         if (userTeams.total > 0) {
             currentTeam = userTeams.teams[0];
 
-            // get real member data from our secure function
             try {
                 const memberData = await callFunction('get-team-members', {
                     teamId: currentTeam.$id
@@ -117,7 +109,6 @@ async function fetchAndRenderTeam() {
                 if (memberData.ok) {
                     renderHasTeamState(currentTeam, memberData.members, memberData.progress);
                 } else {
-                    // fallback: use basic team data if function fails
                     renderHasTeamStateFallback(currentTeam);
                 }
             } catch (err) {
@@ -135,12 +126,12 @@ async function fetchAndRenderTeam() {
     }
 }
 
+// shows create-team ui and fetches solo progress
 async function renderNoTeamState() {
     setLoader(false);
     noTeamState.style.display = 'flex';
     hasTeamState.style.display = 'none';
 
-    // fetch solo progress (only when not in a team)
     try {
         const result = await callFunction('check-progress', {});
         if (result.ok && soloProgressSection) {
@@ -152,7 +143,7 @@ async function renderNoTeamState() {
     }
 }
 
-// updates the solo progress bar for users without a team
+// fills the solo progress bar based on completed phase count
 function updateSoloProgressBar(phase) {
     if (!soloProgressFill || !soloProgressText) return;
 
@@ -169,7 +160,7 @@ function updateSoloProgressBar(phase) {
     }
 }
 
-// main render with real member data from our function
+// renders team details with real member data from server
 function renderHasTeamState(team, members, progress) {
     setLoader(false);
     noTeamState.style.display = 'none';
@@ -178,16 +169,13 @@ function renderHasTeamState(team, members, progress) {
     teamNameInput.value = team.name;
     teamCount.textContent = `${members.length} / 3`;
 
-    // invite link
     const inviteDomain = window.location.origin + window.location.pathname;
     const token = team.prefs?.inviteToken || '';
     inviteLinkInput.value = `${inviteDomain}?invite=${team.$id}_${token}`;
 
-    // render progress bar (4 phases total)
     const phase = progress?.max_phase || 0;
     updateProgressBar(phase);
 
-    // render members list with real data
     teamMembersList.innerHTML = '';
     members.forEach(member => {
         const avatar = member.avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${member.userId}`;
@@ -196,10 +184,10 @@ function renderHasTeamState(team, members, progress) {
         const row = document.createElement('div');
         row.className = 'team-member-row';
         row.innerHTML = `
-            <img src="${avatar}" alt="Avatar" class="team-member-avatar">
+            <img src="${escapeHtml(avatar)}" alt="Avatar" class="team-member-avatar">
             <div class="team-member-info">
-                <span class="team-member-name">${member.name || 'Unknown Hacker'} ${badge}</span>
-                <span class="team-member-email">${member.email || 'Hidden'}</span>
+                <span class="team-member-name">${escapeHtml(member.name || 'Unknown Hacker')} ${badge}</span>
+                <span class="team-member-email">${escapeHtml(member.email || 'Hidden')}</span>
             </div>
         `;
         teamMembersList.appendChild(row);
@@ -208,7 +196,7 @@ function renderHasTeamState(team, members, progress) {
     saveTeamNameBtn.disabled = true;
 }
 
-// fallback render if get-team-members function isnt deployed yet
+// fallback render when get-team-members function is unavailable
 function renderHasTeamStateFallback(team) {
     setLoader(false);
     noTeamState.style.display = 'none';
@@ -217,7 +205,6 @@ function renderHasTeamStateFallback(team) {
     teamNameInput.value = team.name;
     const prefs = team.prefs || {};
 
-    // invite link
     const inviteDomain = window.location.origin + window.location.pathname;
     const token = prefs.inviteToken || '';
     inviteLinkInput.value = `${inviteDomain}?invite=${team.$id}_${token}`;
@@ -229,7 +216,7 @@ function renderHasTeamStateFallback(team) {
     saveTeamNameBtn.disabled = true;
 }
 
-// updates the progress bar segments (4 phases)
+// fills team progress bar based on completed phase count
 function updateProgressBar(phase) {
     if (!progressFill || !progressText) return;
 
@@ -246,9 +233,9 @@ function updateProgressBar(phase) {
     }
 }
 
+// wires up all team action buttons
 function setupEventListeners() {
 
-    // Create Team - uses our custom prompt modal now
     if (createTeamBtn) {
         createTeamBtn.addEventListener('click', async () => {
             const desiredName = await showPrompt(
@@ -258,7 +245,6 @@ function setupEventListeners() {
                 'Anonymous Hackers'
             );
 
-            // null means they cancelled
             if (desiredName === null) return;
 
             const originalText = createTeamBtn.textContent;
@@ -280,7 +266,6 @@ function setupEventListeners() {
         });
     }
 
-    // name input change tracking
     if (teamNameInput) {
         teamNameInput.addEventListener('input', () => {
             if (currentTeam && teamNameInput.value.trim() !== currentTeam.name) {
@@ -291,7 +276,6 @@ function setupEventListeners() {
         });
     }
 
-    // save team name
     if (saveTeamNameBtn) {
         saveTeamNameBtn.addEventListener('click', async () => {
             if (!currentTeam) return;
@@ -328,7 +312,6 @@ function setupEventListeners() {
         });
     }
 
-    // copy invite link
     if (copyInviteBtn) {
         copyInviteBtn.addEventListener('click', () => {
             if (!inviteLinkInput.value) return;
@@ -338,7 +321,6 @@ function setupEventListeners() {
         });
     }
 
-    // regenerate invite link - uses custom confirm now
     if (regenInviteBtn) {
         regenInviteBtn.addEventListener('click', async () => {
             if (!currentTeam) return;
@@ -375,7 +357,6 @@ function setupEventListeners() {
         });
     }
 
-    // leave team - uses custom confirm now
     if (leaveTeamBtn) {
         leaveTeamBtn.addEventListener('click', async () => {
             if (!currentTeam) return;

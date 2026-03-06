@@ -1,3 +1,4 @@
+// guided tour overlay that highlights key ui elements on first visit
 const TOUR_DONE_KEY = 'bv_tour_completed';
 
 const TOUR_STEPS = [
@@ -33,6 +34,7 @@ let overlayEl = null;
 let spotlightEl = null;
 let tooltipEl = null;
 
+// kicks off the tour on first visit, double-click hint to replay
 export function initTour() {
     const toggleBtn = document.getElementById('hintToggle');
 
@@ -47,12 +49,14 @@ export function initTour() {
     }
 }
 
+// resets and begins the tour from step 0
 function startTour() {
     currentStep = 0;
     createOverlay();
     showStep(currentStep);
 }
 
+// builds the overlay, spotlight, and tooltip elements
 function createOverlay() {
     cleanup();
 
@@ -69,6 +73,7 @@ function createOverlay() {
     document.body.appendChild(tooltipEl);
 }
 
+// highlights the target element and renders the tooltip for a step
 function showStep(index) {
     const step = TOUR_STEPS[index];
     if (!step) {
@@ -114,6 +119,7 @@ function showStep(index) {
     });
 }
 
+// positions the tooltip near the target without overflowing the viewport
 function positionTooltip(targetRect) {
     const tooltipRect = tooltipEl.getBoundingClientRect();
     const margin = 16;
@@ -136,11 +142,13 @@ function positionTooltip(targetRect) {
     tooltipEl.style.left = `${left}px`;
 }
 
+// marks tour as done and removes all tour elements
 function endTour() {
     localStorage.setItem(TOUR_DONE_KEY, 'true');
     cleanup();
 }
 
+// removes all tour dom elements
 function cleanup() {
     if (overlayEl) { overlayEl.remove(); overlayEl = null; }
     if (spotlightEl) { spotlightEl.remove(); spotlightEl = null; }

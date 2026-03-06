@@ -1,10 +1,10 @@
-// get-team-members - securely fetches real profile data for all team members
-// prevents outsiders from snooping on other teams' data
+// fetches member profiles and progress for a team, only if caller is a member
 import { Client, Teams, Users, Databases, Query } from 'node-appwrite';
 
 const DB_ID = 'fair';
 const PROGRESS_COLLECTION = 'progress';
 
+// main handler - verifies membership, collects profiles, returns with progress
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
@@ -14,7 +14,6 @@ export default async ({ req, res, log, error }) => {
             return res.json({ ok: false, message: 'Missing team ID.' }, 400);
         }
 
-        // grab the real user id from appwrite's secure headers
         const userId = req.headers['x-appwrite-user-id'];
         if (!userId) {
             return res.json({ ok: false, message: 'Unauthorized. Log in first.' }, 401);
@@ -29,7 +28,6 @@ export default async ({ req, res, log, error }) => {
         const users = new Users(client);
         const databases = new Databases(client);
 
-        // step 1: get all members and make sure the requesting user is actually in the team
         let memberships;
         try {
             memberships = await teams.listMemberships(teamId);
@@ -39,11 +37,9 @@ export default async ({ req, res, log, error }) => {
 
         const isMember = memberships.memberships.some(m => m.userId === userId);
         if (!isMember) {
-            // nice try buddy, you're not in this team
             return res.json({ ok: false, message: 'Access denied. You are not a member of this team.' }, 403);
         }
 
-        // step 2: fetch full profile info for each member using the Users API
         const memberProfiles = [];
         for (const membership of memberships.memberships) {
             try {
@@ -58,7 +54,6 @@ export default async ({ req, res, log, error }) => {
                     isOwner: membership.roles.includes('owner')
                 });
             } catch (e) {
-                // if we cant fetch a member's profile, still show them with limited info
                 log(`Could not fetch user ${membership.userId}: ${e.message}`);
                 memberProfiles.push({
                     userId: membership.userId,
@@ -70,7 +65,6 @@ export default async ({ req, res, log, error }) => {
             }
         }
 
-        // step 3: fetch progress data for this team from the progress collection
         let progress = { max_phase: 0, started: false };
         try {
             const docs = await databases.listDocuments(DB_ID, PROGRESS_COLLECTION, [
@@ -84,7 +78,6 @@ export default async ({ req, res, log, error }) => {
                 };
             }
         } catch (e) {
-            // collection might not exist yet or no docs, thats fine
             log(`Could not fetch progress for team ${teamId}: ${e.message}`);
         }
 

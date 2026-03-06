@@ -1,3 +1,4 @@
+// generates and emails a magic link for login or signup
 import { Client, Databases, Users, ID, Query } from 'node-appwrite';
 import { Resend } from 'resend';
 import crypto from 'crypto';
@@ -10,6 +11,7 @@ const MAX_REQUESTS = 3;
 const WINDOW_MINUTES = 10;
 const LINK_EXPIRY_MINUTES = 15;
 
+// main handler - validates email domain, rate-limits, stores token, sends email
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
@@ -109,6 +111,7 @@ export default async ({ req, res, log, error }) => {
     }
 };
 
+// enforces per-email rate limiting within a sliding window
 async function checkRateLimit(databases, email, action) {
     const docs = await databases.listDocuments(DB_ID, RATE_COLLECTION, [
         Query.equal('email', [email]),
@@ -146,6 +149,7 @@ async function checkRateLimit(databases, email, action) {
     }
 }
 
+// basic xss prevention for user-supplied strings in email html
 function escapeHtml(str) {
     if (typeof str !== 'string') return '';
     return str
@@ -155,6 +159,7 @@ function escapeHtml(str) {
         .replace(/"/g, '&quot;');
 }
 
+// renders the branded html email template
 function buildMagicLinkEmail(name, magicLink, type) {
     const actionText = type === 'signup' ? 'complete your registration' : 'log in to your account';
     const btnText = type === 'signup' ? 'COMPLETE REGISTRATION' : 'LOG IN';

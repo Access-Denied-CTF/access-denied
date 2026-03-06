@@ -1,9 +1,10 @@
-// scoreboard.js - fetches and renders the leaderboard
+// scoreboard page - fetches and renders the leaderboard
 import { callFunction } from './appwrite.js';
 import { initNav } from './nav.js';
 import { showToast } from './toast.js';
+import { escapeHtml } from './utils.js';
 
-// turns a timestamp into a readable date
+// formats a timestamp into dd/mm hh:mm
 function formatTime(timestamp) {
     if (!timestamp) return '—';
     const d = new Date(timestamp);
@@ -14,7 +15,7 @@ function formatTime(timestamp) {
     return `${day}/${month} ${hours}:${mins}`;
 }
 
-// rank medal class
+// returns css class for top 3 rank styling
 function rankClass(rank) {
     if (rank === 1) return 'gold';
     if (rank === 2) return 'silver';
@@ -22,15 +23,14 @@ function rankClass(rank) {
     return '';
 }
 
-// builds stacked avatar html - overlapping circles for teams
+// creates stacked or single avatar img html
 function buildAvatarsHtml(avatars) {
     if (!avatars || avatars.length === 0) return '';
     if (avatars.length === 1) {
-        return `<img src="${avatars[0]}" alt="Avatar" class="sb-avatar">`;
+        return `<img src="${escapeHtml(avatars[0])}" alt="Avatar" class="sb-avatar">`;
     }
-    // stacked group for 2-3 members
     const imgs = avatars.map((url, i) =>
-        `<img src="${url}" alt="Avatar" class="sb-avatar" style="z-index: ${avatars.length - i};">`
+        `<img src="${escapeHtml(url)}" alt="Avatar" class="sb-avatar" style="z-index: ${avatars.length - i};">`
     ).join('');
     return `<div class="sb-avatar-stack">${imgs}</div>`;
 }
@@ -45,7 +45,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
         const result = await callFunction('get-scoreboard', {});
 
-        // hide loader
         if (sbLoader) sbLoader.style.display = 'none';
 
         if (!result.ok) {
@@ -54,7 +53,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
-        // render top 10
         if (result.top10.length === 0) {
             tableBody.innerHTML = `<div class="sb-empty">No one has completed any phase yet. Be the first!</div>`;
         } else {
@@ -69,7 +67,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 row.innerHTML = `
                     <span class="sb-rank ${rankClass(entry.rank)}">${entry.rank}</span>
                     ${buildAvatarsHtml(entry.avatars)}
-                    <span class="sb-name">${entry.name} ${entityTag}</span>
+                    <span class="sb-name">${escapeHtml(entry.name)} ${entityTag}</span>
                     <span class="sb-phase">${entry.max_phase}/4</span>
                     <span class="sb-time">${formatTime(entry.updated_at)}</span>
                 `;
@@ -77,7 +75,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         }
 
-        // render my rank
         if (myRankSection) {
             if (result.myRank) {
                 const entityLabel = result.myRank.entity_type === 'team' ? '(Team)' : '(Solo)';
@@ -86,7 +83,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div class="sb-row" style="border: none; padding: 0;">
                         <span class="sb-rank ${rankClass(result.myRank.rank)}">${result.myRank.rank}</span>
                         ${buildAvatarsHtml(result.myRank.avatars)}
-                        <span class="sb-name">${result.myRank.name} <span class="sb-entity-tag ${result.myRank.entity_type === 'team' ? 'team-tag' : ''}">${entityLabel}</span></span>
+                        <span class="sb-name">${escapeHtml(result.myRank.name)} <span class="sb-entity-tag ${result.myRank.entity_type === 'team' ? 'team-tag' : ''}">${entityLabel}</span></span>
                         <span class="sb-phase">${result.myRank.max_phase}/4</span>
                         <span class="sb-time">${formatTime(result.myRank.updated_at)}</span>
                     </div>

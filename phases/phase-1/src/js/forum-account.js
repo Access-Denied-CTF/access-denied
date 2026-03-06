@@ -1,56 +1,30 @@
-import { account, databases } from './forum-appwrite.js';
+// phase-1 forum account page - shows the player's assigned community identity
+import { databases } from './forum-appwrite.js';
 import { Query } from 'appwrite';
-
-const PHASE_ONE_DB = 'PhaseOne';
-const COMMUNITY_COLLECTION = 'community-members';
+import {
+    PHASE_ONE_DB, COMMUNITY_COLLECTION,
+    formatDate, setupMobileMenu, requireAuth,
+    escapeHtml, getMemberAvatar
+} from './forum-utils.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const sidebar = document.getElementById('sidebar');
-    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    setupMobileMenu();
 
-    if (mobileMenuBtn && sidebar && sidebarOverlay) {
-        mobileMenuBtn.addEventListener('click', () => {
-            sidebar.classList.add('open');
-            sidebarOverlay.classList.add('show');
-        });
-
-        sidebarOverlay.addEventListener('click', () => {
-            sidebar.classList.remove('open');
-            sidebarOverlay.classList.remove('show');
-        });
-
-        const channels = document.querySelectorAll('.channel-item');
-        channels.forEach(channel => {
-            channel.addEventListener('click', () => {
-                if (window.innerWidth <= 768) {
-                    sidebar.classList.remove('open');
-                    sidebarOverlay.classList.remove('show');
-                }
-            });
-        });
-    }
-
-    let user;
-    try {
-        user = await account.get();
-    } catch {
-        window.location.href = '../../login.html';
-        return;
-    }
+    const user = await requireAuth();
+    if (!user) return;
 
     const loader = document.getElementById('accountLoader');
     const details = document.getElementById('accountDetails');
 
     try {
         const { callFunction } = await import('../../../../src/js/appwrite.js');
-        const startData = await callFunction('1-start-phase', { phase: 1 });
+        const phaseInfo = await callFunction('1-get-phase-info', { phase: 1 });
 
-        if (!startData.ok || !startData.assignedUsername) {
+        if (!phaseInfo.ok || phaseInfo.status !== 'started' || !phaseInfo.assignedUsername) {
             throw new Error('No assignment data');
         }
 
-        const assignedUsername = startData.assignedUsername;
+        const assignedUsername = phaseInfo.assignedUsername;
 
         const memberDocs = await databases.listDocuments(PHASE_ONE_DB, COMMUNITY_COLLECTION, [
             Query.equal('username', [assignedUsername]),
@@ -64,8 +38,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const member = memberDocs.documents[0];
 
         document.getElementById('sidebarUsername').textContent = member.username;
-        document.getElementById('sidebarAvatar').textContent = member.display_name.charAt(0).toUpperCase();
-        document.getElementById('accountAvatar').textContent = member.display_name.charAt(0).toUpperCase();
+        document.getElementById('sidebarAvatar').innerHTML = `<img src="${getMemberAvatar(member.username, 32)}" alt="" style="width:100%;height:100%;border-radius:50%;">`;
+        document.getElementById('accountAvatar').innerHTML = `<img src="${getMemberAvatar(member.username, 80)}" alt="" style="width:100%;height:100%;border-radius:50%;">`;
         document.getElementById('accountRole').textContent = member.role;
         document.getElementById('fieldUsername').textContent = member.username;
         document.getElementById('fieldDisplayName').textContent = member.display_name;
@@ -75,22 +49,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('fieldJoinDate').textContent = formatDate(member.join_date);
         document.getElementById('fieldBio').textContent = member.bio || 'No bio set.';
 
-    } catch (err) {
+    } catch {
         const prefs = user.prefs || {};
         const handle = prefs.handle || user.name || 'Unknown';
         document.getElementById('sidebarUsername').textContent = handle;
-        document.getElementById('sidebarAvatar').textContent = handle.charAt(0).toUpperCase();
-        document.getElementById('accountAvatar').textContent = handle.charAt(0).toUpperCase();
+        document.getElementById('sidebarAvatar').innerHTML = `<img src="${getMemberAvatar(handle, 32)}" alt="" style="width:100%;height:100%;border-radius:50%;">`;
+        document.getElementById('accountAvatar').innerHTML = `<img src="${getMemberAvatar(handle, 80)}" alt="" style="width:100%;height:100%;border-radius:50%;">`;
         document.getElementById('fieldUsername').textContent = 'Error loading profile data';
     }
 
     loader.style.display = 'none';
     details.style.display = '';
 });
-
-function formatDate(dateStr) {
-    const date = new Date(dateStr);
-    const months = ['January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'];
-    return `${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
-}

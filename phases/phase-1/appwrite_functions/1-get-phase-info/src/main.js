@@ -1,3 +1,4 @@
+// returns phase info and access status for a user or team
 import { Client, Databases, Users, Teams, Query } from 'node-appwrite';
 
 const DB_ID = 'fair';
@@ -5,6 +6,7 @@ const PROGRESS_COLLECTION = 'progress';
 const PHASE_ONE_DB = 'PhaseOne';
 const FLAGS_COLLECTION = 'flags';
 
+// main handler - checks auth, resolves entity, returns phase status + flag data if applicable
 export default async ({ req, res, log, error }) => {
     try {
         const userId = req.headers['x-appwrite-user-id'];
@@ -75,6 +77,7 @@ export default async ({ req, res, log, error }) => {
                 ]);
                 if (flagDocs.total > 0) {
                     result.targetUsername = flagDocs.documents[0].target_username;
+                    result.assignedUsername = flagDocs.documents[0].assigned_username;
                 }
             } catch (e) {
                 log(`Could not fetch flag data: ${e.message}`);
@@ -89,6 +92,7 @@ export default async ({ req, res, log, error }) => {
     }
 };
 
+// gate logic - phase 1 always open, others need previous phase completed
 function checkPhaseAccess(phase, phaseStatus, progress) {
     if (phaseStatus === 'started' || phaseStatus === 'completed') {
         return true;

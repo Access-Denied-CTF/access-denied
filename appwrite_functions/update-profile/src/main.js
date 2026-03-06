@@ -1,13 +1,12 @@
-// update-profile - handles name and avatar changes
-// sanitizes all input before saving
+// updates user handle and avatar with input sanitization
 import { Client, Users } from 'node-appwrite';
 
-// strips html to prevent xss through handles
+// strips non-alphanumeric chars except spaces, hyphens, underscores
 function sanitize(str) {
     return str.replace(/[^a-zA-Z0-9\s-_]/g, '').trim();
 }
 
-// validates that a url looks like a legit dicebear avatar
+// only allows dicebear bottts-neutral urls
 function isValidAvatarUrl(url) {
     try {
         const parsed = new URL(url);
@@ -17,12 +16,12 @@ function isValidAvatarUrl(url) {
     }
 }
 
+// main handler - sanitizes handle, validates avatar url, saves prefs
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
         const { handle, avatarBase64, isRandomAvatar } = body;
 
-        // get the real user id from appwrite's secure headers - no spoofing possible!
         const userId = req.headers['x-appwrite-user-id'];
         if (!userId) {
             return res.json({ ok: false, message: 'Unauthorized. Who are you?' }, 401);
@@ -35,7 +34,6 @@ export default async ({ req, res, log, error }) => {
 
         const users = new Users(client);
 
-        // get current user
         let user;
         try {
             user = await users.get(userId);
@@ -45,7 +43,6 @@ export default async ({ req, res, log, error }) => {
 
         let finalAvatarUrl = user.prefs?.avatar || '';
 
-        // handle avatar update - only allow dicebear URLs
         if (isRandomAvatar && avatarBase64) {
             if (!isValidAvatarUrl(avatarBase64)) {
                 return res.json({ ok: false, message: 'Invalid avatar URL.' }, 400);
@@ -54,7 +51,6 @@ export default async ({ req, res, log, error }) => {
             log(`Saved random dicebear avatar for ${userId}`);
         }
 
-        // sanitize handle and enforce length limits
         let newHandle = sanitize(handle || user.name || 'Hacker');
         if (newHandle.length < 1) newHandle = 'Hacker';
         if (newHandle.length > 64) newHandle = newHandle.substring(0, 64);
@@ -63,7 +59,6 @@ export default async ({ req, res, log, error }) => {
             await users.updateName(userId, newHandle);
         }
 
-        // update preferences
         await users.updatePrefs(userId, {
             ...user.prefs,
             handle: newHandle,

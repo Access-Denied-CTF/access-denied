@@ -1,3 +1,4 @@
+// static admin and message data for the bytevault forum
 export const SERVER_NAME = 'ByteVault';
 export const SERVER_TAGLINE = 'A private community for developers, by developers.';
 
@@ -17,7 +18,7 @@ I architected this secure enclave to serve as an uncompromising sanctuary for so
 
 Standard Operating Procedures:
 - Access is strictly gated. Verification of identity is absolute. If you are reading this, your telemetry cleared the firewall.
-- Do not transmit unfiltered noise. Signal-to-noise ratio must remain exceptionally high. 
+- Do not transmit unfiltered noise. Signal-to-noise ratio must remain exceptionally high.
 - #announcements is a read-only broadcast channel for crucial infrastructure updates.
 
 End of line. Welcome to the grid.`,
@@ -28,7 +29,7 @@ End of line. Welcome to the grid.`,
     {
         id: 'msg-002',
         author: 'cypher',
-        content: `Listen up. System_Zero asked me to lay down the law on security. 
+        content: `Listen up. System_Zero asked me to lay down the law on security.
 
 1. Your profiles are verified manually. I've personally vetted your packet traces before letting you in. DO NOT SHARE YOUR RECOVERY PHRASE. If it leaks, your identity is compromised, and I will purge your access instantly. No appeals, no exceptions.
 2. We log metadata to prevent intrusion, but we don't snoop your DMs.
@@ -43,7 +44,7 @@ Stay paranoid, stay safe.`,
     {
         id: 'msg-003',
         author: 'owl',
-        content: `yoooo 50 members already?! 🔥 that's actually insane. when sys0 set this up i thought it'd just be a few of us geeking out over server configs. 
+        content: `yoooo 50 members already?! 🔥 that's actually insane. when sys0 set this up i thought it'd just be a few of us geeking out over server configs.
 
 quick stats drop:
 - mostly js, python and go devs
@@ -81,7 +82,7 @@ To the developers in the room: The platform structures our permissions robustly.
     {
         id: 'msg-006',
         author: 'owl',
-        content: `ok random question for everybody 🤔: 
+        content: `ok random question for everybody 🤔:
 
 where do you see the dev world in 2026? will AI literally code everything for us? will we still be fighting over vim vs nano? will someone finally invent a printer that just works on the first try?
 
@@ -123,11 +124,11 @@ If you find a zero-day in our config, DM me immediately. You'll get a bounty and
     {
         id: 'msg-009',
         author: 'owl',
-        content: `HELLOOOO DEVS 💻✨ 
-first official ByteVault coding challenge drops next week! 
+        content: `HELLOOOO DEVS 💻✨
+first official ByteVault coding challenge drops next week!
 
 goal: build a web app to solve a problem you physically hate doing manually.
-rules: gotta be deployed. gotta work. 
+rules: gotta be deployed. gotta work.
 prize: ultimate bragging rights and a legendary badge on your profile 🏆
 
 i'll open the submission channel soon. get those keyboards ready! ⌨️🔥`,

@@ -1,3 +1,4 @@
+// phase metadata - titles, descriptions, rewards, and mascot images
 import rac2Img from '../../../images/Rac-2.png';
 import chameleonImg from '../../../images/surr-chameleon.svg';
 import octopusImg from '../../../images/urban-line-octopus.svg';

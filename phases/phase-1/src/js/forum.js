@@ -1,45 +1,19 @@
-import { account, databases } from './forum-appwrite.js';
+// phase-1 forum - main page logic for the bytevault community simulation
+import { databases } from './forum-appwrite.js';
 import { MESSAGES, ADMINS } from './admin-messages.js';
 import { initTour } from './tour.js';
 import { Query } from 'appwrite';
-
-const PHASE_ONE_DB = 'PhaseOne';
-const COMMUNITY_COLLECTION = 'community-members';
+import {
+    PHASE_ONE_DB, COMMUNITY_COLLECTION,
+    formatDate, setupMobileMenu, requireAuth,
+    escapeHtml, getMemberAvatar
+} from './forum-utils.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const sidebar = document.getElementById('sidebar');
-    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    setupMobileMenu();
 
-    if (mobileMenuBtn && sidebar && sidebarOverlay) {
-        mobileMenuBtn.addEventListener('click', () => {
-            sidebar.classList.add('open');
-            sidebarOverlay.classList.add('show');
-        });
-
-        sidebarOverlay.addEventListener('click', () => {
-            sidebar.classList.remove('open');
-            sidebarOverlay.classList.remove('show');
-        });
-
-        const channels = document.querySelectorAll('.channel-item');
-        channels.forEach(channel => {
-            channel.addEventListener('click', () => {
-                if (window.innerWidth <= 768) {
-                    sidebar.classList.remove('open');
-                    sidebarOverlay.classList.remove('show');
-                }
-            });
-        });
-    }
-
-    let user;
-    try {
-        user = await account.get();
-    } catch {
-        window.location.href = '../../login.html';
-        return;
-    }
+    const user = await requireAuth();
+    if (!user) return;
 
     await loadUserProfile(user);
     renderMessages();
@@ -49,10 +23,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const totalMembers = await loadMemberCount();
     await loadOfflineMembers(totalMembers);
     initTour();
-
-
 });
 
+// sets up channel switching and locked channel states
 function setupChannels() {
     const channels = document.querySelectorAll('.channel-item');
     const messagesContainer = document.getElementById('messagesContainer');
@@ -91,7 +64,7 @@ function setupChannels() {
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                             </svg>
                             <h3 style="color: var(--forum-text); margin-bottom: 0.5rem;">Access Denied</h3>
-                            <p>You do not have permission to view the message history of #${channelName}.</p>
+                            <p>You do not have permission to view the message history of #${escapeHtml(channelName)}.</p>
                         </div>
                     `;
                 }
@@ -119,6 +92,7 @@ const GENERAL_MESSAGES = [
     { user: 'WhiteHat_99', avatar: 'W', color: '#1abc9c', text: 'Go, naturally. compiled binaries, no dependencies, perfect for server tools' },
 ];
 
+// renders the #general channel messages with community member avatars
 function renderGeneralMessages() {
     const container = document.getElementById('messagesContainer');
     container.innerHTML = '';
@@ -133,10 +107,12 @@ function renderGeneralMessages() {
         group.className = 'message-group';
         group.innerHTML = `
             <div class="message-wrapper">
-                <div class="message-avatar" style="background-color: ${msg.color}">${msg.avatar}</div>
+                <div class="message-avatar" style="background-color: ${msg.color}; overflow: hidden;">
+                    <img src="${getMemberAvatar(msg.user)}" alt="" style="width:100%;height:100%;border-radius:50%;">
+                </div>
                 <div class="message-body">
                     <div class="message-header">
-                        <span class="message-author" style="color: ${msg.color}">${msg.user}</span>
+                        <span class="message-author" style="color: ${msg.color}">${escapeHtml(msg.user)}</span>
                         <span class="message-badge" style="background-color: ${msg.color}">Member</span>
                     </div>
                     <div class="message-text">${formatMessageContent(msg.text)}</div>
@@ -154,6 +130,7 @@ function renderGeneralMessages() {
     setTimeout(() => { container.scrollTop = container.scrollHeight; }, 10);
 }
 
+// loads assigned forum identity from phase info (read-only, no side effects)
 async function loadUserProfile(user) {
     const sidebarUsername = document.getElementById('sidebarUsername');
     const sidebarAvatar = document.getElementById('sidebarAvatar');
@@ -162,24 +139,24 @@ async function loadUserProfile(user) {
         const { callFunction } = await import('../../../../src/js/appwrite.js');
         const phaseInfo = await callFunction('1-get-phase-info', { phase: 1 });
 
-        if (phaseInfo.ok && phaseInfo.status === 'started') {
-            const flagData = await callFunction('1-start-phase', { phase: 1 });
-            if (flagData.ok && flagData.assignedUsername) {
-                if (sidebarUsername) sidebarUsername.textContent = flagData.assignedUsername;
-                if (sidebarAvatar) sidebarAvatar.textContent = flagData.assignedUsername.charAt(0).toUpperCase();
-                return;
+        if (phaseInfo.ok && phaseInfo.status === 'started' && phaseInfo.assignedUsername) {
+            if (sidebarUsername) sidebarUsername.textContent = phaseInfo.assignedUsername;
+            if (sidebarAvatar) {
+                sidebarAvatar.innerHTML = `<img src="${getMemberAvatar(phaseInfo.assignedUsername, 32)}" alt="" style="width:100%;height:100%;border-radius:50%;">`;
             }
+            return;
         }
-    } catch {
-        // fall through to default
-    }
+    } catch { }
 
     const prefs = user.prefs || {};
     const handle = prefs.handle || user.name || 'User';
     if (sidebarUsername) sidebarUsername.textContent = handle;
-    if (sidebarAvatar) sidebarAvatar.textContent = handle.charAt(0).toUpperCase();
+    if (sidebarAvatar) {
+        sidebarAvatar.innerHTML = `<img src="${getMemberAvatar(handle, 32)}" alt="" style="width:100%;height:100%;border-radius:50%;">`;
+    }
 }
 
+// renders admin announcement messages in #announcements
 function renderMessages() {
     const container = document.getElementById('messagesContainer');
     if (!container) return;
@@ -194,7 +171,7 @@ function renderMessages() {
         if (msgDate !== lastDate) {
             const divider = document.createElement('div');
             divider.className = 'message-divider';
-            divider.innerHTML = `<span>${msgDate}</span>`;
+            divider.innerHTML = `<span>${escapeHtml(msgDate)}</span>`;
             container.appendChild(divider);
             lastDate = msgDate;
         }
@@ -215,12 +192,12 @@ function renderMessages() {
 
         group.innerHTML = `
             <div class="message-wrapper">
-                <div class="message-avatar admin-avatar" style="background-color: ${author.color}">${author.avatar}</div>
+                <div class="message-avatar admin-avatar" style="background-color: ${author.color}">${escapeHtml(author.avatar)}</div>
                 <div class="message-body">
                     ${pinnedHtml}
                     <div class="message-header">
-                        <span class="message-author admin-name" style="color: ${author.color}">${author.username}</span>
-                        <span class="message-badge" style="background-color: ${author.color}">${author.role}</span>
+                        <span class="message-author admin-name" style="color: ${author.color}">${escapeHtml(author.username)}</span>
+                        <span class="message-badge" style="background-color: ${author.color}">${escapeHtml(author.role)}</span>
                         <span class="message-timestamp">${formatTimestamp(msg.timestamp)}</span>
                     </div>
                     <div class="message-text">${contentHtml}</div>
@@ -231,12 +208,12 @@ function renderMessages() {
         container.appendChild(group);
     });
 
-    // Discord style - scroll to bottom on load
     setTimeout(() => {
         container.scrollTop = container.scrollHeight;
     }, 10);
 }
 
+// fetches total member count from the database
 async function loadMemberCount() {
     const countEl = document.getElementById('memberCount');
     let total = 0;
@@ -249,9 +226,10 @@ async function loadMemberCount() {
     } catch {
         if (countEl) countEl.textContent = 'Unable to load';
     }
-    return total || 200; // Fallback so math works
+    return total || 200;
 }
 
+// loads 5 random offline members with dicebear avatars
 async function loadOfflineMembers(totalCount) {
     const listEl = document.getElementById('offlineMembersList');
     if (!listEl) return;
@@ -279,25 +257,27 @@ async function loadOfflineMembers(totalCount) {
 
         result.documents.forEach(doc => {
             const name = doc.display_name || 'Unknown User';
-            const initial = name.charAt(0).toUpperCase();
 
             const div = document.createElement('div');
             div.className = 'member-item offline';
             div.innerHTML = `
-                <div class="member-avatar">${initial}</div>
+                <div class="member-avatar" style="overflow:hidden;">
+                    <img src="${getMemberAvatar(name)}" alt="" style="width:100%;height:100%;border-radius:50%;">
+                </div>
                 <div class="member-info">
-                    <span class="member-name">${name}</span>
+                    <span class="member-name">${escapeHtml(name)}</span>
                 </div>
             `;
 
             div.addEventListener('click', () => showMemberPopup(name));
             listEl.appendChild(div);
         });
-    } catch (err) {
+    } catch {
         listEl.innerHTML = '<p class="members-note" style="text-align:center;">Failed to load members.</p>';
     }
 }
 
+// attaches click handlers to hardcoded online member elements
 function setupOnlineMembers() {
     const onlineMembers = document.querySelectorAll('.online-member');
     onlineMembers.forEach(member => {
@@ -306,27 +286,31 @@ function setupOnlineMembers() {
             const name = member.dataset.name;
             const role = member.dataset.role;
             const color = member.dataset.color || 'var(--forum-text)';
-            showMemberPopup(name, role, color);
+            showMemberPopup(name, role, color, true);
         });
     });
 }
 
-function showMemberPopup(name, role = 'Member', color = 'var(--forum-text)') {
+// shows a modal popup with member profile info
+function showMemberPopup(name, role = 'Member', color = 'var(--forum-text)', isAdmin = false) {
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay open';
     overlay.style.zIndex = '9999';
 
-    // Some basic parsing if CSS variables are passed as color to use in styles
     const bgColor = color.startsWith('var') || color.startsWith('#') ? color : 'var(--forum-divider)';
+    const safeName = escapeHtml(name);
+    const safeRole = escapeHtml(role);
+
+    const avatarHtml = isAdmin
+        ? `<div style="margin: 0 auto 1rem auto; width: 64px; height: 64px; border-radius: 50%; background: ${bgColor}; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; font-weight: bold;">${safeName.charAt(0).toUpperCase()}</div>`
+        : `<div style="margin: 0 auto 1rem auto; width: 64px; height: 64px; border-radius: 50%; overflow: hidden;"><img src="${getMemberAvatar(name, 64)}" alt="" style="width:100%;height:100%;"></div>`;
 
     overlay.innerHTML = `
         <div class="modal open" style="background: var(--forum-sidebar); border: 1px solid var(--forum-divider); border-radius: 8px; padding: 2rem; min-width: 300px; text-align: center;">
-            <div style="margin: 0 auto 1rem auto; width: 64px; height: 64px; border-radius: 50%; background: ${bgColor}; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; font-weight: bold;">
-                ${name.charAt(0).toUpperCase()}
-            </div>
-            <h3 style="color: ${bgColor === 'var(--forum-divider)' ? 'var(--forum-text)' : bgColor}; font-size: 1.2rem; margin-bottom: 0.5rem;">${name}</h3>
-            <span style="background: rgba(255,255,255,0.05); color: var(--forum-text-muted); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.05em;">${role}</span>
-            
+            ${avatarHtml}
+            <h3 style="color: ${bgColor === 'var(--forum-divider)' ? 'var(--forum-text)' : bgColor}; font-size: 1.2rem; margin-bottom: 0.5rem;">${safeName}</h3>
+            <span style="background: rgba(255,255,255,0.05); color: var(--forum-text-muted); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.05em;">${safeRole}</span>
+
             <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--forum-divider);">
                 <button class="nav-btn" style="width: 100%; border-radius: 4px; padding: 0.6rem; border: none; background: #5865f2; color: white; font-weight: 600; cursor: pointer; text-align: center; justify-content: center;">Close Profile</button>
             </div>
@@ -342,6 +326,7 @@ function showMemberPopup(name, role = 'Member', color = 'var(--forum-text)') {
     });
 }
 
+// escapes html and converts urls/newlines for message display
 function formatMessageContent(content) {
     return content
         .replace(/&/g, '&amp;')
@@ -351,13 +336,7 @@ function formatMessageContent(content) {
         .replace(/\n/g, '<br>');
 }
 
-function formatDate(isoString) {
-    const date = new Date(isoString);
-    const months = ['January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'];
-    return `${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
-}
-
+// formats iso timestamp to mm/dd/yyyy h:mm am/pm
 function formatTimestamp(isoString) {
     const date = new Date(isoString);
     const month = String(date.getMonth() + 1).padStart(2, '0');

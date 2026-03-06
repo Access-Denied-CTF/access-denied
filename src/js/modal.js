@@ -1,9 +1,7 @@
-// modal.js - custom popup system so we never use those ugly browser alerts again
-// supports confirm, prompt, and alert dialogs, all promise-based
-
+// promise-based modal system for confirm, prompt, and invite dialogs
 import { getSpinnerSvg, setBtnLoading } from './utils.js';
 
-// creates and shows a modal overlay, returns references to the elements
+// creates a modal overlay with title and optional message, returns element refs
 function createModal({ title, message, wide = false }) {
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
@@ -26,7 +24,6 @@ function createModal({ title, message, wide = false }) {
     overlay.appendChild(card);
     document.body.appendChild(overlay);
 
-    // gotta trigger reflow before adding active class for the animation
     requestAnimationFrame(() => {
         overlay.classList.add('active');
     });
@@ -34,16 +31,13 @@ function createModal({ title, message, wide = false }) {
     return { overlay, card };
 }
 
-// kill a modal with a nice fade out
+// fades out and removes a modal
 function destroyModal(overlay) {
     overlay.classList.remove('active');
     setTimeout(() => overlay.remove(), 250);
 }
 
-/**
- * shows a confirm dialog - returns true if confirmed, false if cancelled
- * usage: const yes = await showConfirm('Are you sure?', 'This cant be undone', 'Yes', 'Nope');
- */
+// shows a confirm/cancel dialog, resolves true or false
 export function showConfirm(title, message, confirmText = 'Confirm', cancelText = 'Cancel') {
     return new Promise((resolve) => {
         const { overlay, card } = createModal({ title, message });
@@ -75,7 +69,6 @@ export function showConfirm(title, message, confirmText = 'Confirm', cancelText 
             resolve(true);
         });
 
-        // clicking the dark overlay also cancels
         overlay.addEventListener('click', (e) => {
             if (e.target === overlay) {
                 destroyModal(overlay);
@@ -85,10 +78,7 @@ export function showConfirm(title, message, confirmText = 'Confirm', cancelText 
     });
 }
 
-/**
- * shows a prompt dialog - returns the input value or null if cancelled
- * usage: const name = await showPrompt('Team Name', 'Pick something cool', 'Anonymous Hackers');
- */
+// shows a text input dialog, resolves with the value or null
 export function showPrompt(title, message, placeholder = '', defaultValue = '') {
     return new Promise((resolve) => {
         const { overlay, card } = createModal({ title, message });
@@ -117,10 +107,8 @@ export function showPrompt(title, message, placeholder = '', defaultValue = '') 
         actions.appendChild(confirmBtn);
         card.appendChild(actions);
 
-        // auto focus the input
         setTimeout(() => input.focus(), 100);
 
-        // enter key submits
         input.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 destroyModal(overlay);
@@ -147,11 +135,7 @@ export function showPrompt(title, message, placeholder = '', defaultValue = '') 
     });
 }
 
-/**
- * shows an invite join modal - returns the button reference for spinner handling
- * the confirm callback receives the modal elements so callers can control the button state
- * usage: showInviteModal(async (modal) => { ... await joinTeam(); modal.close(); });
- */
+// team invite modal with loading state, caller controls the flow
 export function showInviteModal(onConfirm, onDecline) {
     const { overlay, card } = createModal({
         title: 'Join Team?',
@@ -176,7 +160,6 @@ export function showInviteModal(onConfirm, onDecline) {
     actions.appendChild(joinBtn);
     card.appendChild(actions);
 
-    // helpers the callback can use
     const modal = {
         close: () => destroyModal(overlay),
         setLoading: (loading) => {

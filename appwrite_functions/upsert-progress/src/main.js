@@ -1,17 +1,16 @@
-// upsert-progress - creates or updates the progress row for a user or team
-// phase can only go UP never down (anti-cheat)
+// creates or updates a progress row, phase can only go up
 import { Client, Databases, Teams, Users, ID, Query } from 'node-appwrite';
 
 const DB_ID = 'fair';
 const PROGRESS_COLLECTION = 'progress';
 const MAX_PHASE = 4;
 
+// main handler - validates ownership, enforces forward-only phase updates
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
         const { entityId, entityType, phase } = body;
 
-        // validate inputs
         if (!entityId || !entityType || phase === undefined) {
             return res.json({ ok: false, message: 'Missing required fields.' }, 400);
         }
@@ -25,7 +24,6 @@ export default async ({ req, res, log, error }) => {
             return res.json({ ok: false, message: `Phase must be between 0 and ${MAX_PHASE}.` }, 400);
         }
 
-        // grab real user from secure headers
         const userId = req.headers['x-appwrite-user-id'];
         if (!userId) {
             return res.json({ ok: false, message: 'Unauthorized. Log in first.' }, 401);
@@ -40,13 +38,10 @@ export default async ({ req, res, log, error }) => {
         const teams = new Teams(client);
         const users = new Users(client);
 
-        // security: verify the user has the right to update this entity
         if (entityType === 'user') {
-            // user can only update their own progress
             if (entityId !== userId) {
                 return res.json({ ok: false, message: 'You can only update your own progress.' }, 403);
             }
-            // also verify they are NOT in a team (team progress takes priority)
             try {
                 const memberships = await users.listMemberships(userId);
                 if (memberships.total > 0) {
@@ -56,7 +51,6 @@ export default async ({ req, res, log, error }) => {
                 log(`Could not check memberships for user ${userId}: ${e.message}`);
             }
         } else if (entityType === 'team') {
-            // verify the user is actually in this team
             try {
                 const memberships = await teams.listMemberships(entityId);
                 const isMember = memberships.memberships.some(m => m.userId === userId);
@@ -68,7 +62,6 @@ export default async ({ req, res, log, error }) => {
             }
         }
 
-        // check if row already exists
         const existing = await databases.listDocuments(DB_ID, PROGRESS_COLLECTION, [
             Query.equal('entity_id', [entityId]),
             Query.equal('entity_type', [entityType])
@@ -79,7 +72,6 @@ export default async ({ req, res, log, error }) => {
         if (existing.total > 0) {
             const doc = existing.documents[0];
 
-            // phase can only go UP - this is the anti-cheat magic
             if (phaseNum <= doc.max_phase) {
                 return res.json({
                     ok: true,
@@ -88,7 +80,6 @@ export default async ({ req, res, log, error }) => {
                 });
             }
 
-            // update the row
             await databases.updateDocument(DB_ID, PROGRESS_COLLECTION, doc.$id, {
                 max_phase: phaseNum,
                 updated_at: now
@@ -102,7 +93,6 @@ export default async ({ req, res, log, error }) => {
                 max_phase: phaseNum
             });
         } else {
-            // create new progress row
             await databases.createDocument(DB_ID, PROGRESS_COLLECTION, ID.unique(), {
                 entity_id: entityId,
                 entity_type: entityType,

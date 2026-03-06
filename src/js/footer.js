@@ -1,5 +1,7 @@
+// injects the site footer into the page
 import logoUrl from '../../AccessDeniedLogo.png';
 
+// builds and inserts the footer html
 export function initFooter() {
     const footerTemplate = `
         <footer class="site-footer">
@@ -7,7 +9,7 @@ export function initFooter() {
                 <div class="footer-logo">
                     <img src="${logoUrl}" alt="Access Denied Logo" class="logo-img-small">
                 </div>
-                
+
                 <div class="footer-info">
                     <div class="footer-copy">
                         &copy; 2026 Access Denied CTF.

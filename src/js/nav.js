@@ -1,15 +1,13 @@
-// dynamic nav - switches between "sign in" and "account" based on session
-// shows a spinner while checking to avoid text flickering
+// nav link - swaps between sign-in and account based on auth state
 import { account } from './appwrite.js';
 
+// checks auth and updates the nav link to account or sign-in
 export async function initNav() {
-    // find the account/sign-in nav link (last one in nav-links)
     const navLinks = document.querySelectorAll('.nav-links .nav-btn');
     const accountLink = navLinks[navLinks.length - 1];
 
     if (!accountLink) return;
 
-    // show spinner while checking auth
     accountLink.innerHTML = `
         <svg class="nav-spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2.5" stroke-linecap="round">
@@ -23,7 +21,6 @@ export async function initNav() {
     try {
         const user = await account.get();
 
-        // user is logged in - show "account"
         accountLink.href = '/account.html';
         accountLink.innerHTML = `
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -34,7 +31,6 @@ export async function initNav() {
             account
         `;
     } catch {
-        // not logged in - show "sign in"
         accountLink.href = '/login.html';
         accountLink.innerHTML = `
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

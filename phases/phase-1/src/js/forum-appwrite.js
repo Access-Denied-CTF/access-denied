@@ -1,3 +1,4 @@
+// appwrite client setup for the phase-1 forum
 import { Client, Account, Databases } from 'appwrite';
 
 const client = new Client()

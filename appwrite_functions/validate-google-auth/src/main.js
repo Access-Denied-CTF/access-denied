@@ -1,11 +1,10 @@
-// validate-google-auth - checks if google oauth user has the right domain
-// if not, nukes their account. if yes, sets up prefs for first-timers.
+// checks google oauth user's email domain and sets up profile on first login
 import { Client, Users } from 'node-appwrite';
 import crypto from 'crypto';
 
 const ALLOWED_DOMAINS = ['@stemassiut.moe.edu.eg', '@7210533.xyz'];
 
-// escape html to prevent injection
+// strips html entities to prevent injection
 function escapeHtml(str) {
     return str
         .replace(/&/g, '&amp;')
@@ -14,12 +13,11 @@ function escapeHtml(str) {
         .replace(/"/g, '&quot;');
 }
 
+// main handler - rejects bad domains, initializes prefs for new users
 export default async ({ req, res, log, error }) => {
     try {
-        // the body might be empty now, but that's fine
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
 
-        // get the real user id from appwrite's secure headers - fiddler cant touch this!
         const userId = req.headers['x-appwrite-user-id'];
 
         if (!userId) {
@@ -33,12 +31,10 @@ export default async ({ req, res, log, error }) => {
 
         const users = new Users(client);
 
-        // get the user to check their email
         const user = await users.get(userId);
 
         const userEmail = user.email.toLowerCase();
         if (!ALLOWED_DOMAINS.some(domain => userEmail.endsWith(domain))) {
-            // Unlink and delete session if domain is bad
             await users.updatePrefs(userId, { ...user.prefs, invalidDomain: true });
 
             error(`User ${userId} attempted Google Auth with invalid domain: ${userEmail}`);
@@ -49,12 +45,9 @@ export default async ({ req, res, log, error }) => {
             }, 403);
         }
 
-        // valid domain - check if this is their first time (no prefs set)
         const prefs = user.prefs || {};
 
         if (!prefs.handle) {
-            // first time google login - set up their profile
-            // handle is their google name, sanitized for safety
             const rawName = user.name || user.email.split('@')[0];
             const handle = escapeHtml(rawName);
             const seed = crypto.randomBytes(8).toString('hex');

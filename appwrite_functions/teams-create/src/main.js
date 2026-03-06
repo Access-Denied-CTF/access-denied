@@ -1,22 +1,22 @@
-// teams-create - creates a new team and adds the creator
-// sanitizes input and sets up invite token in prefs
+// creates a new team with an invite token and adds the creator as owner
 import { Client, Teams, Users } from 'node-appwrite';
 import crypto from 'crypto';
 
-// strips html tags so nobody injects scripts via team names
+// strips non-alphanumeric chars except spaces, hyphens, underscores
 function sanitize(str) {
     return str.replace(/[^a-zA-Z0-9\s-_]/g, '').trim();
 }
 
+// random hex token for invite links
 function generateToken() {
     return crypto.randomBytes(8).toString('hex');
 }
 
+// main handler - validates input, checks existing membership, creates team
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
 
-        // sanitize the team name
         let teamName = sanitize(body.name || 'Anonymous Hackers');
         if (teamName.length < 1 || teamName.length > 32) {
             return res.json({ ok: false, message: 'Team name must be between 1 and 32 characters.' }, 400);
@@ -35,7 +35,6 @@ export default async ({ req, res, log, error }) => {
         const teams = new Teams(client);
         const users = new Users(client);
 
-        // make sure user isnt already in a team
         try {
             const userMemberships = await users.listMemberships(userId);
             if (userMemberships.total > 0) {
@@ -45,18 +44,14 @@ export default async ({ req, res, log, error }) => {
             log(`Could not check user memberships: ${e.message}`);
         }
 
-        // generate invite token
         const inviteToken = generateToken();
 
-        // create the team (appwrite generates the ID)
         const team = await teams.create('unique()', teamName);
 
-        // store only the invite token in prefs now (phase moved to progress collection)
         await teams.updatePrefs(team.$id, {
             inviteToken: inviteToken
         });
 
-        // add the creator to the team
         await teams.createMembership(team.$id, ['owner'], undefined, userId);
 
         log(`Team ${team.$id} created by ${userId}`);

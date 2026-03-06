@@ -1,3 +1,4 @@
+// checks a submitted flag against the expected value for phase 1
 import { Client, Databases, Users, Query } from 'node-appwrite';
 
 const DB_ID = 'fair';
@@ -5,6 +6,7 @@ const PROGRESS_COLLECTION = 'progress';
 const PHASE_ONE_DB = 'PhaseOne';
 const FLAGS_COLLECTION = 'flags';
 
+// main handler - validates flag submission, marks phase complete on match
 export default async ({ req, res, log, error }) => {
     try {
         const userId = req.headers['x-appwrite-user-id'];

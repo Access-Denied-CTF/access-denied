@@ -1,12 +1,11 @@
-// get-scoreboard - returns top 10 competitors + the calling user's rank
-// sorted by max_phase DESC then updated_at ASC (earlier finish = higher rank)
-// optimized: caches memberships, parallel user fetches, zero duplicate calls
+// builds a ranked scoreboard with top 10 + calling user's position
 import { Client, Databases, Users, Teams, Query } from 'node-appwrite';
 
 const DB_ID = 'fair';
 const PROGRESS_COLLECTION = 'progress';
 const TOP_COUNT = 10;
 
+// main handler - fetches all progress, resolves teams/users in parallel, ranks them
 export default async ({ req, res, log, error }) => {
     try {
         const client = new Client()
@@ -20,7 +19,6 @@ export default async ({ req, res, log, error }) => {
 
         const userId = req.headers['x-appwrite-user-id'] || null;
 
-        // 1. single query to get all progress records
         const allProgress = await databases.listDocuments(DB_ID, PROGRESS_COLLECTION, [
             Query.orderDesc('max_phase'),
             Query.orderAsc('updated_at'),
@@ -31,8 +29,6 @@ export default async ({ req, res, log, error }) => {
         const teamEntries = entries.filter(d => d.entity_type === 'team');
         const userEntries = entries.filter(d => d.entity_type === 'user');
 
-        // 2. fetch ALL team memberships in parallel (one call per team, all at once)
-        //    cache: teamId -> { team, memberships, memberProfiles }
         const teamCache = {};
         await Promise.all(teamEntries.map(async (doc) => {
             try {
@@ -51,13 +47,11 @@ export default async ({ req, res, log, error }) => {
             }
         }));
 
-        // 3. build set of all users who are in a team (for filtering solo entries)
         const usersInTeams = new Set();
         for (const tc of Object.values(teamCache)) {
             tc.memberUserIds.forEach(uid => usersInTeams.add(uid));
         }
 
-        // 4. collect all unique userIds we need to fetch (team members + solo users not in teams)
         const neededUserIds = new Set();
         for (const tc of Object.values(teamCache)) {
             tc.memberUserIds.forEach(uid => neededUserIds.add(uid));
@@ -68,7 +62,6 @@ export default async ({ req, res, log, error }) => {
             }
         }
 
-        // 5. fetch ALL user profiles in one parallel batch
         const userProfileCache = {};
         await Promise.all([...neededUserIds].map(async (uid) => {
             try {
@@ -85,11 +78,10 @@ export default async ({ req, res, log, error }) => {
             }
         }));
 
-        // 6. build enriched list (everything is cached, zero extra API calls)
         const enriched = [];
         for (const doc of entries) {
             if (doc.entity_type === 'user' && usersInTeams.has(doc.entity_id)) {
-                continue; // skip solo entries for users in teams
+                continue;
             }
 
             if (doc.entity_type === 'team') {
@@ -119,18 +111,15 @@ export default async ({ req, res, log, error }) => {
             }
         }
 
-        // assign ranks
         enriched.forEach((entry, i) => { entry.rank = i + 1; });
 
         const top10 = enriched.slice(0, TOP_COUNT);
 
-        // find calling user's rank
         let myRank = null;
         if (userId) {
             let myEntityId = userId;
             let myEntityType = 'user';
 
-            // check from our cache if they're in a team (no extra API call!)
             if (usersInTeams.has(userId)) {
                 for (const [teamId, tc] of Object.entries(teamCache)) {
                     if (tc.memberUserIds.includes(userId)) {

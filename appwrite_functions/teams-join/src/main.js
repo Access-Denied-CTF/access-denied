@@ -1,5 +1,7 @@
+// adds a user to a team after validating the invite token
 import { Client, Teams, Users } from 'node-appwrite';
 
+// main handler - checks existing membership, validates token, enforces 3-member cap
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
@@ -23,25 +25,19 @@ export default async ({ req, res, log, error }) => {
         const teams = new Teams(client);
         const users = new Users(client);
 
-        // Check if user is already in ANY team
         try {
             const userMemberships = await users.listMemberships(userId);
             if (userMemberships.total > 0) {
-                // User is in at least one team
                 const existingMem = userMemberships.memberships.find(m => m.teamId === teamId);
-                // If they are in THIS team, just say success
                 if (existingMem) {
                     return res.json({ ok: true, message: 'You are already in this team!', teamId });
                 }
-                // If they are in a DIFFERENT team
                 return res.json({ ok: false, message: 'You are already in another team. Leave it first.' }, 403);
             }
         } catch (e) {
-            // gracefully fallback if method fails or API key lacks scopes, frontend covers it mainly
             log(`Could not check user memberships: ${e.message}`);
         }
 
-        // Fetch team prefs to validate token
         let teamPrefs;
         try {
             teamPrefs = await teams.getPrefs(teamId);
@@ -53,7 +49,6 @@ export default async ({ req, res, log, error }) => {
             return res.json({ ok: false, message: 'Invite link has expired or is invalid.' }, 403);
         }
 
-        // Fetch current members to enforce limit
         let currentMembers;
         try {
             currentMembers = await teams.listMemberships(teamId);
@@ -62,7 +57,6 @@ export default async ({ req, res, log, error }) => {
         }
 
         if (currentMembers.total >= 3) {
-            // Check if they are already in the team before rejecting totally
             const alreadyIn = currentMembers.memberships.find(m => m.userId === userId);
             if (alreadyIn) {
                 return res.json({ ok: true, message: 'You are already in this team!', teamId, phase: teamPrefs.phase || 0 });
@@ -70,11 +64,9 @@ export default async ({ req, res, log, error }) => {
             return res.json({ ok: false, message: 'This team is already full (max 3 members).' }, 403);
         }
 
-        // Add user to team (Appwrite won't add them twice if they're already in it)
         try {
             await teams.createMembership(teamId, [], undefined, userId);
         } catch (e) {
-            // If they are already in the team, Appwrite usually throws a 409 conflict.
             if (e.code === 409) {
                 return res.json({ ok: true, message: 'You are already in this team!', teamId, phase: teamPrefs.phase || 0 });
             }

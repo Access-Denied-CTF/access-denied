@@ -1,6 +1,8 @@
+// index page - footprints animation, phase carousel, and auth-aware signup form
 import { account } from './appwrite.js';
 import { getSpinnerSvg } from './utils.js';
 
+// sets up footprints, scroll buttons, and home signup form
 document.addEventListener('DOMContentLoaded', async () => {
     const footprintsContainer = document.getElementById('footprints');
 
@@ -10,7 +12,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         </svg>
     `;
 
-    // give the raccoon a sec to load
     setTimeout(() => {
         let startX = window.innerWidth * 0.4;
         let startY = 300;
@@ -18,7 +19,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         const mascot = document.getElementById('raccoon');
         if (mascot) {
             const rect = mascot.getBoundingClientRect();
-            // start prints from his foot tbh
             startX = rect.right ? (rect.right + window.scrollX + 20) : startX;
             startY = rect.bottom ? (rect.bottom + window.scrollY - 100) : startY;
         }
@@ -39,11 +39,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             footprint.className = 'footprint';
             footprint.innerHTML = pawSvg;
 
-            // zigzag logic cuz animals don't walk straight
             const isRightPos = i % 2 !== 0;
             const xOffset = isRightPos ? 35 : -35;
 
-            // making it drift so it looks real
             const drift = Math.sin(i * 0.3) * 50;
 
             const xPos = startX + xOffset + drift;
@@ -52,7 +50,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             footprint.style.left = `${xPos}px`;
             footprint.style.top = `${yPos}px`;
 
-            // point the toes down
             const baseRotation = isRightPos ? 160 : 200;
             const driftRotation = Math.cos(i * 0.3) * 20;
             const rotation = baseRotation + driftRotation;
@@ -61,7 +58,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             footprintsContainer.appendChild(footprint);
 
-            // show prints when scrolling down
+            // reveals this footprint when scrolled into view
             const revealPaws = () => {
                 const scrollPos = window.scrollY + window.innerHeight;
                 if (scrollPos > yPos + 50) {
@@ -74,12 +71,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             window.addEventListener('scroll', revealPaws);
         }
     }, 500);
-    // side scroll stuff
+
     const scrollContainer = document.getElementById('phasesScroll');
     const btnPrev = document.getElementById('btnPrev');
     const btnNext = document.getElementById('btnNext');
 
     if (scrollContainer && btnPrev && btnNext) {
+        // shows or hides scroll arrows based on container position
         const checkButtons = () => {
             btnPrev.style.display = scrollContainer.scrollLeft <= 10 ? 'none' : 'flex';
             const isAtEnd = scrollContainer.scrollLeft + scrollContainer.clientWidth >= scrollContainer.scrollWidth - 10;
@@ -88,7 +86,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         scrollContainer.addEventListener('scroll', checkButtons);
         window.addEventListener('resize', checkButtons);
-        setTimeout(checkButtons, 100); // check on load
+        setTimeout(checkButtons, 100);
 
         btnNext.addEventListener('click', () => {
             const cardWidth = scrollContainer.querySelector('.phase-card').offsetWidth;
@@ -105,7 +103,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    // index page auth logic - check if logged in
     const homeForm = document.getElementById('homeSignupForm');
     const homeEmail = document.getElementById('homeEmailInput');
     const homeSubmitBtn = document.getElementById('homeSubmitBtn');
@@ -113,20 +110,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     const homeSubmitIcon = document.getElementById('homeSubmitIcon');
 
     if (homeForm && homeEmail && homeSubmitBtn) {
-        // show loading spinner while checking auth status
         const originalText = homeSubmitText ? homeSubmitText.textContent : 'start hacking';
 
         homeSubmitBtn.disabled = true;
         if (homeSubmitText) homeSubmitText.textContent = 'loading...';
         if (homeSubmitIcon) homeSubmitIcon.style.display = 'none';
 
-        // cute little spinner
         const spinnerSvg = getSpinnerSvg(20, false);
         homeSubmitBtn.insertAdjacentHTML('afterbegin', spinnerSvg);
 
         try {
             const user = await account.get();
-            // homie is logged in
             const spinner = homeSubmitBtn.querySelector('.btn-spinner');
             if (spinner) spinner.remove();
 
@@ -141,7 +135,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
             if (homeSubmitIcon) homeSubmitIcon.style.display = 'inline-block';
 
-            // visually disable the button but don't grey it out completely
             homeSubmitBtn.disabled = false;
             homeSubmitBtn.style.pointerEvents = 'none';
             homeSubmitBtn.style.opacity = '0.9';
@@ -150,7 +143,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 e.preventDefault();
             };
         } catch (err) {
-            // not logged in, revert button and setup normal signup redirect
             const spinner = homeSubmitBtn.querySelector('.btn-spinner');
             if (spinner) spinner.remove();
 

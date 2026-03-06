@@ -1,8 +1,10 @@
+// removes a user from their team, deletes the team if it becomes empty
 import { Client, Teams, Databases, Query } from 'node-appwrite';
 
 const DB_ID = 'fair';
 const PROGRESS_COLLECTION = 'progress';
 
+// main handler - verifies membership, removes user, cleans up empty teams
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
@@ -26,7 +28,6 @@ export default async ({ req, res, log, error }) => {
         const teams = new Teams(client);
         const databases = new Databases(client);
 
-        // Security check: Make sure user is actually in this team before we allow them to drop it
         let members;
         try {
             members = await teams.listMemberships(teamId);
@@ -39,16 +40,13 @@ export default async ({ req, res, log, error }) => {
             return res.json({ ok: false, message: 'You are not in this team.' }, 403);
         }
 
-        // Remove user from team
         await teams.deleteMembership(teamId, membership.$id);
         log(`User ${userId} left team ${teamId}`);
 
-        // If team is now empty, delete the team + its progress row
-        if (members.total <= 1) { // total before deletion
+        if (members.total <= 1) {
             log(`Team ${teamId} is now empty. Deleting team and progress...`);
             await teams.delete(teamId);
 
-            // clean up the progress row so it doesnt haunt the scoreboard
             try {
                 const progressDocs = await databases.listDocuments(DB_ID, PROGRESS_COLLECTION, [
                     Query.equal('entity_id', [teamId]),

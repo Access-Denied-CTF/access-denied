@@ -1,6 +1,7 @@
+// phase briefing page - shows phase details, handles start/verify/reset actions
 import { account, callFunction } from '../../../src/js/appwrite.js';
 import { showToast } from '../../../src/js/toast.js';
-import { setBtnLoading } from '../../../src/js/utils.js';
+import { setBtnLoading, escapeHtml } from '../../../src/js/utils.js';
 import { showConfirm } from '../../../src/js/modal.js';
 import { PHASES } from './phase-data.js';
 
@@ -19,9 +20,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const content = document.getElementById('briefingContent');
     const sandboxOverlay = document.getElementById('sandboxOverlay');
 
-    let user;
     try {
-        user = await account.get();
+        await account.get();
     } catch {
         showToast('You need to log in first.', 'error');
         setTimeout(() => { window.location.href = '../login.html'; }, 1000);
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     let phaseInfo;
     try {
-        phaseInfo = await callFunction(`1-get-phase-info`, { phase: phaseNum });
+        phaseInfo = await callFunction('1-get-phase-info', { phase: phaseNum });
     } catch {
         showToast('Failed to load phase info.', 'error');
         setTimeout(() => { window.location.href = '../index.html'; }, 1500);
@@ -43,14 +43,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    renderPhaseInfo(phaseData, phaseNum);
+    renderPhaseInfo(phaseData);
     renderActions(phaseInfo, phaseData, phaseNum, sandboxOverlay);
 
     loader.style.display = 'none';
     content.style.display = '';
 });
 
-function renderPhaseInfo(data, num) {
+// fills in the phase metadata fields on the page
+function renderPhaseInfo(data) {
     document.getElementById('phaseNum').textContent = `PHASE ${data.num}`;
     document.getElementById('phaseTitle').textContent = data.title;
     document.getElementById('phaseTagline').textContent = data.tagline;
@@ -61,6 +62,7 @@ function renderPhaseInfo(data, num) {
     document.title = `Phase ${data.num}: ${data.title} - Access Denied? CTF`;
 }
 
+// decides which action state to render based on phase status
 function renderActions(phaseInfo, phaseData, phaseNum, sandboxOverlay) {
     const container = document.getElementById('phaseActions');
     container.innerHTML = '';
@@ -78,6 +80,7 @@ function renderActions(phaseInfo, phaseData, phaseNum, sandboxOverlay) {
     renderReadyState(container, phaseData, phaseNum, sandboxOverlay);
 }
 
+// shows reward links for completed phases
 function renderCompletedState(container, phaseData) {
     const rewardCard = document.createElement('div');
     rewardCard.className = 'reward-card';
@@ -86,28 +89,29 @@ function renderCompletedState(container, phaseData) {
 
     if (phaseData.rewardLinks && phaseData.rewardLinks.length > 0) {
         phaseData.rewardLinks.forEach(link => {
-            rewardHtml += `<p><a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}</a></p>`;
+            rewardHtml += `<p><a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a></p>`;
             if (link.note) {
-                rewardHtml += `<p style="font-size:0.9rem;opacity:0.8;">${link.note}</p>`;
+                rewardHtml += `<p style="font-size:0.9rem;opacity:0.8;">${escapeHtml(link.note)}</p>`;
             }
         });
     }
 
     if (phaseData.rewardNote) {
-        rewardHtml += `<p style="margin-top:1rem;font-size:0.95rem;">${phaseData.rewardNote}</p>`;
+        rewardHtml += `<p style="margin-top:1rem;font-size:0.95rem;">${escapeHtml(phaseData.rewardNote)}</p>`;
     }
 
     rewardCard.innerHTML = rewardHtml;
     container.appendChild(rewardCard);
 }
 
+// shows mission details, flag input, open/reset buttons for in-progress phases
 function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phaseInfo) {
     const card = document.createElement('div');
     card.className = 'phase-mission-card';
 
     let missionHtml = '<h3>Your Mission</h3>';
     if (phaseInfo.targetUsername) {
-        missionHtml += `<p>Find the <strong>recovery phrase (it's something like second password :)</strong> of the member with username: <strong>${phaseInfo.targetUsername}</strong></p>`;
+        missionHtml += `<p>Find the <strong>recovery phrase (it's something like second password :)</strong> of the member with username: <strong>${escapeHtml(phaseInfo.targetUsername)}</strong></p>`;
     }
     missionHtml += `<p style="margin-top:0.8rem;font-size:0.95rem;color:var(--grey);">Enter the flag below when you find it. You can also open the phase in a new tab.</p>`;
     card.innerHTML = missionHtml;
@@ -129,6 +133,7 @@ function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phas
     flagRow.appendChild(verifyBtn);
     container.appendChild(flagRow);
 
+    // verify flag with double-click protection
     verifyBtn.addEventListener('click', async () => {
         const flag = flagInput.value.trim();
         if (!flag) {
@@ -169,6 +174,8 @@ function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phas
     resetBtn.type = 'button';
     resetBtn.className = 'auth-btn reset-btn';
     resetBtn.textContent = 'Reset Sandbox';
+
+    // reset sandbox with double-click protection
     resetBtn.addEventListener('click', async () => {
         const confirmed = await showConfirm(
             'Reset Sandbox?',
@@ -177,6 +184,7 @@ function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phas
             'Cancel'
         );
         if (!confirmed) return;
+        setBtnLoading(resetBtn, true, 'Reset Sandbox');
         sandboxOverlay.style.display = 'flex';
         try {
             const result = await callFunction('1-start-phase', { phase: phaseNum, reset: true });
@@ -186,15 +194,18 @@ function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phas
             } else {
                 showToast(result.message || 'Reset failed.', 'error');
                 sandboxOverlay.style.display = 'none';
+                setBtnLoading(resetBtn, false, 'Reset Sandbox');
             }
         } catch {
             showToast('Reset failed. Try again.', 'error');
             sandboxOverlay.style.display = 'none';
+            setBtnLoading(resetBtn, false, 'Reset Sandbox');
         }
     });
     container.appendChild(resetBtn);
 }
 
+// shows start button for phases not yet begun, with double-click protection
 function renderReadyState(container, phaseData, phaseNum, sandboxOverlay) {
     const startBtn = document.createElement('button');
     startBtn.type = 'button';
@@ -203,6 +214,7 @@ function renderReadyState(container, phaseData, phaseNum, sandboxOverlay) {
     startBtn.id = 'startPhaseBtn';
 
     startBtn.addEventListener('click', async () => {
+        setBtnLoading(startBtn, true, 'Start Phase');
         sandboxOverlay.style.display = 'flex';
         try {
             const result = await callFunction('1-start-phase', { phase: phaseNum });
@@ -212,10 +224,12 @@ function renderReadyState(container, phaseData, phaseNum, sandboxOverlay) {
             } else {
                 showToast(result.message || 'Failed to start phase.', 'error');
                 sandboxOverlay.style.display = 'none';
+                setBtnLoading(startBtn, false, 'Start Phase');
             }
         } catch {
             showToast('Failed to start phase. Try again.', 'error');
             sandboxOverlay.style.display = 'none';
+            setBtnLoading(startBtn, false, 'Start Phase');
         }
     });
     container.appendChild(startBtn);

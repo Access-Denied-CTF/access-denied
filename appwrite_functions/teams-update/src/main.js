@@ -1,16 +1,18 @@
-// teams-update - handles team name changes and invite link regeneration
+// handles team name changes and invite link regeneration
 import { Client, Teams } from 'node-appwrite';
 import crypto from 'crypto';
 
-// strips html tags from user input
+// strips non-alphanumeric chars except spaces, hyphens, underscores
 function sanitize(str) {
     return str.replace(/[^a-zA-Z0-9\s-_]/g, '').trim();
 }
 
+// random hex token for invite links
 function generateToken() {
     return crypto.randomBytes(8).toString('hex');
 }
 
+// main handler - verifies membership, dispatches rename or link regen
 export default async ({ req, res, log, error }) => {
     try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
@@ -32,7 +34,6 @@ export default async ({ req, res, log, error }) => {
 
         const teams = new Teams(client);
 
-        // verify user is in this team
         let members;
         try {
             members = await teams.listMemberships(teamId);
@@ -45,7 +46,6 @@ export default async ({ req, res, log, error }) => {
             return res.json({ ok: false, message: 'You are not in this team, hacker. Back off.' }, 403);
         }
 
-        // regenerate invite link - any team member can do this
         if (action === 'regenerate_link') {
             const teamPrefs = await teams.getPrefs(teamId);
             const newToken = generateToken();
@@ -64,7 +64,6 @@ export default async ({ req, res, log, error }) => {
             });
         }
 
-        // change team name - any member can do this
         if (action === 'update_name') {
             const cleanName = sanitize(teamName || '');
             if (cleanName.length < 1 || cleanName.length > 32) {

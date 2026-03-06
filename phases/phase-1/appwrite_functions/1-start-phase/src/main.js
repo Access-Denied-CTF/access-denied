@@ -1,3 +1,4 @@
+// starts phase 1 by assigning a random target and identity from the community
 import { Client, Databases, Users, ID, Query } from 'node-appwrite';
 
 const DB_ID = 'fair';
@@ -6,6 +7,7 @@ const PHASE_ONE_DB = 'PhaseOne';
 const COMMUNITY_COLLECTION = 'community-members';
 const FLAGS_COLLECTION = 'flags';
 
+// main handler - validates state, picks random members, creates flag doc and progress
 export default async ({ req, res, log, error }) => {
     try {
         const userId = req.headers['x-appwrite-user-id'];
@@ -143,6 +145,7 @@ export default async ({ req, res, log, error }) => {
     }
 };
 
+// paginate through all community members
 async function getAllMembers(databases) {
     const members = [];
     let offset = 0;

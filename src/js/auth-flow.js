@@ -1,5 +1,4 @@
-// auth-flow.js - handles all the auth page logic (magic link, google oauth)
-// no passwords here - we're passwordless now baby
+// passwordless auth flow using magic links and google oauth
 import { account, callFunction } from './appwrite.js';
 import { showToast } from './toast.js';
 import { initNav } from './nav.js';
@@ -7,7 +6,7 @@ import { setBtnLoading } from './utils.js';
 
 const ALLOWED_DOMAINS = ['@stemassiut.moe.edu.eg', '@7210533.xyz'];
 
-// fullscreen overlay loader for oauth redirects
+// shows a fullscreen spinner overlay during oauth redirects
 function showFullscreenLoader() {
     let overlay = document.getElementById('oauthLoader');
     if (overlay) { overlay.style.display = 'flex'; return; }
@@ -27,28 +26,27 @@ function showFullscreenLoader() {
     document.body.appendChild(overlay);
 }
 
+// removes the fullscreen loader overlay
 function hideFullscreenLoader() {
     const overlay = document.getElementById('oauthLoader');
     if (overlay) overlay.remove();
 }
 
-// run nav on every page
+// init nav and detect auth page on load
 document.addEventListener('DOMContentLoaded', () => {
     initNav();
     detectPage();
 });
 
-// figure out which page we're on and wire it up
+// routes to the right handler based on url params and page path
 function detectPage() {
     const params = new URLSearchParams(window.location.search);
 
-    // handle oauth callback on ANY auth page (or index)
     if (params.get('oauth') === 'google' || params.get('error') === 'oauth') {
         handleOAuthCallback();
         return;
     }
 
-    // handle magic link callback (token in url)
     if (params.get('token') && params.get('email')) {
         handleMagicLinkCallback();
         return;
@@ -60,7 +58,7 @@ function detectPage() {
     else if (path.includes('login')) initLogin();
 }
 
-// ============= LOGIN (magic link) =============
+// wires up the login form with magic link and google button
 function initLogin() {
     const form = document.getElementById('loginForm');
     const googleBtn = document.querySelector('.google-btn');
@@ -76,7 +74,6 @@ function initLogin() {
             return;
         }
 
-        // domain check client-side
         const normalizedEmail = email.toLowerCase();
         if (!ALLOWED_DOMAINS.some(domain => normalizedEmail.endsWith(domain))) {
             showToast('Only @stemassiut.moe.edu.eg emails are allowed.', 'error');
@@ -90,7 +87,6 @@ function initLogin() {
             const result = await callFunction('send-magic-link', { email, type: 'login' });
 
             if (result.ok) {
-                // show the "check your email" card
                 document.getElementById('loginCard').style.display = 'none';
                 const checkCard = document.getElementById('checkEmailCard');
                 checkCard.style.display = '';
@@ -114,19 +110,18 @@ function initLogin() {
     }
 }
 
-// ============= SIGNUP (magic link + handle) =============
+// wires up the signup form with handle, magic link, and google button
 function initSignup() {
     const form = document.getElementById('signupForm');
     const googleBtn = document.querySelector('.google-btn');
     if (!form) return;
 
-    // pre-fill email if passed from index page
     const urlParams = new URLSearchParams(window.location.search);
     const emailParam = urlParams.get('email');
     const emailInput = document.getElementById('emailInput');
 
     if (emailParam && emailInput) {
-        emailInput.value = emailParam; // URLSearchParams auto decodes
+        emailInput.value = emailParam;
     }
 
     form.addEventListener('submit', async (e) => {
@@ -140,7 +135,6 @@ function initSignup() {
             return;
         }
 
-        // domain check client-side
         const normalizedEmail = email.toLowerCase();
         if (!ALLOWED_DOMAINS.some(domain => normalizedEmail.endsWith(domain))) {
             showToast('Only @stemassiut.moe.edu.eg emails can register.', 'error');
@@ -154,7 +148,6 @@ function initSignup() {
             const result = await callFunction('send-magic-link', { email, handle, type: 'signup' });
 
             if (result.ok) {
-                // show the "check your email" card
                 document.getElementById('signupCard').style.display = 'none';
                 const checkCard = document.getElementById('checkEmailCard');
                 checkCard.style.display = '';
@@ -178,14 +171,12 @@ function initSignup() {
     }
 }
 
-// ============= MAGIC LINK CALLBACK =============
-// user clicked the link in their email, token + email are in the url
+// verifies the magic link token from the url and creates a session
 async function handleMagicLinkCallback() {
     const params = new URLSearchParams(window.location.search);
     const token = params.get('token');
     const email = params.get('email');
 
-    // clean url immediately so token isnt sitting in the address bar
     window.history.replaceState({}, '', window.location.pathname);
     showFullscreenLoader();
 
@@ -193,7 +184,6 @@ async function handleMagicLinkCallback() {
         const result = await callFunction('verify-magic-link', { token, email });
 
         if (result.ok) {
-            // create session from the token the server gave us
             await account.createSession(result.userId, result.secret);
 
             showToast(result.message, 'success');
@@ -208,15 +198,11 @@ async function handleMagicLinkCallback() {
     }
 }
 
-// ============= GOOGLE AUTH (shared) =============
+// kicks off the google oauth token flow
 async function handleGoogleAuth() {
     try {
-        // clean any stale sessions first
         try { await account.deleteSession('current'); } catch { }
 
-        // use createOAuth2Token instead of createOAuth2Session
-        // this sends userId + secret back via URL params instead of relying on cookies
-        // fixes school google workspace accounts where cookies dont stick
         const currentPage = window.location.href.split('?')[0];
         account.createOAuth2Token(
             'google',
@@ -228,8 +214,7 @@ async function handleGoogleAuth() {
     }
 }
 
-// handle google oauth callback
-// uses token-based flow: appwrite sends userId + secret in URL, we create session manually
+// handles the google oauth redirect, creates session and validates server-side
 export async function handleOAuthCallback() {
     const params = new URLSearchParams(window.location.search);
 
@@ -243,7 +228,6 @@ export async function handleOAuthCallback() {
         const userId = params.get('userId');
         const secret = params.get('secret');
 
-        // clean url immediately
         window.history.replaceState({}, '', window.location.pathname);
         showFullscreenLoader();
 
@@ -252,19 +236,14 @@ export async function handleOAuthCallback() {
                 throw new Error('Missing OAuth parameters from redirect.');
             }
 
-            // create session from the oauth token
             await account.createSession(userId, secret);
 
-            // now get the user
             const user = await account.get();
 
-            // client-side domain check
             if (!ALLOWED_DOMAINS.some(domain => user.email.toLowerCase().endsWith(domain))) {
                 showToast('Only @stemassiut.moe.edu.eg emails are allowed.', 'error');
             }
 
-            // server-side validation (sets handle + avatar for first-timers, nukes wrong domains)
-            // no need to send userId, the backend gets it from the session headers automatically!
             const result = await callFunction('validate-google-auth', {});
 
             if (!result.ok) {
@@ -274,7 +253,6 @@ export async function handleOAuthCallback() {
                 return;
             }
 
-            // valid!
             showToast(result.message, 'success');
             setTimeout(() => { window.location.href = 'index.html'; }, 1000);
 

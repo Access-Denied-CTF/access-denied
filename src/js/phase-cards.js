@@ -1,3 +1,4 @@
+// phase card buttons - shows locked/unlocked/started/done based on progress
 import { account, callFunction } from './appwrite.js';
 
 const PHASE_COUNT = 4;
@@ -30,10 +31,12 @@ const arrowSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
     <path d="M22 2 11 13"></path>
 </svg>`;
 
+// grabs the action button for a given phase number
 function getCardButton(phaseNum) {
     return document.querySelector(`.phase-card[data-phase="${phaseNum}"] .card-action`);
 }
 
+// sets the button label, icon, and link based on status
 function updateCardButton(btn, status, phaseNum) {
     if (!btn) return;
 
@@ -66,6 +69,7 @@ function updateCardButton(btn, status, phaseNum) {
     }
 }
 
+// figures out if a phase is locked, unlocked, started, or done
 function resolvePhaseStatus(progress, phaseNum) {
     const statusField = `phase_${phaseNum}_status`;
     const phaseStatus = progress[statusField] || 'locked';
@@ -74,12 +78,10 @@ function resolvePhaseStatus(progress, phaseNum) {
         return phaseStatus;
     }
 
-    // phase 1 is unlocked for everyone who has a progress row or is logged in
     if (phaseNum === 1 && phaseStatus === 'locked') {
         return 'unlocked';
     }
 
-    // other phases unlock when the previous phase is completed
     if (phaseNum > 1) {
         const prevStatus = progress[`phase_${phaseNum - 1}_status`] || 'locked';
         if (prevStatus === 'completed') return 'unlocked';
@@ -88,8 +90,8 @@ function resolvePhaseStatus(progress, phaseNum) {
     return 'locked';
 }
 
+// loads user progress and updates all phase card buttons
 export async function initPhaseCards() {
-    // Set all buttons to loading state initially
     import('./utils.js').then(({ getSpinnerSvg }) => {
         for (let i = 1; i <= PHASE_COUNT; i++) {
             const btn = getCardButton(i);
@@ -104,12 +106,10 @@ export async function initPhaseCards() {
     try {
         await account.get();
     } catch {
-        // If not logged in, revert loading text if desired, or let resolvePhaseStatus handle default view.
         for (let i = 1; i <= PHASE_COUNT; i++) {
             const btn = getCardButton(i);
             updateCardButton(btn, 'locked', i);
         }
-        // phase 1 should be unlocked for guests too as per existing logic
         const btn1 = getCardButton(1);
         updateCardButton(btn1, 'unlocked', 1);
         return;
@@ -125,6 +125,5 @@ export async function initPhaseCards() {
             updateCardButton(btn, status, i);
         }
     } catch {
-        // silently fail, cards stay in default HTML state
     }
 }
