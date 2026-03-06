@@ -4,7 +4,7 @@ import { Client, Users } from 'node-appwrite';
 
 // strips html to prevent xss through handles
 function sanitize(str) {
-    return str.replace(/<[^>]*>/g, '').trim();
+    return str.replace(/[^a-zA-Z0-9\s-_]/g, '').trim();
 }
 
 // validates that a url looks like a legit dicebear avatar

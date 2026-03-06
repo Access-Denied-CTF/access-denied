@@ -1,14 +1,15 @@
 // teams-create - creates a new team and adds the creator
 // sanitizes input and sets up invite token in prefs
 import { Client, Teams, Users } from 'node-appwrite';
+import crypto from 'crypto';
 
 // strips html tags so nobody injects scripts via team names
 function sanitize(str) {
-    return str.replace(/<[^>]*>/g, '').trim();
+    return str.replace(/[^a-zA-Z0-9\s-_]/g, '').trim();
 }
 
 function generateToken() {
-    return Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 10);
+    return crypto.randomBytes(8).toString('hex');
 }
 
 export default async ({ req, res, log, error }) => {

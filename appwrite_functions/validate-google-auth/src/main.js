@@ -1,6 +1,7 @@
 // validate-google-auth - checks if google oauth user has the right domain
 // if not, nukes their account. if yes, sets up prefs for first-timers.
 import { Client, Users } from 'node-appwrite';
+import crypto from 'crypto';
 
 const ALLOWED_DOMAINS = ['@stemassiut.moe.edu.eg', '@7210533.xyz'];
 
@@ -56,7 +57,7 @@ export default async ({ req, res, log, error }) => {
             // handle is their google name, sanitized for safety
             const rawName = user.name || user.email.split('@')[0];
             const handle = escapeHtml(rawName);
-            const seed = Math.random().toString(36).substring(2, 10);
+            const seed = crypto.randomBytes(8).toString('hex');
             const avatarUrl = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${seed}`;
 
             await users.updatePrefs(userId, {

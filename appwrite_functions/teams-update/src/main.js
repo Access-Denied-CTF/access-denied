@@ -1,14 +1,14 @@
 // teams-update - handles team name changes and invite link regeneration
-// only owners can regenerate links, any member can rename
 import { Client, Teams } from 'node-appwrite';
+import crypto from 'crypto';
 
 // strips html tags from user input
 function sanitize(str) {
-    return str.replace(/<[^>]*>/g, '').trim();
+    return str.replace(/[^a-zA-Z0-9\s-_]/g, '').trim();
 }
 
 function generateToken() {
-    return Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 10);
+    return crypto.randomBytes(8).toString('hex');
 }
 
 export default async ({ req, res, log, error }) => {

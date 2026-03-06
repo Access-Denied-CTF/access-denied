@@ -1,6 +1,7 @@
 // verify-magic-link - validates the token and creates session
 // handles both login (existing user) and signup (new user)
 import { Client, Databases, Users, ID, Query } from 'node-appwrite';
+import crypto from 'crypto';
 
 const DB_ID = 'auth';
 const MAGIC_COLLECTION = 'magic_links';
@@ -60,7 +61,7 @@ export default async ({ req, res, log, error }) => {
 
         if (magicDoc.type === 'signup') {
             // create the new user account
-            const seed = Math.random().toString(36).substring(2, 10);
+            const seed = crypto.randomBytes(8).toString('hex');
             const avatarUrl = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${seed}`;
 
             const user = await users.create(
