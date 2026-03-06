@@ -1,0 +1,8 @@
+Function ID: 2-get-employee-role
+Description: Returns the caller's role in the Correctora AI employee portal. Always returns "employee" role for any authenticated user.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> API key with Users read permission.
+
+Permissions:
+- Execute access: All users

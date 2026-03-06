@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://scripts.simpleanalyticscdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://backend.access.denied.online; img-src 'self' https://api.dicebear.com https://queue.simpleanalyticscdn.com data:;">
+    <title>Correctora AI - AI-Powered Writing Assistant</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="src/css/correctora.css">
+</head>
+
+<body>
+    <nav class="corr-nav">
+        <div class="corr-nav-inner">
+            <div class="corr-nav-left">
+                <a href="#" class="corr-logo">
+                    <img src="CorrectoraAILogo.png" alt="Correctora AI" class="corr-logo-img">
+                    <span class="corr-logo-text">Correctora<span class="corr-logo-ai">AI</span></span>
+                </a>
+                <a href="portal.html" class="corr-emp-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Employee Dashboard
+                </a>
+            </div>
+            <div class="corr-nav-right">
+                <a href="#features" class="corr-nav-link">Features</a>
+                <a href="#how-it-works" class="corr-nav-link">How it works</a>
+                <a href="#" class="corr-cta-nav">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download App
+                </a>
+            </div>
+            <button class="corr-mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="corr-mobile-menu" id="mobileMenu">
+            <a href="#features" class="corr-mobile-link">Features</a>
+            <a href="#how-it-works" class="corr-mobile-link">How it works</a>
+            <a href="portal.html" class="corr-mobile-link">Employee Dashboard</a>
+            <a href="#" class="corr-cta-nav corr-mobile-cta">Download App</a>
+        </div>
+    </nav>
+
+    <section class="corr-hero">
+        <div class="corr-hero-glow"></div>
+        <div class="corr-hero-grid-bg"></div>
+        <div class="corr-hero-inner">
+            <div class="corr-hero-content">
+                <div class="corr-hero-badge">
+                    <span class="corr-badge-dot"></span>
+                    AI-Powered Grammar Engine
+                </div>
+                <h1 class="corr-hero-title">Every word,<br><span class="corr-highlight">perfected</span>.</h1>
+                <p class="corr-hero-subtitle">Real-time grammar correction, style refinement, and tone analysis — built on proprietary AI models trained on billions of sentences.</p>
+                <div class="corr-hero-actions">
+                    <a href="#" class="corr-cta-download" id="downloadBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download Desktop Application
+                    </a>
+                    <span class="corr-hero-platforms">Available for Windows, macOS &amp; Linux</span>
+                </div>
+            </div>
+            <div class="corr-hero-demo">
+                <div class="corr-demo-card">
+                    <div class="corr-demo-header">
+                        <div class="corr-demo-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="corr-demo-title">quarterly_report.docx</span>
+                        <span class="corr-demo-status">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3da858"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="16 10 11 15 8 12"></polyline>
+                            </svg>
+                            Checking
+                        </span>
+                    </div>
+                    <div class="corr-demo-body">
+                        <p class="corr-demo-line">
+                            <span class="corr-demo-error">Thier</span>
+                            <span class="corr-demo-correct">Their</span>
+                            quarterly report was
+                            <span class="corr-demo-error">submited</span>
+                            <span class="corr-demo-correct">submitted</span>
+                            ahead of schedule.
+                        </p>
+                        <p class="corr-demo-line corr-demo-line-2">
+                            The team
+                            <span class="corr-demo-error">definately</span>
+                            <span class="corr-demo-correct">definitely</span>
+                            exceeded
+                            <span class="corr-demo-error">there</span>
+                            <span class="corr-demo-correct">their</span>
+                            targets this quarter.
+                        </p>
+                        <p class="corr-demo-line corr-demo-line-3">
+                            We should
+                            <span class="corr-demo-error">of went</span>
+                            <span class="corr-demo-correct">have gone</span>
+                            with the revised strategy earlier.
+                        </p>
+                    </div>
+                    <div class="corr-demo-footer">
+                        <span class="corr-demo-score">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3da858"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            5 issues found &middot; 3 auto-corrected
+                        </span>
+                        <span class="corr-demo-tone">
+                            <span class="corr-tone-dot"></span>
+                            Professional
+                        </span>
+                    </div>
+                </div>
+                <div class="corr-demo-reflection"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="corr-trusted">
+        <div class="corr-trusted-inner">
+            <span class="corr-trusted-label">Trusted by teams at</span>
+            <div class="corr-trusted-logos">
+                <span class="corr-trusted-name">Meridian Labs</span>
+                <span class="corr-trusted-sep"></span>
+                <span class="corr-trusted-name">Northwind Corp</span>
+                <span class="corr-trusted-sep"></span>
+                <span class="corr-trusted-name">Cascade Analytics</span>
+                <span class="corr-trusted-sep"></span>
+                <span class="corr-trusted-name">Vertex Systems</span>
+                <span class="corr-trusted-sep"></span>
+                <span class="corr-trusted-name">Solaris Media</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="corr-features" id="features">
+        <div class="corr-features-inner">
+            <div class="corr-section-header">
+                <span class="corr-section-label">Capabilities</span>
+                <h2 class="corr-section-title">Built for precision writing</h2>
+                <p class="corr-section-subtitle">Six AI modules working together to transform your writing from draft to polished output.</p>
+            </div>
+            <div class="corr-features-grid">
+                <div class="corr-feature-card corr-feature-highlight">
+                    <div class="corr-feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Grammar Engine</h3>
+                    <p>Neural-based detection for 400+ grammar rule types across sentence structures, tenses, and context-dependent corrections.</p>
+                    <span class="corr-feature-tag">Core</span>
+                </div>
+                <div class="corr-feature-card">
+                    <div class="corr-feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                            </polygon>
+                        </svg>
+                    </div>
+                    <h3>Style Refinement</h3>
+                    <p>Suggestions for clarity, conciseness, and readability scored against professional writing benchmarks.</p>
+                    <span class="corr-feature-tag corr-tag-soon">Coming Soon</span>
+                </div>
+                <div class="corr-feature-card">
+                    <div class="corr-feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                    </div>
+                    <h3>Tone Analysis</h3>
+                    <p>Real-time tone scoring across formal, casual, assertive, and empathetic dimensions.</p>
+                    <span class="corr-feature-tag corr-tag-soon">Coming Soon</span>
+                </div>
+                <div class="corr-feature-card">
+                    <div class="corr-feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h3>Plagiarism Scanner</h3>
+                    <p>Cross-references against 12B+ indexed pages with detailed source attribution reports.</p>
+                    <span class="corr-feature-tag corr-tag-soon">Coming Soon</span>
+                </div>
+                <div class="corr-feature-card">
+                    <div class="corr-feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3>50+ Languages</h3>
+                    <p>Full grammar support for major world languages with dialect-aware rule sets and localized suggestions.</p>
+                    <span class="corr-feature-tag corr-tag-soon">Coming Soon</span>
+                </div>
+                <div class="corr-feature-card">
+                    <div class="corr-feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                    </div>
+                    <h3>AI Rewrite</h3>
+                    <p>One-click sentence rephrasing that preserves meaning while improving clarity and flow.</p>
+                    <span class="corr-feature-tag corr-tag-soon">Coming Soon</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="corr-how" id="how-it-works">
+        <div class="corr-how-inner">
+            <div class="corr-section-header">
+                <span class="corr-section-label">How it works</span>
+                <h2 class="corr-section-title">Three steps to better writing</h2>
+            </div>
+            <div class="corr-steps">
+                <div class="corr-step">
+                    <div class="corr-step-num">01</div>
+                    <div class="corr-step-content">
+                        <h3>Install &amp; connect</h3>
+                        <p>Download the desktop app, sign in, and Correctora integrates with your existing workflow — docs, emails, browsers.</p>
+                    </div>
+                </div>
+                <div class="corr-step-connector"></div>
+                <div class="corr-step">
+                    <div class="corr-step-num">02</div>
+                    <div class="corr-step-content">
+                        <h3>Write naturally</h3>
+                        <p>Our AI runs silently in the background, analyzing every sentence and flagging issues with inline suggestions.</p>
+                    </div>
+                </div>
+                <div class="corr-step-connector"></div>
+                <div class="corr-step">
+                    <div class="corr-step-num">03</div>
+                    <div class="corr-step-content">
+                        <h3>Review &amp; accept</h3>
+                        <p>Accept corrections with a single click, or let auto-correct handle it. Your writing, polished in real time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="corr-stats" id="stats">
+        <div class="corr-stats-inner">
+            <div class="corr-stat-item">
+                <span class="corr-stat-num">12K+</span>
+                <span class="corr-stat-label">Active users</span>
+            </div>
+            <div class="corr-stat-item">
+                <span class="corr-stat-num">97.2%</span>
+                <span class="corr-stat-label">Grammar accuracy</span>
+            </div>
+            <div class="corr-stat-item">
+                <span class="corr-stat-num">3</span>
+                <span class="corr-stat-label">Languages supported</span>
+            </div>
+            <div class="corr-stat-item">
+                <span class="corr-stat-num">840K+</span>
+                <span class="corr-stat-label">Words checked daily</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="corr-cta-section">
+        <div class="corr-cta-glow"></div>
+        <div class="corr-cta-inner">
+            <h2>Start writing with confidence</h2>
+            <p>Download Correctora AI and see the difference in your first sentence.</p>
+            <a href="#" class="corr-cta-download">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Desktop Application
+            </a>
+            <span class="corr-cta-note">Free plan &mdash; bring your own Google AI Studio API key &middot; Our API is for paid plans only (unlimited usage)</span>
+        </div>
+    </section>
+
+    <footer class="corr-footer">
+        <div class="corr-footer-inner">
+            <div class="corr-footer-brand">
+                <a href="#" class="corr-logo corr-logo-footer">
+                    <img src="CorrectoraAILogo.png" alt="Correctora AI" class="corr-logo-img corr-logo-img-sm">
+                    <span class="corr-logo-text">Correctora<span class="corr-logo-ai">AI</span></span>
+                </a>
+            </div>
+            <p class="corr-footer-copy">&copy; 2026 Correctora AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="src/js/landing.js"></script>
+    <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt=""
+            referrerpolicy="no-referrer-when-downgrade" /></noscript>
+</body>
+
+</html>

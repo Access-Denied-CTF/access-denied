@@ -1,0 +1,8 @@
+Function ID: 2-seed-data
+Description: One-time seeder for Phase 2. Populates employees and support-tickets collections. Run manually from console.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> API key with Databases write permissions.
+
+Permissions:
+- Execute access: Admin only (run manually)

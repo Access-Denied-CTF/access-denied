@@ -60,6 +60,12 @@ function renderPhaseInfo(data) {
     document.getElementById('phaseReward').textContent = data.reward;
     document.getElementById('phaseMascot').src = data.mascotPath;
     document.title = `Phase ${data.num}: ${data.title} - Access Denied? CTF`;
+
+    const settingCard = document.getElementById('phaseSetting');
+    if (data.setting && settingCard) {
+        settingCard.style.display = '';
+        settingCard.innerHTML = `<h3>Setting</h3><p>${escapeHtml(data.setting)}</p>`;
+    }
 }
 
 // decides which action state to render based on phase status
@@ -110,8 +116,10 @@ function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phas
     card.className = 'phase-mission-card';
 
     let missionHtml = '<h3>Your Mission</h3>';
-    if (phaseInfo.targetUsername) {
+    if (phaseNum === 1 && phaseInfo.targetUsername) {
         missionHtml += `<p>Find the <strong>recovery phrase (it's something like second password :)</strong> of the member with username: <strong>${escapeHtml(phaseInfo.targetUsername)}</strong></p>`;
+    } else if (phaseNum === 2) {
+        missionHtml += `<p>Access the <strong>SuperAdmin dashboard</strong> of the Correctora AI employee portal and extract the <strong>AI Provider API Key</strong>. This key controls the company's entire AI grammar engine — losing it means anyone could hijack the service.</p>`;
     }
     missionHtml += `<p style="margin-top:0.8rem;font-size:0.95rem;color:var(--grey);">Enter the flag below when you find it. You can also open the phase in a new tab.</p>`;
     card.innerHTML = missionHtml;
@@ -142,7 +150,7 @@ function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phas
         }
         setBtnLoading(verifyBtn, true, 'Verify');
         try {
-            const result = await callFunction('1-verify-flag', { phase: phaseNum, flag });
+            const result = await callFunction(`${phaseNum}-verify-flag`, { phase: phaseNum, flag });
             if (result.ok && result.correct) {
                 showToast('Correct! Phase completed!', 'success');
                 setTimeout(() => window.location.reload(), 1500);
@@ -187,7 +195,7 @@ function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phas
         setBtnLoading(resetBtn, true, 'Reset Sandbox');
         sandboxOverlay.style.display = 'flex';
         try {
-            const result = await callFunction('1-start-phase', { phase: phaseNum, reset: true });
+            const result = await callFunction(`${phaseNum}-start-phase`, { phase: phaseNum, reset: true });
             if (result.ok) {
                 showToast('Sandbox reset. New flag generated.', 'success');
                 setTimeout(() => window.location.reload(), 1000);
@@ -217,7 +225,7 @@ function renderReadyState(container, phaseData, phaseNum, sandboxOverlay) {
         setBtnLoading(startBtn, true, 'Start Phase');
         sandboxOverlay.style.display = 'flex';
         try {
-            const result = await callFunction('1-start-phase', { phase: phaseNum });
+            const result = await callFunction(`${phaseNum}-start-phase`, { phase: phaseNum });
             if (result.ok) {
                 window.open(phaseData.phaseUrl, '_blank');
                 setTimeout(() => window.location.reload(), 500);

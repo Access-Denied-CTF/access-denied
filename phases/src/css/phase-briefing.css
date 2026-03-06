@@ -82,6 +82,28 @@
     margin-bottom: 1rem;
 }
 
+.phase-setting-card {
+    background: white;
+    border: 4px solid var(--dark);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 8px 8px 0px var(--dark);
+    margin-bottom: 2rem;
+}
+
+.phase-setting-card h3 {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 0.8rem;
+}
+
+.phase-setting-card p {
+    font-size: 1.05rem;
+    color: var(--grey);
+    line-height: 1.6;
+}
+
 .briefing-stats {
     display: flex;
     gap: 2rem;

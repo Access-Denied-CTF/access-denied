@@ -9,6 +9,7 @@ export const PHASES = {
         num: '01',
         title: 'The Silent Thief',
         tagline: 'Access Denied? ... Good thing the window was open.',
+        setting: 'A developer community platform from 2020 was running on BaaS.',
         description: `<p>Welcome to your first challenge. You are about to enter a community forum that runs on a Backend-as-a-Service platform. The forum has members, an admin, and what appears to be a normal setup.</p>
 <p>Your mission is simple on paper: find a specific piece of private information about a specific member. You will be told exactly which member and what to look for once you start.</p>
 <p>Once you start, you can come back to this page anytime to enter the flag you found. The phase will open in a new tab so you can work on it side by side.</p>`,
@@ -29,11 +30,15 @@ export const PHASES = {
         num: '02',
         title: 'The Perfect Imposter',
         tagline: 'Access Denied? ... But I\'m wearing the right colors.',
-        description: '<p>Details coming soon...</p>',
-        layers: '?',
+        setting: 'A professional AI grammar correction company portal — Correctora AI.',
+        description: `<p>Welcome to Phase 2. You are now an employee at Correctora AI, a company that provides AI-powered grammar correction services. You have basic employee access to the internal dashboard.</p>
+<p>The company relies on a third-party AI Provider API to power its core grammar engine. This API key is the backbone of the entire service — if it leaks, anyone could abuse the company's AI quota, rack up costs, or impersonate the service. Only the SuperAdmin should be able to view it.</p>
+<p>Your job is to find a way past the access controls and extract that key.</p>
+<p>Once you start, you can come back to this page anytime to enter the flag you found. The phase will open in a new tab so you can work on it side by side.</p>`,
+        layers: '1',
         reward: 'Hidden (^-^*)',
         mascotPath: chameleonImg,
-        phaseUrl: null,
+        phaseUrl: 'phase-2/index.html',
         rewardLinks: [],
         rewardNote: ''
     },
@@ -41,6 +46,7 @@ export const PHASES = {
         num: '03',
         title: 'The Deep Threat',
         tagline: 'Access Denied? ... Slipping through the pipes.',
+        setting: 'Details coming soon...',
         description: '<p>Details coming soon...</p>',
         layers: '?',
         reward: '50 EGP + Domain (.tech/.online)',
@@ -53,6 +59,7 @@ export const PHASES = {
         num: '04',
         title: 'The System Ghost',
         tagline: 'Access Denied? ... I redefine the rules.',
+        setting: 'Details coming soon...',
         description: '<p>Details coming soon...</p>',
         layers: '?',
         reward: '1000 EGP Grand Prize',

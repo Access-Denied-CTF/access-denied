@@ -16,6 +16,8 @@ export default defineConfig({
                 phaseBriefing: resolve(__dirname, 'phases/phase-briefing.html'),
                 phase1Forum: resolve(__dirname, 'phases/phase-1/index.html'),
                 phase1Account: resolve(__dirname, 'phases/phase-1/account.html'),
+                phase2Landing: resolve(__dirname, 'phases/phase-2/index.html'),
+                phase2Portal: resolve(__dirname, 'phases/phase-2/portal.html'),
             },
         },
     },
