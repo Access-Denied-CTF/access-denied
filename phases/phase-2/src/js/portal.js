@@ -1,12 +1,26 @@
 // correctora employee portal - main dashboard logic
 import { requireAuth, escapeHtml, getEmployeeAvatar } from './correctora-utils.js';
-import { callFunction } from '../../../../src/js/appwrite.js';
+import { callFunction, databases } from '../../../../src/js/appwrite.js';
 import { showToast } from '../../../../src/js/toast.js';
-import { EMPLOYEES, TICKETS, RELEASES, STATUS, ERRORS } from './portal-data.js';
+import { RELEASES, STATUS, ERRORS } from './portal-data.js';
+
+const PHASE_TWO_DB = 'PhaseTwo';
 
 // portal state
 let currentSection = 'overview';
 let currentRole = 'employee';
+let employees = [];
+let tickets = [];
+
+// fetches employees and tickets from the backend
+async function loadPortalData() {
+    const [empRes, ticketRes] = await Promise.all([
+        databases.listDocuments(PHASE_TWO_DB, 'employees'),
+        databases.listDocuments(PHASE_TWO_DB, 'support-tickets')
+    ]);
+    employees = empRes.documents;
+    tickets = ticketRes.documents;
+}
 
 document.addEventListener('DOMContentLoaded', async () => {
     const user = await requireAuth();
@@ -14,7 +28,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     let roleData;
     try {
-        roleData = await callFunction('2-get-employee-role', {});
+        [roleData] = await Promise.all([
+            callFunction('2-get-employee-role', {}),
+            loadPortalData()
+        ]);
     } catch {
         showToast('Failed to load portal data.', 'error');
         return;
@@ -39,7 +56,7 @@ function updateRoleBadge(role) {
     const badge = document.getElementById('portalUserRole');
     if (!badge) return;
     badge.textContent = role;
-    badge.className = `portal-user-role ${role === 'superAdmin' ? 'role-super' : 'role-employee'}`;
+    badge.className = `portal-user-role ${role === 'supervisor' ? 'role-super' : 'role-employee'}`;
 }
 
 // sets up sidebar navigation between sections
@@ -53,9 +70,37 @@ function setupSidebar() {
 
             items.forEach(i => i.classList.remove('active'));
             item.classList.add('active');
+            syncMobileTabs(section);
             currentSection = section;
             renderSection(section);
         });
+    });
+
+    const tabs = document.querySelectorAll('.portal-mobile-tab');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', (e) => {
+            e.preventDefault();
+            const section = tab.dataset.section;
+            if (!section || section === currentSection) return;
+
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            syncSidebarItems(section);
+            currentSection = section;
+            renderSection(section);
+        });
+    });
+}
+
+function syncMobileTabs(section) {
+    document.querySelectorAll('.portal-mobile-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.section === section);
+    });
+}
+
+function syncSidebarItems(section) {
+    document.querySelectorAll('.portal-sidebar-item').forEach(i => {
+        i.classList.toggle('active', i.dataset.section === section);
     });
 }
 
@@ -86,10 +131,10 @@ function renderOverview(container) {
             ${buildReleasesCard()}
         </div>
         ${buildErrorsCard()}
-        ${currentRole === 'superAdmin' ? buildApiKeyCard() : ''}
+        ${currentRole === 'supervisor' ? buildApiKeyCard() : ''}
     `;
 
-    if (currentRole === 'superAdmin') {
+    if (currentRole === 'supervisor') {
         setupApiKeyReveal();
     }
 }
@@ -189,7 +234,7 @@ function buildErrorsCard() {
     `;
 }
 
-// builds the api key card (superadmin only)
+// builds the api key card (supervisor only)
 function buildApiKeyCard() {
     return `
         <div class="portal-card api-key-card">
@@ -198,7 +243,7 @@ function buildApiKeyCard() {
                     <path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
                 </svg>
                 <h3>AI Provider API</h3>
-                <span class="badge-super">SuperAdmin</span>
+                <span class="badge-super">Supervisor</span>
             </div>
             <div class="portal-card-body">
                 <p class="api-key-desc">Your organization's API key for the Correctora AI grammar engine.</p>
@@ -247,7 +292,7 @@ function setupApiKeyReveal() {
 
 // renders the support tickets section
 function renderTickets(container) {
-    const ticketsHtml = TICKETS.map(t => `
+    const ticketsHtml = tickets.map(t => `
         <div class="ticket-card">
             <div class="ticket-header">
                 <span class="ticket-priority priority-${escapeHtml(t.priority)}">${escapeHtml(t.priority)}</span>
@@ -282,7 +327,7 @@ function renderTickets(container) {
 
 // renders the team section with employee list
 function renderTeam(container) {
-    const teamHtml = EMPLOYEES.map(emp => `
+    const teamHtml = employees.map(emp => `
         <div class="employee-card">
             <img src="${getEmployeeAvatar(emp.avatar_seed, 48)}" alt="" class="employee-avatar">
             <div class="employee-info">

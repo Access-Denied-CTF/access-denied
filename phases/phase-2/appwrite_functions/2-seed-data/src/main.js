@@ -6,14 +6,20 @@ const EMPLOYEES_COLLECTION = 'employees';
 const TICKETS_COLLECTION = 'support-tickets';
 
 const EMPLOYEES = [
-    { name: 'Diana Reeves', role: 'SuperAdmin', department: 'Executive', avatar_seed: 'diana-reeves' },
+    { name: 'Diana Reeves', role: 'Supervisor', department: 'Executive', avatar_seed: 'diana-reeves' },
     { name: 'Marcus Chen', role: 'Admin', department: 'Engineering', avatar_seed: 'marcus-chen' },
     { name: 'Sarah Okonkwo', role: 'Lead Developer', department: 'Engineering', avatar_seed: 'sarah-okonkwo' },
     { name: 'James Park', role: 'Developer', department: 'Engineering', avatar_seed: 'james-park' },
     { name: 'Lena Volkov', role: 'Developer', department: 'Engineering', avatar_seed: 'lena-volkov' },
     { name: 'Tom Fischer', role: 'Support', department: 'Customer Success', avatar_seed: 'tom-fischer' },
     { name: 'Priya Sharma', role: 'QA Engineer', department: 'Quality', avatar_seed: 'priya-sharma' },
-    { name: 'Alex Kim', role: 'Intern', department: 'Engineering', avatar_seed: 'alex-kim' }
+    { name: 'Alex Kim', role: 'Intern', department: 'Engineering', avatar_seed: 'alex-kim' },
+    { name: 'Nadia Petrova', role: 'DevOps Engineer', department: 'Infrastructure', avatar_seed: 'nadia-petrova' },
+    { name: 'Carlos Ramirez', role: 'Security Analyst', department: 'Security', avatar_seed: 'carlos-ramirez' },
+    { name: 'Yuki Tanaka', role: 'Data Analyst', department: 'Analytics', avatar_seed: 'yuki-tanaka' },
+    { name: 'Omar Hassan', role: 'Technical Writer', department: 'Documentation', avatar_seed: 'omar-hassan' },
+    { name: 'Emily Larson', role: 'Product Manager', department: 'Product', avatar_seed: 'emily-larson' },
+    { name: 'Raj Patel', role: 'Backend Developer', department: 'Engineering', avatar_seed: 'raj-patel' }
 ];
 
 const TICKETS = [

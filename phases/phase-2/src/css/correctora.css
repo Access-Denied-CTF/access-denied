@@ -527,6 +527,7 @@ body {
     display: flex;
     align-items: center;
     gap: 1.5rem;
+    row-gap: 0.8rem;
     flex-wrap: wrap;
 }
 
@@ -983,5 +984,14 @@ body {
 
     .corr-cta-section {
         padding: 4rem 1.5rem;
+    }
+
+    .corr-trusted-name {
+        font-size: 0.75rem;
+    }
+
+    .corr-trusted-logos {
+        gap: 1rem;
+        row-gap: 0.6rem;
     }
 }
