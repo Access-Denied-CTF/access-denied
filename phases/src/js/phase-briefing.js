@@ -105,7 +105,7 @@ function renderMissionPreview(phaseNum) {
     if (phaseNum === 1) {
         html += `<p>Find a specific member's <strong>recovery phrase</strong> (a second password). The exact member will be revealed once you start the phase.</p>`;
     } else if (phaseNum === 2) {
-        html += `<p>Access the <strong>Supervisor dashboard</strong> of the Correctora AI employee portal and extract the <strong>AI Provider API Key</strong>. This key controls the company's entire AI grammar engine — losing it means anyone could hijack the service.</p>`;
+        html += `<p>Access the <strong>SuperAdmin dashboard</strong> of the Correctora AI employee portal and extract the <strong>AI Provider API Key</strong>. This key controls the company's entire AI grammar engine — losing it means anyone could hijack the service.</p>`;
     }
 
     if (html !== '<h3>Your Mission</h3>') {
@@ -159,7 +159,7 @@ function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phas
     if (phaseNum === 1 && phaseInfo.targetUsername) {
         missionHtml += `<p>Find the <strong>recovery phrase (it's something like second password :)</strong> of the member with username: <strong>${escapeHtml(phaseInfo.targetUsername)}</strong></p>`;
     } else if (phaseNum === 2) {
-        missionHtml += `<p>Access the <strong>Supervisor dashboard</strong> of the Correctora AI employee portal and extract the <strong>AI Provider API Key</strong>. This key controls the company's entire AI grammar engine — losing it means anyone could hijack the service.</p>`;
+        missionHtml += `<p>Access the <strong>SuperAdmin dashboard</strong> of the Correctora AI employee portal and extract the <strong>AI Provider API Key</strong>. This key controls the company's entire AI grammar engine — losing it means anyone could hijack the service.</p>`;
     }
     missionHtml += `<p style="margin-top:0.8rem;font-size:0.95rem;color:var(--grey);">Enter the flag below when you find it. You can also open the phase in a new tab.</p>`;
     card.innerHTML = missionHtml;

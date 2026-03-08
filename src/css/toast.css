@@ -30,6 +30,10 @@
     word-break: break-word;
 }
 
+.phase-2 .toast {
+    color: #000;
+}
+
 .toast.removing {
     animation: toast-slide-out 0.3s ease forwards;
 }
