@@ -1,26 +1,12 @@
 // correctora employee portal - main dashboard logic
 import { requireAuth, escapeHtml, getEmployeeAvatar } from './correctora-utils.js';
-import { callFunction, databases } from '../../../../src/js/appwrite.js';
+import { callFunction } from '../../../../src/js/appwrite.js';
 import { showToast } from '../../../../src/js/toast.js';
-import { RELEASES, STATUS, ERRORS } from './portal-data.js';
-
-const PHASE_TWO_DB = 'PhaseTwo';
+import { EMPLOYEES, TICKETS, RELEASES, STATUS, ERRORS } from './portal-data.js';
 
 // portal state
 let currentSection = 'overview';
 let currentRole = 'employee';
-let employees = [];
-let tickets = [];
-
-// fetches employees and tickets from the backend
-async function loadPortalData() {
-    const [empRes, ticketRes] = await Promise.all([
-        databases.listDocuments(PHASE_TWO_DB, 'employees'),
-        databases.listDocuments(PHASE_TWO_DB, 'support-tickets')
-    ]);
-    employees = empRes.documents;
-    tickets = ticketRes.documents;
-}
 
 document.addEventListener('DOMContentLoaded', async () => {
     const user = await requireAuth();
@@ -28,10 +14,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     let roleData;
     try {
-        [roleData] = await Promise.all([
-            callFunction('2-get-employee-role', {}),
-            loadPortalData()
-        ]);
+        roleData = await callFunction('2-get-employee-role', {});
     } catch {
         showToast('Failed to load portal data.', 'error');
         return;
@@ -292,7 +275,7 @@ function setupApiKeyReveal() {
 
 // renders the support tickets section
 function renderTickets(container) {
-    const ticketsHtml = tickets.map(t => `
+    const ticketsHtml = TICKETS.map(t => `
         <div class="ticket-card">
             <div class="ticket-header">
                 <span class="ticket-priority priority-${escapeHtml(t.priority)}">${escapeHtml(t.priority)}</span>
@@ -327,7 +310,7 @@ function renderTickets(container) {
 
 // renders the team section with employee list
 function renderTeam(container) {
-    const teamHtml = employees.map(emp => `
+    const teamHtml = EMPLOYEES.map(emp => `
         <div class="employee-card">
             <img src="${getEmployeeAvatar(emp.avatar_seed, 48)}" alt="" class="employee-avatar">
             <div class="employee-info">

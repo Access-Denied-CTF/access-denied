@@ -1,5 +1,5 @@
 // appwrite client setup
-import { Client, Account, Functions, Teams, Databases } from 'appwrite';
+import { Client, Account, Functions, Teams } from 'appwrite';
 
 const client = new Client()
     .setEndpoint('https://backend.access.denied.online/v1')
@@ -8,7 +8,6 @@ const client = new Client()
 const account = new Account(client);
 const functions = new Functions(client);
 const teams = new Teams(client);
-const databases = new Databases(client);
 
 // prevents duplicate simultaneous calls to the same function
 const inflight = new Map();
@@ -53,4 +52,4 @@ export async function callFunction(functionId, data = {}) {
     }
 }
 
-export { client, account, teams, databases };
+export { client, account, teams };
