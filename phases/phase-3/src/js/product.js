@@ -10,7 +10,10 @@ const CATEGORY_CLASSES = {
     'bioluminescent': 'product-category-bioluminescent',
     'cephalopod': 'product-category-cephalopod',
     'crustacean': 'product-category-crustacean',
-    'scavenger': 'product-category-scavenger'
+    'scavenger': 'product-category-scavenger',
+    'cute': 'product-category-cute',
+    'colorful': 'product-category-colorful',
+    'reef': 'product-category-reef'
 };
 
 let currentProduct = null;

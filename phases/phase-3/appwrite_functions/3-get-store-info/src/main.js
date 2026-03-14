@@ -63,7 +63,8 @@ export default async ({ req, res, log, error }) => {
             price_per_kg: doc.price_per_kg,
             category: doc.category,
             depth_range: doc.depth_range,
-            available: doc.available
+            available: doc.available,
+            image_url: doc.image_url || null
         }));
 
         let wallet = null;
