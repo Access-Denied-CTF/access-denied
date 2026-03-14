@@ -1,7 +1,7 @@
 // phase-3 account page - wallet, recharge, purchase history, progress
 import { callFunction } from '../../../../src/js/appwrite.js';
 import { showToast } from '../../../../src/js/toast.js';
-import { requireAuth, escapeHtml, getProductAvatar, formatCurrency } from './store-utils.js';
+import { requireAuth, escapeHtml, getProductImage, formatCurrency } from './store-utils.js';
 
 // renders the visa card details from wallet data
 function renderVisaCard(wallet) {
@@ -40,7 +40,7 @@ function renderProgress(orders) {
 }
 
 // renders the purchase history list
-function renderHistory(orders) {
+function renderHistory(orders, products) {
     const loaderEl = document.getElementById('historyLoader');
     const listEl = document.getElementById('historyList');
     const emptyEl = document.getElementById('historyEmpty');
@@ -52,6 +52,10 @@ function renderHistory(orders) {
         if (emptyEl) emptyEl.style.display = '';
         return;
     }
+
+    // build fish_id → product lookup for image resolution
+    const productMap = {};
+    (products || []).forEach(p => { if (p.fish_id) productMap[p.fish_id] = p; });
 
     listEl.innerHTML = '';
 
@@ -65,13 +69,14 @@ function renderHistory(orders) {
         const name = escapeHtml(order.fish_name || 'Unknown');
         const qty = order.quantity || 0;
         const cost = order.total_cost || 0;
-        const avatarUrl = getProductAvatar(order.fish_name || 'fish', 40);
+        const product = productMap[order.fish_id] || null;
+        const imgUrl = getProductImage(product || { name: order.fish_name });
 
         const item = document.createElement('div');
         item.className = 'history-item';
         item.innerHTML = `
             <div class="history-avatar">
-                <img src="${avatarUrl}" alt="${name}" loading="lazy">
+                <img src="${imgUrl}" alt="${name}" loading="lazy">
             </div>
             <div class="history-details">
                 <span class="history-fish-name">${name}</span>
@@ -169,7 +174,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderBalance(wallet.balance);
         renderVisaCard(wallet);
         renderProgress(orders);
-        renderHistory(orders);
+        renderHistory(orders, result.products || []);
 
         const loaderEl = document.getElementById('accountLoader');
         const containerEl = document.getElementById('accountContainer');
