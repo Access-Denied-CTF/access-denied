@@ -120,7 +120,7 @@ function renderProducts(products) {
         card.dataset.name = product.name.toLowerCase();
 
         card.innerHTML = `
-            <div class="store-product-img">
+            <div class="store-product-img loading">
                 <img src="${imageUrl}" alt="${name}" loading="lazy">
             </div>
             <span class="store-product-name">${name}</span>
@@ -129,6 +129,20 @@ function renderProducts(products) {
             <span class="store-product-depth">${depth}</span>
             <a href="product.html?fish=${fishId}" class="store-product-btn">${isAvailable ? 'View Details' : 'Unavailable'}</a>
         `;
+
+        // handle image load/error for spinner transition
+        const imgEl = card.querySelector('.store-product-img img');
+        const wrapEl = card.querySelector('.store-product-img');
+        if (imgEl) {
+            imgEl.addEventListener('load', () => {
+                wrapEl.classList.remove('loading');
+                wrapEl.classList.add('loaded');
+            });
+            imgEl.addEventListener('error', () => {
+                wrapEl.classList.remove('loading');
+                wrapEl.classList.add('loaded');
+            });
+        }
 
         grid.appendChild(card);
     });

@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (!token || token.length < 32) {
         loader.style.display = 'none';
-        errorEl.style.display = '';
+        errorEl.style.display = 'block';
         return;
     }
 
@@ -123,8 +123,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             if (result && result.ok) {
                 form.style.display = 'none';
-                successEl.style.display = '';
-                showToast('Prize claim submitted!', 'success');
+                successEl.style.display = 'block';
             } else {
                 showToast(result?.message || 'Submission failed.', 'error');
                 submitBtn.disabled = false;
@@ -134,7 +133,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     form.style.display = 'none';
                     errorMsg.textContent = 'You have already submitted your prize claim. Check your email for updates.';
                     errorEl.querySelector('h2').textContent = 'Already Submitted';
-                    errorEl.style.display = '';
+                    errorEl.style.display = 'block';
                 }
             }
         } catch {
