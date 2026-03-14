@@ -432,40 +432,22 @@ img {
     color: #f87171;
 }
 
-.store-banner-bioluminescent {
-    background: rgba(251, 191, 36, 0.08);
-    border-color: rgba(251, 191, 36, 0.12);
-    color: #fbbf24;
-}
-
-.store-banner-cephalopod {
-    background: rgba(192, 132, 252, 0.08);
-    border-color: rgba(192, 132, 252, 0.12);
-    color: #c084fc;
-}
-
-.store-banner-crustacean {
-    background: rgba(251, 146, 60, 0.08);
-    border-color: rgba(251, 146, 60, 0.12);
-    color: #fb923c;
-}
-
-.store-banner-cute {
-    background: rgba(249, 168, 212, 0.08);
-    border-color: rgba(249, 168, 212, 0.12);
-    color: #f9a8d4;
-}
-
-.store-banner-colorful {
-    background: rgba(251, 191, 36, 0.08);
-    border-color: rgba(251, 191, 36, 0.12);
-    color: #fbbf24;
-}
-
 .store-banner-reef {
     background: rgba(52, 211, 153, 0.08);
     border-color: rgba(52, 211, 153, 0.12);
     color: #34d399;
+}
+
+.store-banner-exotic {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.12);
+    color: #fbbf24;
+}
+
+.store-banner-oddball {
+    background: rgba(192, 132, 252, 0.08);
+    border-color: rgba(192, 132, 252, 0.12);
+    color: #c084fc;
 }
 
 /* ========================
@@ -705,42 +687,29 @@ img {
     color: #f87171;
 }
 
-.store-category-deep-dweller {
-    background: rgba(96, 165, 250, 0.15);
-    color: #60a5fa;
+.store-category-reef {
+    background: rgba(52, 211, 153, 0.15);
+    color: #34d399;
 }
 
-.store-category-bioluminescent {
+.store-category-exotic {
     background: rgba(251, 191, 36, 0.15);
     color: #fbbf24;
 }
 
-.store-category-cephalopod {
+.store-category-oddball {
     background: rgba(192, 132, 252, 0.15);
     color: #c084fc;
 }
 
-.store-category-crustacean {
-    background: rgba(251, 146, 60, 0.15);
-    color: #fb923c;
-}
-
-.store-category-scavenger {
-    background: rgba(74, 222, 128, 0.15);
-    color: #4ade80;
-}
-
-.store-category-cute {
-    background: rgba(249, 168, 212, 0.15);
-    color: #f9a8d4;
-}
-
+/* legacy fallbacks */
+.store-category-deep-dweller,
+.store-category-bioluminescent,
+.store-category-cephalopod,
+.store-category-crustacean,
+.store-category-scavenger,
+.store-category-cute,
 .store-category-colorful {
-    background: rgba(251, 191, 36, 0.15);
-    color: #fbbf24;
-}
-
-.store-category-reef {
     background: rgba(52, 211, 153, 0.15);
     color: #34d399;
 }

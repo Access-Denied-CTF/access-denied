@@ -6,14 +6,9 @@ import { requireAuth, escapeHtml, getProductImage, formatCurrency } from './stor
 // category-to-css-class mapping
 const CATEGORY_CLASSES = {
     'predator': 'product-category-predator',
-    'deep-dweller': 'product-category-deep-dweller',
-    'bioluminescent': 'product-category-bioluminescent',
-    'cephalopod': 'product-category-cephalopod',
-    'crustacean': 'product-category-crustacean',
-    'scavenger': 'product-category-scavenger',
-    'cute': 'product-category-cute',
-    'colorful': 'product-category-colorful',
-    'reef': 'product-category-reef'
+    'reef': 'product-category-reef',
+    'exotic': 'product-category-exotic',
+    'oddball': 'product-category-oddball'
 };
 
 let currentProduct = null;
@@ -58,7 +53,7 @@ function hasActiveCheckoutClaim() {
 
 // returns the css class for a product category badge
 function getCategoryClass(category) {
-    return CATEGORY_CLASSES[category] || 'product-category-deep-dweller';
+    return CATEGORY_CLASSES[category] || 'product-category-oddball';
 }
 
 // renders product details into the page

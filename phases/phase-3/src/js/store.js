@@ -6,14 +6,9 @@ import { requireAuth, escapeHtml, getProductImage, formatCurrency } from './stor
 // category-to-css-class mapping
 const CATEGORY_CLASSES = {
     'predator': 'store-category-predator',
-    'deep-dweller': 'store-category-deep-dweller',
-    'bioluminescent': 'store-category-bioluminescent',
-    'cephalopod': 'store-category-cephalopod',
-    'crustacean': 'store-category-crustacean',
-    'scavenger': 'store-category-scavenger',
-    'cute': 'store-category-cute',
-    'colorful': 'store-category-colorful',
-    'reef': 'store-category-reef'
+    'reef': 'store-category-reef',
+    'exotic': 'store-category-exotic',
+    'oddball': 'store-category-oddball'
 };
 
 let activeFilter = 'all';
@@ -21,7 +16,7 @@ let searchTerm = '';
 
 // returns the css class for a product category badge
 function getCategoryClass(category) {
-    return CATEGORY_CLASSES[category] || 'store-category-deep-dweller';
+    return CATEGORY_CLASSES[category] || 'store-category-oddball';
 }
 
 // populates the stats in the hero bar
