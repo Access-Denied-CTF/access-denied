@@ -19,6 +19,40 @@ let checkoutSessionId = null;
 let justPurchased = false;
 const tabId = crypto.randomUUID();
 
+const CHECKOUT_STORAGE_KEY = 'abyss-checkout-tab';
+const CHECKOUT_EXPIRY_MS = 120000; // 2 minutes
+
+// stores checkout claim with timestamp for expiry detection
+function claimCheckout() {
+    try {
+        localStorage.setItem(CHECKOUT_STORAGE_KEY, JSON.stringify({ tabId, ts: Date.now() }));
+    } catch (_) { /* storage not available */ }
+}
+
+// clears checkout claim from storage
+function releaseCheckout() {
+    try {
+        localStorage.removeItem(CHECKOUT_STORAGE_KEY);
+    } catch (_) { /* storage not available */ }
+}
+
+// checks if another tab has an active (non-expired) checkout claim
+function hasActiveCheckoutClaim() {
+    try {
+        const raw = localStorage.getItem(CHECKOUT_STORAGE_KEY);
+        if (!raw) return false;
+        const claim = JSON.parse(raw);
+        if (claim.tabId === tabId) return false;
+        if (Date.now() - claim.ts > CHECKOUT_EXPIRY_MS) {
+            localStorage.removeItem(CHECKOUT_STORAGE_KEY);
+            return false;
+        }
+        return true;
+    } catch (_) {
+        return false;
+    }
+}
+
 // returns the css class for a product category badge
 function getCategoryClass(category) {
     return CATEGORY_CLASSES[category] || 'product-category-deep-dweller';
@@ -169,15 +203,14 @@ async function handlePurchase() {
     } catch (_) { /* broadcast not supported */ }
 
     // persist claim so new tabs also see it
-    try {
-        localStorage.setItem('abyss-checkout-tab', tabId);
-    } catch (_) { /* storage not available */ }
+    claimCheckout();
 
     try {
         // step 1: create checkout session
         const sessionResult = await callFunction('3-checkout-session', { action: 'create' });
         if (!sessionResult || !sessionResult.ok) {
             showToast(sessionResult?.message || 'Failed to create checkout session.', 'error');
+            releaseCheckout();
             buyBtn.disabled = false;
             buyBtn.textContent = 'Buy Now';
             return;
@@ -194,6 +227,7 @@ async function handlePurchase() {
         if (!validateResult || !validateResult.ok || !validateResult.valid) {
             showToast('Session expired.', 'error');
             checkoutSessionId = null;
+            releaseCheckout();
             buyBtn.disabled = false;
             buyBtn.textContent = 'Buy Now';
             return;
@@ -209,12 +243,14 @@ async function handlePurchase() {
         if (!purchaseResult || !purchaseResult.ok) {
             showToast(purchaseResult?.message || 'Purchase failed.', 'error');
             showPurchaseResult(purchaseResult?.message || 'Purchase failed.', false);
+            releaseCheckout();
             buyBtn.disabled = false;
             buyBtn.textContent = 'Buy Now';
             return;
         }
 
         // success - refresh balance
+        releaseCheckout();
         showToast(purchaseResult.message || 'Order placed successfully.', 'success');
         showPurchaseResult(purchaseResult.message || 'Order placed successfully.', true);
 
@@ -237,6 +273,7 @@ async function handlePurchase() {
     } catch (err) {
         showToast(err.message || 'Purchase failed.', 'error');
         showPurchaseResult(err.message || 'An error occurred.', false);
+        releaseCheckout();
         buyBtn.disabled = false;
         buyBtn.textContent = 'Buy Now';
     }
@@ -291,13 +328,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
     } catch (_) { /* broadcast not supported */ }
 
-    // check if another tab already claimed checkout
-    try {
-        const claimedTab = localStorage.getItem('abyss-checkout-tab');
-        if (claimedTab && claimedTab !== tabId) {
-            disableBuyButton('Session taken over by another tab.');
-        }
-    } catch (_) { /* storage not available */ }
+    // check if another tab has an active checkout claim (with expiry)
+    if (hasActiveCheckoutClaim()) {
+        disableBuyButton('Session taken over by another tab.');
+    }
 
     try {
         const result = await callFunction('3-get-store-info', {});
