@@ -52,7 +52,7 @@ function buildPrizeEmail(name, claimUrl) {
                 </a>
             </div>
 
-            <p style="font-size:13px;color:#8e8781;text-align:center;margin:0 0 16px;line-height:1.5;">This link is unique to you. Do not share it with anyone.<br>If you have questions, email <a href="mailto:support@access.denied.online" style="color:#da3533;font-weight:700;">support@access.denied.online</a></p>
+            <p style="font-size:13px;color:#8e8781;text-align:center;margin:0 0 16px;line-height:1.5;">This link is unique to you. Do not share it with anyone.<br>If you have questions, email <a href="mailto:access@mail.denied.online" style="color:#da3533;font-weight:700;">access@mail.denied.online</a></p>
             <p style="font-size:11px;color:#bbb;text-align:center;margin:0;word-break:break-all;">Or copy this link: ${claimUrl}</p>
         </div>
         <div style="background:#f8f8f8;padding:18px 30px;text-align:center;border-top:1px solid #e8e3de;">

@@ -27,9 +27,15 @@ export async function requireAuth() {
     }
 }
 
+// converts wikimedia thumb urls to original file urls to avoid 429 rate limits
+function normalizeWikiUrl(url) {
+    if (!url || !url.includes('/thumb/')) return url;
+    return url.replace(/\/thumb\/([^/]+\/[^/]+\/[^/]+)\/\d+px-[^/]+$/, '/$1');
+}
+
 // returns the product image url, preferring server-provided url
 export function getProductImage(product) {
-    if (product && product.image_url) return product.image_url;
+    if (product && product.image_url) return normalizeWikiUrl(product.image_url);
     return `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(product?.name || 'fish')}&size=80`;
 }
 

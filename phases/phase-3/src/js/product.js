@@ -168,6 +168,11 @@ async function handlePurchase() {
         channel.close();
     } catch (_) { /* broadcast not supported */ }
 
+    // persist claim so new tabs also see it
+    try {
+        localStorage.setItem('abyss-checkout-tab', tabId);
+    } catch (_) { /* storage not available */ }
+
     try {
         // step 1: create checkout session
         const sessionResult = await callFunction('3-checkout-session', { action: 'create' });
@@ -285,6 +290,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         };
     } catch (_) { /* broadcast not supported */ }
+
+    // check if another tab already claimed checkout
+    try {
+        const claimedTab = localStorage.getItem('abyss-checkout-tab');
+        if (claimedTab && claimedTab !== tabId) {
+            disableBuyButton('Session taken over by another tab.');
+        }
+    } catch (_) { /* storage not available */ }
 
     try {
         const result = await callFunction('3-get-store-info', {});

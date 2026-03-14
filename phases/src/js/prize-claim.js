@@ -67,7 +67,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             btn.classList.add('selected');
             contactType = btn.dataset.type;
             const input = document.getElementById('contactValue');
-            input.placeholder = contactType === 'vodafone_cash' ? '01XXXXXXXXX' : '01XXXXXXXXX';
+            const hint = document.getElementById('contactHint');
+            if (contactType === 'vodafone_cash') {
+                input.placeholder = '01XXXXXXXXX';
+                if (hint) hint.textContent = 'Enter your Vodafone Cash number. If you don\'t have Vodafone Cash, choose "Phone Number" and we\'ll arrange another way.';
+            } else {
+                input.placeholder = '01XXXXXXXXX';
+                if (hint) hint.textContent = 'Enter your phone number and we\'ll contact you to arrange the transfer.';
+            }
         });
     });
 

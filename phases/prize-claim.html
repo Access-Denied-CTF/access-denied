@@ -50,7 +50,7 @@
                 <form id="claimForm" style="display: none;" autocomplete="off">
                     <div class="form-group">
                         <label class="form-label" for="domainName">Domain Name</label>
-                        <span class="form-hint">Choose your domain name (lowercase, numbers, hyphens only)</span>
+                        <span class="form-hint">Choose a standard domain name (lowercase, numbers, hyphens only)</span>
                         <div class="domain-row">
                             <input type="text" class="form-input" id="domainName" placeholder="my-domain" pattern="[a-z0-9][a-z0-9-]*[a-z0-9]" required>
                             <select class="tld-select" id="domainTld">
@@ -58,22 +58,27 @@
                                 <option value="tech">.tech</option>
                             </select>
                         </div>
-                        <a class="domain-check" id="domainCheck" target="_blank" rel="noopener noreferrer">Check availability</a>
+                        <span class="form-hint domain-note">Make sure the domain is available before submitting.</span>
+                        <a class="domain-check" id="domainCheck" target="_blank" rel="noopener noreferrer">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            Check availability on Namecheap
+                        </a>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="personalEmail">Personal Email</label>
-                        <span class="form-hint">We'll send your domain credentials to this address</span>
-                        <input type="email" class="form-input" id="personalEmail" placeholder="you@example.com" required>
+                        <span class="form-hint">Your personal email (not the CTF account email) — we'll send domain credentials here</span>
+                        <input type="email" class="form-input" id="personalEmail" placeholder="you@gmail.com" required>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label">Cash Reward (50 EGP)</label>
                         <span class="form-hint">How should we send your 50 EGP?</span>
                         <div class="contact-options">
-                            <button type="button" class="contact-option selected" data-type="vodafone_cash">VodafoneCash</button>
+                            <button type="button" class="contact-option selected" data-type="vodafone_cash">Vodafone Cash</button>
                             <button type="button" class="contact-option" data-type="phone">Phone Number</button>
                         </div>
+                        <span class="form-hint contact-note" id="contactHint">Enter your Vodafone Cash number. If you don't have Vodafone Cash, choose "Phone Number" and we'll arrange another way.</span>
                         <input type="tel" class="form-input" id="contactValue" placeholder="01XXXXXXXXX" required>
                     </div>
 
@@ -101,7 +106,7 @@
             </div>
 
             <div class="claim-footer">
-                <p>Need help? <a href="mailto:support@access.denied.online">support@access.denied.online</a></p>
+                <p>Need help? <a href="mailto:access@mail.denied.online">access@mail.denied.online</a></p>
             </div>
         </div>
     </section>

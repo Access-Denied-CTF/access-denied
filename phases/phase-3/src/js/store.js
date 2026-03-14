@@ -152,6 +152,27 @@ function setupSearch() {
     });
 }
 
+// wires up the promo banners (flash sale, new arrivals, free delivery)
+function setupPromos() {
+    const section = document.getElementById('promoSection');
+    if (!section) return;
+
+    const promoMap = {
+        'store-promo-red': 'predator',
+        'store-promo-blue': 'all',
+        'store-promo-green': 'all'
+    };
+
+    section.querySelectorAll('.store-promo').forEach(promo => {
+        const cls = [...promo.classList].find(c => promoMap[c]);
+        if (!cls) return;
+        promo.addEventListener('click', () => {
+            setFilter(promoMap[cls]);
+            document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+}
+
 // wires up the category banners to act as filter shortcuts
 function setupBanners() {
     const section = document.getElementById('bannerSection');
@@ -209,6 +230,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderFilters(products);
         renderStats(products, result.wallet, result.orders);
         setupBanners();
+        setupPromos();
 
     } catch {
         showToast('Could not connect to store.', 'error');

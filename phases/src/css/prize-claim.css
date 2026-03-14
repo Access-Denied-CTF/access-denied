@@ -17,6 +17,7 @@
     border: 3px solid var(--dark);
     border-radius: 16px;
     overflow: hidden;
+    box-shadow: 6px 6px 0px var(--dark);
 }
 
 /* header */
@@ -182,13 +183,39 @@
 }
 
 .domain-check {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     margin-top: 0.4rem;
     font-size: 0.72rem;
     color: var(--red);
-    text-decoration: underline;
+    text-decoration: none;
     font-weight: 600;
     cursor: pointer;
+    padding: 0.3rem 0.6rem;
+    border: 1.5px solid var(--red);
+    border-radius: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.domain-check:hover {
+    background: var(--red);
+    color: #ffffff;
+}
+
+.domain-check svg {
+    flex-shrink: 0;
+}
+
+/* contextual notes for form fields */
+.domain-note {
+    margin-top: 0.4rem;
+    font-style: italic;
+}
+
+.contact-note {
+    margin-bottom: 0.4rem;
+    line-height: 1.5;
 }
 
 /* contact type toggle */
@@ -240,7 +267,8 @@
     cursor: pointer;
     text-align: center;
     letter-spacing: 0.02em;
-    transition: background 0.15s ease, transform 0.1s ease;
+    box-shadow: 3px 3px 0px var(--dark);
+    transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 .claim-submit-btn:hover {
@@ -248,7 +276,8 @@
 }
 
 .claim-submit-btn:active {
-    transform: scale(0.98);
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--dark);
 }
 
 .claim-submit-btn:disabled {
