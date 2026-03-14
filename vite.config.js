@@ -21,6 +21,7 @@ export default defineConfig({
                 phase3Store: resolve(__dirname, 'phases/phase-3/index.html'),
                 phase3Product: resolve(__dirname, 'phases/phase-3/product.html'),
                 phase3Account: resolve(__dirname, 'phases/phase-3/account.html'),
+                prizeClaim: resolve(__dirname, 'phases/prize-claim.html'),
             },
         },
     },

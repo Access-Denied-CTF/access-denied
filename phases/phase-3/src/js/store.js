@@ -1,7 +1,7 @@
 // phase-3 store landing page - catalog, filters, search, banners, stats
 import { callFunction } from '../../../../src/js/appwrite.js';
 import { showToast } from '../../../../src/js/toast.js';
-import { requireAuth, escapeHtml, getProductAvatar, formatCurrency } from './store-utils.js';
+import { requireAuth, escapeHtml, getProductImage, formatCurrency } from './store-utils.js';
 
 // category-to-css-class mapping
 const CATEGORY_CLASSES = {
@@ -111,7 +111,7 @@ function renderProducts(products) {
         const price = escapeHtml(String(product.price_per_kg));
         const depth = escapeHtml(product.depth_range);
         const fishId = encodeURIComponent(product.fish_id);
-        const avatarUrl = getProductAvatar(product.name);
+        const imageUrl = getProductImage(product);
         const isAvailable = product.available !== false;
 
         const card = document.createElement('div');
@@ -121,7 +121,7 @@ function renderProducts(products) {
 
         card.innerHTML = `
             <div class="store-product-img">
-                <img src="${avatarUrl}" alt="${name}" loading="lazy">
+                <img src="${imageUrl}" alt="${name}" loading="lazy">
             </div>
             <span class="store-product-name">${name}</span>
             <span class="store-product-category ${categoryClass}">${category}</span>

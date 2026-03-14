@@ -130,7 +130,8 @@ function renderCompletedState(container, phaseData, phaseNum) {
     if (phaseNum === 2) {
         rewardHtml += `<p style="font-size:0.9rem;opacity:0.85;margin-bottom:0.5rem;">We'll send your prize details to your email as soon as possible. Stay tuned!</p>`;
     } else if (phaseNum === 3) {
-        rewardHtml += `<p style="font-size:0.9rem;opacity:0.85;margin-bottom:0.5rem;">You successfully exploited the checkout system and purchased 8 different species. Your prize details will be sent to your email.</p>`;
+        rewardHtml += `<p style="font-size:0.9rem;opacity:0.85;margin-bottom:0.5rem;">You successfully exploited the checkout system and purchased 8 different species. A prize claim link has been sent to your email. Check your inbox (and spam) for instructions.</p>`;
+        rewardHtml += `<p style="font-size:0.8rem;opacity:0.6;margin-bottom:0.5rem;">If you didn't receive the email, contact <a href="mailto:support@access.denied.online" style="color:#60a5fa;">support@access.denied.online</a></p>`;
     }
 
     if (phaseData.rewardLinks && phaseData.rewardLinks.length > 0) {

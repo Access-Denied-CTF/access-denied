@@ -280,12 +280,13 @@ img {
 }
 
 .product-img-wrap {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
     overflow: hidden;
     background: var(--abyss-surface);
-    border: 2px solid var(--abyss-border);
+    border: 1px solid var(--abyss-border);
     margin-bottom: 1.5rem;
     flex-shrink: 0;
 }
@@ -375,17 +376,117 @@ img {
     margin-top: 0.5rem;
 }
 
+.product-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--abyss-border);
+}
+
+.product-spec {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.spec-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--abyss-text-muted);
+}
+
+.spec-value {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--abyss-text);
+}
+
+.product-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--abyss-success, #4ade80);
+}
+
+.availability-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--abyss-success, #4ade80);
+    animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.product-availability.out-of-stock {
+    color: var(--abyss-danger);
+}
+
+.availability-dot.out {
+    background: var(--abyss-danger);
+    animation: none;
+}
+
 /* ========================
    purchase panel (right column)
    ======================== */
 
 .purchase-panel {
-    width: 320px;
+    width: 340px;
     flex-shrink: 0;
     background: var(--abyss-surface);
     border: 1px solid var(--abyss-border);
     border-radius: 14px;
     padding: 1.5rem;
+}
+
+.purchase-visa-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.purchase-visa-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.7rem;
+}
+
+.purchase-visa-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.purchase-visa-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.purchase-visa-holder {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.4);
 }
 
 .purchase-price {
@@ -468,6 +569,15 @@ img {
     margin-bottom: 0.8rem;
 }
 
+.balance-warning-link {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--abyss-accent);
+    text-decoration: underline;
+    font-weight: 500;
+    font-size: 0.75rem;
+}
+
 .purchase-btn {
     display: block;
     width: 100%;
@@ -523,6 +633,26 @@ img {
 .purchase-result.result-error {
     border-color: var(--abyss-danger);
     color: var(--abyss-danger);
+}
+
+.purchase-recharge-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: var(--abyss-text-muted);
+}
+
+.purchase-recharge-hint svg {
+    flex-shrink: 0;
+    opacity: 0.5;
+}
+
+.purchase-recharge-hint a {
+    color: var(--abyss-accent);
+    text-decoration: underline;
+    font-weight: 500;
 }
 
 /* ========================
@@ -635,8 +765,12 @@ img {
     }
 
     .product-img-wrap {
-        width: 100px;
-        height: 100px;
+        max-width: 300px;
+    }
+
+    .product-specs {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.6rem;
     }
 
     .store-footer-inner {
@@ -665,8 +799,7 @@ img {
     }
 
     .product-img-wrap {
-        width: 88px;
-        height: 88px;
+        max-width: 280px;
     }
 
     .purchase-price {

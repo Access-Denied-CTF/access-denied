@@ -21,6 +21,28 @@ async function resolveEntity(users, userId, log) {
     return { entityId, entityType };
 }
 
+// generates a deterministic 4-digit card number from entity id
+function generateCardLastFour(entityId) {
+    let hash = 0;
+    for (let i = 0; i < entityId.length; i++) {
+        hash = ((hash << 5) - hash + entityId.charCodeAt(i)) | 0;
+    }
+    return String(Math.abs(hash) % 10000).padStart(4, '0');
+}
+
+// derives card holder name from user account
+async function getCardHolder(users, userId, log) {
+    try {
+        const user = await users.get(userId);
+        if (user.name && user.name.trim()) {
+            return user.name.trim().toUpperCase().slice(0, 22);
+        }
+    } catch (e) {
+        log(`could not fetch user name: ${e.message}`);
+    }
+    return 'REEF CUSTOMER';
+}
+
 // main handler - validates state, creates wallet, updates progress
 export default async ({ req, res, log, error }) => {
     try {
@@ -90,12 +112,15 @@ export default async ({ req, res, log, error }) => {
             }
         }
 
+        const cardLastFour = generateCardLastFour(entityId);
+        const cardHolder = await getCardHolder(users, userId, log);
+
         await databases.createDocument(PHASE_DB, 'wallets', ID.unique(), {
             entity_id: entityId,
             entity_type: entityType,
             balance: 155,
-            card_last_four: '7829',
-            card_holder: 'REEF DIVER'
+            card_last_four: cardLastFour,
+            card_holder: cardHolder
         });
 
         if (!progressDoc) {

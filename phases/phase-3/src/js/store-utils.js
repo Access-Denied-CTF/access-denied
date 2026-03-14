@@ -27,7 +27,13 @@ export async function requireAuth() {
     }
 }
 
-// generates a dicebear bottts avatar url seeded by product name
+// returns the product image url, preferring server-provided url
+export function getProductImage(product) {
+    if (product && product.image_url) return product.image_url;
+    return `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(product?.name || 'fish')}&size=80`;
+}
+
+// generates a dicebear bottts avatar url seeded by name (fallback for orders)
 export function getProductAvatar(seed, size = 80) {
     return `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(seed)}&size=${size}`;
 }

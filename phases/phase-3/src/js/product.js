@@ -1,7 +1,7 @@
 // product detail + checkout page for phase-3
 import { callFunction } from '../../../../src/js/appwrite.js';
 import { showToast } from '../../../../src/js/toast.js';
-import { requireAuth, escapeHtml, getProductAvatar, formatCurrency } from './store-utils.js';
+import { requireAuth, escapeHtml, getProductImage, formatCurrency } from './store-utils.js';
 
 // category-to-css-class mapping
 const CATEGORY_CLASSES = {
@@ -16,6 +16,7 @@ const CATEGORY_CLASSES = {
 let currentProduct = null;
 let currentBalance = 0;
 let checkoutSessionId = null;
+let justPurchased = false;
 const tabId = crypto.randomUUID();
 
 // returns the css class for a product category badge
@@ -38,9 +39,9 @@ function renderProduct(product, wallet) {
     const balanceTextEl = document.getElementById('balanceText');
     const totalEl = document.getElementById('purchaseTotal');
 
-    const avatarUrl = getProductAvatar(product.name, 120);
+    const imageUrl = getProductImage(product);
 
-    imgEl.src = avatarUrl;
+    imgEl.src = imageUrl;
     imgEl.alt = escapeHtml(product.name);
     titleEl.textContent = product.name;
 
@@ -49,6 +50,27 @@ function renderProduct(product, wallet) {
 
     depthTextEl.textContent = escapeHtml(product.depth_range);
     descEl.textContent = product.description || '';
+
+    // spec grid
+    const specPrice = document.getElementById('specPrice');
+    const specDepth = document.getElementById('specDepth');
+    const specCategory = document.getElementById('specCategory');
+    if (specPrice) specPrice.textContent = formatCurrency(product.price_per_kg);
+    if (specDepth) specDepth.textContent = product.depth_range || '--';
+    if (specCategory) specCategory.textContent = product.category || '--';
+
+    // availability badge
+    const availEl = document.getElementById('productAvailability');
+    if (availEl) {
+        if (product.available === false) {
+            availEl.classList.add('out-of-stock');
+            availEl.querySelector('.availability-dot')?.classList.add('out');
+            availEl.childNodes[1].textContent = ' Out of Stock';
+        }
+    }
+
+    // visa card in purchase panel
+    renderPurchaseVisa(wallet);
 
     priceEl.textContent = escapeHtml(String(product.price_per_kg)) + ' EGP / kg';
     balanceTextEl.textContent = 'Your Balance: ' + formatCurrency(wallet.balance);
@@ -59,6 +81,17 @@ function renderProduct(product, wallet) {
 
     if (loader) loader.style.display = 'none';
     container.style.display = '';
+}
+
+// renders the mini visa card in the purchase panel
+function renderPurchaseVisa(wallet) {
+    const numEl = document.getElementById('purchaseVisaNumber');
+    const holderEl = document.getElementById('purchaseVisaHolder');
+    if (!numEl || !holderEl) return;
+
+    const lastFour = escapeHtml(wallet.card_last_four || '----');
+    numEl.innerHTML = `&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; ${lastFour}`;
+    holderEl.textContent = wallet.card_holder || '----';
 }
 
 // recalculates total cost and updates the display
@@ -73,6 +106,12 @@ function updateTotalDisplay() {
     const total = currentProduct.price_per_kg * qty;
 
     totalEl.textContent = 'Total: ' + formatCurrency(total);
+
+    if (justPurchased) {
+        warningEl.style.display = 'none';
+        justPurchased = false;
+        return;
+    }
 
     if (currentBalance < total) {
         warningEl.style.display = '';
@@ -187,6 +226,7 @@ async function handlePurchase() {
 
         buyBtn.disabled = false;
         buyBtn.textContent = 'Buy Now';
+        justPurchased = true;
         updateTotalDisplay();
 
     } catch (err) {

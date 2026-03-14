@@ -18,6 +18,7 @@
 | `category` | string | 50 | yes | — | no |
 | `depth_range` | string | 50 | yes | — | no |
 | `available` | boolean | — | yes | true | no |
+| `image_url` | string | 500 | no | — | no |
 
 ### Indexes
 | Key | Type | Attributes | Orders |
@@ -107,3 +108,42 @@ Phase 3 uses the existing `phase_3_status` field:
 - `'completed'` → 8 types / 8 kg verified
 
 `max_phase` is bumped to `3` on completion.
+
+---
+
+## Prize Claim Database — `forms`
+
+### Database
+- **ID:** `forms` (already created by user)
+- **Name:** Forms
+
+### Collection: `phase_three_prize`
+
+#### Attributes
+| Key | Type | Size | Required | Default | Array |
+|-----|------|------|----------|---------|-------|
+| `entity_id` | string | 128 | yes | — | no |
+| `entity_type` | string | 10 | yes | — | no |
+| `user_id` | string | 128 | yes | — | no |
+| `email` | string | 320 | yes | — | no |
+| `token` | string | 128 | yes | — | no |
+| `submitted` | boolean | — | yes | false | no |
+| `created_at` | integer | — | yes | — | no |
+| `domain_name` | string | 64 | no | — | no |
+| `domain_tld` | string | 10 | no | — | no |
+| `personal_email` | string | 320 | no | — | no |
+| `contact_type` | string | 20 | no | — | no |
+| `contact_value` | string | 50 | no | — | no |
+| `submitted_at` | integer | — | no | — | no |
+
+#### Indexes
+| Key | Type | Attributes | Orders |
+|-----|------|------------|--------|
+| `idx_token` | unique | `token` | ASC |
+| `idx_entity` | key | `entity_id` | ASC |
+| `idx_user` | key | `user_id` | ASC |
+
+#### Permissions
+- Collection-level: No read/write for any role (locked down)
+- Document-level: Each row gets `Permission.read(Role.user(userId))` set at creation time
+- Write: Server-only via API key

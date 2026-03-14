@@ -282,6 +282,108 @@ img {
 }
 
 /* ========================
+   promotional deal banners
+   ======================== */
+
+.store-promos {
+    padding: 0.8rem 2rem;
+    border-bottom: 1px solid var(--abyss-border);
+}
+
+.store-promos-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.6rem;
+}
+
+.store-promo {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.store-promo:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.store-promo-badge {
+    flex-shrink: 0;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.store-promo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.store-promo-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--abyss-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.store-promo-sub {
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: var(--abyss-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.store-promo-arrow {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--abyss-text-muted);
+}
+
+.store-promo-red {
+    background: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.15);
+}
+
+.store-promo-red .store-promo-badge {
+    background: rgba(248, 113, 113, 0.2);
+    color: #f87171;
+}
+
+.store-promo-blue {
+    background: rgba(96, 165, 250, 0.08);
+    border: 1px solid rgba(96, 165, 250, 0.15);
+}
+
+.store-promo-blue .store-promo-badge {
+    background: rgba(96, 165, 250, 0.2);
+    color: #60a5fa;
+}
+
+.store-promo-green {
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.15);
+}
+
+.store-promo-green .store-promo-badge {
+    background: rgba(74, 222, 128, 0.2);
+    color: #4ade80;
+}
+
+/* ========================
    category banners (amazon-style)
    ======================== */
 
@@ -512,14 +614,14 @@ img {
 }
 
 .store-product-img {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
     overflow: hidden;
     background: var(--abyss-elevated);
     margin-bottom: 0.8rem;
     flex-shrink: 0;
-    border: 2px solid var(--abyss-border);
+    border: 1px solid var(--abyss-border);
     transition: border-color 0.2s ease, transform 0.3s ease;
 }
 
@@ -826,6 +928,15 @@ img {
         padding: 0.8rem 1.5rem;
     }
 
+    .store-promos {
+        padding: 0.6rem 1.5rem;
+    }
+
+    .store-promos-inner {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
     .store-banners-inner {
         flex-wrap: wrap;
         gap: 0.5rem;
@@ -903,6 +1014,14 @@ img {
         padding: 0.6rem 1rem;
     }
 
+    .store-promos {
+        padding: 0.5rem 1rem;
+    }
+
+    .store-promo-sub {
+        display: none;
+    }
+
     .store-banner {
         flex: 0 0 calc(50% - 0.25rem);
         padding: 0.45rem 0.6rem;
@@ -934,8 +1053,10 @@ img {
     }
 
     .store-product-img {
-        width: 48px;
-        height: 48px;
+        width: 64px;
+        height: 64px;
+        aspect-ratio: 1;
+        border-radius: 8px;
         margin-bottom: 0;
         flex-shrink: 0;
     }

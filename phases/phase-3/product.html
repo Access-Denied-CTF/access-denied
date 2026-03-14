@@ -5,12 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://scripts.simpleanalyticscdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://backend.access.denied.online; img-src 'self' https://api.dicebear.com https://queue.simpleanalyticscdn.com data:;">
+        content="default-src 'self'; script-src 'self' https://scripts.simpleanalyticscdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://backend.access.denied.online; img-src 'self' https://api.dicebear.com https://upload.wikimedia.org https://queue.simpleanalyticscdn.com data:;">
     <title>Product — Phantom Reef</title>
     <link rel="icon" type="image/png" href="../../favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../src/css/toast.css">
     <link rel="stylesheet" href="src/css/product.css">
 </head>
@@ -105,10 +105,40 @@
                         </svg>
                         <span id="productDepthText"></span>
                     </span>
+                    <span class="product-availability" id="productAvailability">
+                        <span class="availability-dot"></span>
+                        In Stock
+                    </span>
                 </div>
                 <p class="product-desc" id="productDesc"></p>
+                <div class="product-specs" id="productSpecs">
+                    <div class="product-spec">
+                        <span class="spec-label">Price per kg</span>
+                        <span class="spec-value" id="specPrice">--</span>
+                    </div>
+                    <div class="product-spec">
+                        <span class="spec-label">Depth Range</span>
+                        <span class="spec-value" id="specDepth">--</span>
+                    </div>
+                    <div class="product-spec">
+                        <span class="spec-label">Category</span>
+                        <span class="spec-value" id="specCategory">--</span>
+                    </div>
+                </div>
             </div>
             <div class="purchase-panel">
+                <div class="purchase-visa-card">
+                    <div class="purchase-visa-top">
+                        <span class="purchase-visa-label">REEF BANK</span>
+                        <svg width="28" height="20" viewBox="0 0 48 32" fill="none">
+                            <rect width="48" height="32" rx="4" fill="#1a1a2e"/>
+                            <circle cx="18" cy="16" r="10" fill="#eb001b" opacity="0.8"/>
+                            <circle cx="30" cy="16" r="10" fill="#f79e1b" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <div class="purchase-visa-number" id="purchaseVisaNumber">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; ----</div>
+                    <div class="purchase-visa-holder" id="purchaseVisaHolder">----</div>
+                </div>
                 <div class="purchase-price" id="purchasePrice"></div>
                 <div class="purchase-balance" id="purchaseBalance">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -125,9 +155,17 @@
                 <div class="purchase-total" id="purchaseTotal"></div>
                 <div class="balance-warning" id="balanceWarning" style="display: none;">
                     Insufficient balance for this order.
+                    <a href="account.html" class="balance-warning-link">Recharge your balance</a>
                 </div>
                 <button class="purchase-btn" id="buyBtn" type="button">Buy Now</button>
                 <div class="purchase-result" id="purchaseResult" style="display: none;"></div>
+                <div class="purchase-recharge-hint">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                    <span>Need more balance? <a href="account.html">Recharge here</a></span>
+                </div>
             </div>
         </div>
     </section>

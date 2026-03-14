@@ -111,6 +111,25 @@ async function handleRecharge() {
     btn.textContent = 'Recharge';
 }
 
+// wires up preset amount buttons
+function setupPresets() {
+    const presets = document.getElementById('rechargePresets');
+    const input = document.getElementById('rechargeAmount');
+    if (!presets || !input) return;
+
+    presets.querySelectorAll('.recharge-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+            presets.querySelectorAll('.recharge-preset').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            input.value = btn.dataset.amount;
+        });
+    });
+
+    input.addEventListener('input', () => {
+        presets.querySelectorAll('.recharge-preset').forEach(b => b.classList.remove('selected'));
+    });
+}
+
 // wires up the mobile hamburger toggle
 function setupMobileMenu() {
     const toggle = document.getElementById('mobileToggle');
@@ -131,6 +150,7 @@ function setupMobileMenu() {
 // main init
 document.addEventListener('DOMContentLoaded', async () => {
     setupMobileMenu();
+    setupPresets();
 
     const user = await requireAuth();
     if (!user) return;

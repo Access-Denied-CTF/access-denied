@@ -384,6 +384,38 @@ img {
     margin-bottom: 2.5rem;
 }
 
+.recharge-presets {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.recharge-preset {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--abyss-border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--abyss-text-secondary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.recharge-preset:hover {
+    border-color: var(--abyss-border-hover);
+    color: var(--abyss-text);
+    background: var(--abyss-glow);
+}
+
+.recharge-preset.selected {
+    background: var(--abyss-elevated);
+    border-color: var(--abyss-border-hover);
+    color: var(--abyss-text);
+}
+
 .recharge-row {
     display: flex;
     gap: 0.8rem;
@@ -392,7 +424,6 @@ img {
 
 .recharge-input-wrap {
     flex: 1;
-    max-width: 280px;
 }
 
 .recharge-input {

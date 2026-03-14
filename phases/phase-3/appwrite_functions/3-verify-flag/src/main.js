@@ -1,5 +1,5 @@
 // checks order history to verify phase 3 completion criteria
-import { Client, Databases, Users, Query } from 'node-appwrite';
+import { Client, Databases, Users, Functions, Query } from 'node-appwrite';
 
 const DB = 'fair';
 const PROGRESS = 'progress';
@@ -42,6 +42,7 @@ export default async ({ req, res, log, error }) => {
 
         const databases = new Databases(client);
         const users = new Users(client);
+        const fns = new Functions(client);
 
         const { entityId, entityType } = await resolveEntity(users, userId, log);
 
@@ -89,6 +90,19 @@ export default async ({ req, res, log, error }) => {
             });
 
             log(`Phase 3 completed by ${entityType} ${entityId}: ${distinctTypes} types, ${totalKg} kg`);
+
+            // trigger prize email asynchronously
+            try {
+                await fns.createExecution(
+                    '3-send-prize-email',
+                    JSON.stringify({ entity_id: entityId, entity_type: entityType }),
+                    true
+                );
+                log(`prize email triggered for ${entityType} ${entityId}`);
+            } catch (e) {
+                log(`failed to trigger prize email: ${e.message}`);
+            }
+
             return res.json({
                 ok: true,
                 correct: true,
