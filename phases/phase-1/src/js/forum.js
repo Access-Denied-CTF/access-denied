@@ -75,18 +75,18 @@ function setupChannels() {
 
 const GENERAL_MESSAGES = [
     { user: 'ByteBandit', avatar: 'B', color: '#e67e22', text: 'yo has anyone tried the new Bun runtime? been hearing good things' },
-    { user: 'Tracer', avatar: 'T', color: '#5865f2', text: 'yeah it is surprisingly fast for running tests, switched last week and no regrets' },
+    { user: 'Tracer', avatar: 'T', color: '#c77dff', text: 'yeah it is surprisingly fast for running tests, switched last week and no regrets' },
     { user: 'NullPointer', avatar: 'N', color: '#9b59b6', text: 'i still dont trust it for production tbh. node has been solid for years' },
     { user: 'WhiteHat_99', avatar: 'W', color: '#1abc9c', text: 'speaking of production, anyone have a good Dockerfile template for node apps? mine keeps being 800MB lol' },
     { user: 'ByteBandit', avatar: 'B', color: '#e67e22', text: 'use alpine base image, mine is like 120MB\nFROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY . .\nCMD ["node", "index.js"]' },
     { user: 'x0r_m4ster', avatar: 'X', color: '#e74c3c', text: 'dont forget to add a .dockerignore or you will copy node_modules into the image and it will be massive again' },
     { user: 'NullPointer', avatar: 'N', color: '#9b59b6', text: 'add multi-stage builds too if you want to get really lean' },
-    { user: 'Tracer', avatar: 'T', color: '#5865f2', text: 'off topic but did anyone see the new VS Code update? the sticky scroll feature is actually game changing' },
+    { user: 'Tracer', avatar: 'T', color: '#c77dff', text: 'off topic but did anyone see the new VS Code update? the sticky scroll feature is actually game changing' },
     { user: 'WhiteHat_99', avatar: 'W', color: '#1abc9c', text: 'i use neovim and will not apologize for it' },
     { user: 'ByteBandit', avatar: 'B', color: '#e67e22', text: 'here we go again...' },
     { user: 'x0r_m4ster', avatar: 'X', color: '#e74c3c', text: 'vim gang rise up' },
     { user: 'NullPointer', avatar: 'N', color: '#9b59b6', text: 'i just want my code to compile i dont care what editor it was written in \ud83d\ude02' },
-    { user: 'Tracer', avatar: 'T', color: '#5865f2', text: 'fair point. anyway, anyone working on anything cool this weekend?' },
+    { user: 'Tracer', avatar: 'T', color: '#c77dff', text: 'fair point. anyway, anyone working on anything cool this weekend?' },
     { user: 'WhiteHat_99', avatar: 'W', color: '#1abc9c', text: 'building a CLI tool to automate my homelab backups. nothing fancy but it saves me 20 minutes a day' },
     { user: 'ByteBandit', avatar: 'B', color: '#e67e22', text: 'nice, what stack?' },
     { user: 'WhiteHat_99', avatar: 'W', color: '#1abc9c', text: 'Go, naturally. compiled binaries, no dependencies, perfect for server tools' },
@@ -312,7 +312,7 @@ function showMemberPopup(name, role = 'Member', color = 'var(--forum-text)', isA
             <span style="background: rgba(255,255,255,0.05); color: var(--forum-text-muted); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.05em;">${safeRole}</span>
 
             <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--forum-divider);">
-                <button class="nav-btn" style="width: 100%; border-radius: 4px; padding: 0.6rem; border: none; background: #5865f2; color: white; font-weight: 600; cursor: pointer; text-align: center; justify-content: center;">Close Profile</button>
+                <button class="nav-btn" style="width: 100%; border-radius: 4px; padding: 0.6rem; border: none; background: #da3533; color: white; font-weight: 600; cursor: pointer; text-align: center; justify-content: center;">Close Profile</button>
             </div>
         </div>
     `;

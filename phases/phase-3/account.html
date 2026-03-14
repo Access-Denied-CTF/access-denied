@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://scripts.simpleanalyticscdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://backend.access.denied.online; img-src 'self' https://api.dicebear.com https://queue.simpleanalyticscdn.com data:;">
+    <title>Account — Phantom Reef</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../src/css/toast.css">
+    <link rel="stylesheet" href="src/css/store-account.css">
+</head>
+
+<body class="abyss-theme">
+    <nav class="store-nav">
+        <div class="store-nav-inner">
+            <a href="index.html" class="store-logo">
+                <svg class="store-logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z" />
+                    <path d="M8 9c0-1 .5-2 2-2s2 1 2 2" />
+                    <path d="M12 9c0-1 .5-2 2-2s2 1 2 2" />
+                    <path d="M6 14c0 0 1.5 4 6 4s6-4 6-4" />
+                    <path d="M4 12c-1.5 1-2 3-1 5" />
+                    <path d="M20 12c1.5 1 2 3 1 5" />
+                    <path d="M5 18c-.5 1.5 0 3 0 3" />
+                    <path d="M19 18c.5 1.5 0 3 0 3" />
+                </svg>
+                <span class="store-logo-text">Phantom Reef</span>
+            </a>
+            <div class="store-nav-links">
+                <a href="index.html" class="store-nav-link">Store</a>
+                <a href="../../index.html" class="store-nav-link store-nav-exit">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    Exit
+                </a>
+            </div>
+            <button class="store-mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="store-mobile-menu" id="mobileMenu">
+            <a href="index.html" class="store-mobile-link">Store</a>
+            <a href="../../index.html" class="store-mobile-link store-mobile-exit">Exit</a>
+        </div>
+    </nav>
+
+    <div id="accountLoader">
+        <div class="account-loader">
+            <svg class="account-loader-spinner" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
+                <path d="M12 2a10 10 0 0 1 10 10">
+                    <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12"
+                        dur="0.7s" repeatCount="indefinite" />
+                </path>
+            </svg>
+            <span class="account-loader-text">Loading account...</span>
+        </div>
+    </div>
+
+    <div class="account-container" id="accountContainer" style="display: none;">
+        <a href="index.html" class="account-back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            Back to store
+        </a>
+
+        <div class="account-top-row">
+            <div class="account-balance-card">
+                <div class="balance-label">Available Balance</div>
+                <div class="balance-amount" id="balanceAmount">0 EGP</div>
+                <div class="balance-subtitle">Prepaid Account</div>
+            </div>
+
+            <div class="account-visa-card">
+                <div class="visa-card-inner">
+                    <div class="visa-card-watermark">
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.06">
+                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z" />
+                            <path d="M8 9c0-1 .5-2 2-2s2 1 2 2" />
+                            <path d="M12 9c0-1 .5-2 2-2s2 1 2 2" />
+                            <path d="M6 14c0 0 1.5 4 6 4s6-4 6-4" />
+                            <path d="M4 12c-1.5 1-2 3-1 5" />
+                            <path d="M20 12c1.5 1 2 3 1 5" />
+                            <path d="M5 18c-.5 1.5 0 3 0 3" />
+                            <path d="M19 18c.5 1.5 0 3 0 3" />
+                        </svg>
+                    </div>
+                    <div class="visa-card-bank">REEF BANK</div>
+                    <div class="visa-card-chip">
+                        <svg width="32" height="24" viewBox="0 0 32 24" fill="none">
+                            <rect x="1" y="1" width="30" height="22" rx="3" stroke="rgba(252,235,215,0.3)" stroke-width="1" />
+                            <line x1="1" y1="8" x2="31" y2="8" stroke="rgba(252,235,215,0.2)" stroke-width="0.5" />
+                            <line x1="1" y1="16" x2="31" y2="16" stroke="rgba(252,235,215,0.2)" stroke-width="0.5" />
+                            <line x1="11" y1="1" x2="11" y2="23" stroke="rgba(252,235,215,0.2)" stroke-width="0.5" />
+                            <line x1="21" y1="1" x2="21" y2="23" stroke="rgba(252,235,215,0.2)" stroke-width="0.5" />
+                        </svg>
+                    </div>
+                    <div class="visa-card-number" id="visaNumber">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; ----</div>
+                    <div class="visa-card-bottom">
+                        <div class="visa-card-holder">
+                            <span class="visa-card-label">CARD HOLDER</span>
+                            <span class="visa-card-value" id="visaHolder">----</span>
+                        </div>
+                        <div class="visa-card-expiry">
+                            <span class="visa-card-label">EXPIRES</span>
+                            <span class="visa-card-value">12/99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="account-recharge-section">
+            <h2 class="account-section-title">Recharge Balance</h2>
+            <div class="recharge-row">
+                <div class="recharge-input-wrap">
+                    <input type="number" id="rechargeAmount" class="recharge-input" min="1" placeholder="Amount (EGP)" />
+                </div>
+                <button class="recharge-btn" id="rechargeBtn" type="button">Recharge</button>
+            </div>
+        </div>
+
+        <div class="account-progress-section">
+            <h2 class="account-section-title">Collection Progress</h2>
+            <div class="progress-card">
+                <div class="progress-info">
+                    <span class="progress-label" id="progressLabel">0 / 8 fish types purchased</span>
+                    <span class="progress-hint">Purchase 8 different species to complete the challenge.</span>
+                </div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="account-history-section">
+            <h2 class="account-section-title">Purchase History</h2>
+            <div id="historyLoader">
+                <div class="history-loader">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
+                        <path d="M12 2a10 10 0 0 1 10 10">
+                            <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12"
+                                dur="0.7s" repeatCount="indefinite" />
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            <div id="historyList" class="history-list" style="display: none;"></div>
+            <div id="historyEmpty" class="history-empty" style="display: none;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <p>No purchases yet. Visit the store to start buying.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="store-footer">
+        <div class="store-footer-inner">
+            <span class="store-footer-copy">&copy; 2026 Phantom Reef. All rights reserved.</span>
+            <span class="store-footer-note">Free delivery worldwide.</span>
+        </div>
+    </footer>
+
+    <script type="module" src="src/js/store-account.js"></script>
+    <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt=""
+            referrerpolicy="no-referrer-when-downgrade" /></noscript>
+</body>
+
+</html>

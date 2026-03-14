@@ -26,14 +26,14 @@
     display: flex;
     gap: 0.8rem;
     padding: 1rem 1.2rem;
-    background-color: rgba(88, 101, 242, 0.1);
-    border: 1px solid rgba(88, 101, 242, 0.3);
+    background-color: rgba(218, 53, 51, 0.1);
+    border: 1px solid rgba(218, 53, 51, 0.3);
     border-radius: 8px;
     align-items: flex-start;
 }
 
 .account-notice svg {
-    color: #5865f2;
+    color: var(--forum-accent);
     flex-shrink: 0;
     margin-top: 0.1rem;
 }
@@ -71,7 +71,7 @@
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background-color: #5865f2;
+    background-color: var(--forum-accent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -85,7 +85,7 @@
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
-    background-color: #5865f2;
+    background-color: var(--forum-accent);
     color: white;
     padding: 0.25rem 0.6rem;
     border-radius: 4px;

@@ -1,21 +1,21 @@
 /* correctora ai - employee portal styles (dark mode) */
 
 :root {
-    --corr-green: #236b36;
-    --corr-green-light: #2d8a45;
-    --corr-green-text: #3da858;
-    --corr-green-hover: #1a5229;
-    --corr-green-glow: rgba(35, 107, 54, 0.15);
-    --corr-green-subtle: rgba(35, 107, 54, 0.1);
-    --corr-bg: #0a0a0a;
-    --corr-surface: #111111;
-    --corr-elevated: #161616;
-    --corr-card: #131313;
-    --corr-border: rgba(255, 255, 255, 0.08);
-    --corr-border-hover: rgba(255, 255, 255, 0.14);
-    --corr-text: #e6edf3;
-    --corr-text-secondary: #8b949e;
-    --corr-text-muted: rgba(255, 255, 255, 0.4);
+    --corr-green: #0d9668;
+    --corr-green-light: #10b981;
+    --corr-green-text: #34d399;
+    --corr-green-hover: #087a54;
+    --corr-green-glow: rgba(16, 185, 129, 0.15);
+    --corr-green-subtle: rgba(16, 185, 129, 0.1);
+    --corr-bg: #040908;
+    --corr-surface: #091110;
+    --corr-elevated: #0e1715;
+    --corr-card: #0b1312;
+    --corr-border: rgba(16, 185, 129, 0.07);
+    --corr-border-hover: rgba(16, 185, 129, 0.13);
+    --corr-text: #ecfdf5;
+    --corr-text-secondary: #8b9e96;
+    --corr-text-muted: rgba(236, 253, 245, 0.35);
     --corr-danger: #f85149;
     --corr-warn: #d29922;
 }
@@ -41,7 +41,7 @@ body {
 /* ── portal nav ── */
 
 .portal-nav {
-    background: rgba(10, 10, 10, 0.9);
+    background: rgba(4, 9, 8, 0.9);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--corr-border);
@@ -176,7 +176,7 @@ body {
     background: var(--corr-green-subtle);
     color: var(--corr-green-text);
     font-weight: 600;
-    border: 1px solid rgba(35, 107, 54, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.15);
 }
 
 /* ── main content ── */
@@ -253,7 +253,7 @@ body {
 .status-online {
     background: var(--corr-green-subtle);
     color: var(--corr-green-text);
-    border: 1px solid rgba(35, 107, 54, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
 .status-grid {
@@ -456,7 +456,7 @@ body {
 .priority-low {
     background: var(--corr-green-subtle);
     color: var(--corr-green-text);
-    border: 1px solid rgba(35, 107, 54, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
 .ticket-status {
@@ -483,7 +483,7 @@ body {
 .status-resolved {
     background: var(--corr-green-subtle);
     color: var(--corr-green-text);
-    border: 1px solid rgba(35, 107, 54, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.15);
 }
 
 .ticket-subject {
@@ -699,7 +699,7 @@ body {
 /* ── toast overrides for dark theme ── */
 
 .toast {
-    background: #111111;
+    background: #091110;
     color: var(--corr-text);
     border-color: var(--corr-border);
     box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.4);

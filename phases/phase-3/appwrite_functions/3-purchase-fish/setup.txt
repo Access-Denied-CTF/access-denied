@@ -1,0 +1,8 @@
+Function ID: 3-purchase-fish
+Description: Processes a fish purchase order. Validates session, checks balance, creates order, and delegates payment to the payment service.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> API key with Databases read/write + Users read + Teams read + Functions execute permissions.
+
+Permissions:
+- Execute access: All users

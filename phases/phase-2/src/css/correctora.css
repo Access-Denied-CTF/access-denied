@@ -1,21 +1,21 @@
 /* correctora ai - landing page styles (dark mode) */
 
 :root {
-    --corr-green: #236b36;
-    --corr-green-light: #2d8a45;
-    --corr-green-text: #3da858;
-    --corr-green-hover: #1a5229;
-    --corr-green-glow: rgba(35, 107, 54, 0.15);
-    --corr-green-subtle: rgba(35, 107, 54, 0.1);
-    --corr-bg: #050505;
-    --corr-surface: #0c0c0c;
-    --corr-elevated: #131313;
-    --corr-card: #0e0e0e;
-    --corr-border: rgba(255, 255, 255, 0.06);
-    --corr-border-hover: rgba(255, 255, 255, 0.12);
-    --corr-text: #e6edf3;
-    --corr-text-secondary: #8b949e;
-    --corr-text-muted: rgba(255, 255, 255, 0.35);
+    --corr-green: #0d9668;
+    --corr-green-light: #10b981;
+    --corr-green-text: #34d399;
+    --corr-green-hover: #087a54;
+    --corr-green-glow: rgba(16, 185, 129, 0.15);
+    --corr-green-subtle: rgba(16, 185, 129, 0.1);
+    --corr-bg: #040908;
+    --corr-surface: #091110;
+    --corr-elevated: #0e1715;
+    --corr-card: #0b1312;
+    --corr-border: rgba(16, 185, 129, 0.07);
+    --corr-border-hover: rgba(16, 185, 129, 0.13);
+    --corr-text: #ecfdf5;
+    --corr-text-secondary: #8b9e96;
+    --corr-text-muted: rgba(236, 253, 245, 0.35);
     --corr-danger: #f85149;
 }
 
@@ -40,7 +40,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(5, 5, 5, 0.8);
+    background: rgba(4, 9, 8, 0.8);
     backdrop-filter: blur(20px) saturate(1.2);
     -webkit-backdrop-filter: blur(20px) saturate(1.2);
     border-bottom: 1px solid var(--corr-border);
@@ -136,8 +136,8 @@ body {
     gap: 0.4rem;
     font-size: 0.8rem;
     font-weight: 700;
-    color: #fff;
-    background: var(--corr-green);
+    color: #0f172a;
+    background: #fef08a;
     text-decoration: none;
     padding: 0.45rem 1rem;
     border-radius: 7px;
@@ -145,8 +145,8 @@ body {
 }
 
 .corr-cta-nav:hover {
-    background: var(--corr-green-light);
-    box-shadow: 0 0 24px var(--corr-green-glow);
+    background: #fef9c3;
+    box-shadow: 0 0 24px rgba(254, 240, 138, 0.2);
 }
 
 .corr-mobile-toggle {
@@ -203,7 +203,7 @@ body {
     transform: translateX(-50%);
     width: 900px;
     height: 600px;
-    background: radial-gradient(ellipse, rgba(35, 107, 54, 0.08) 0%, transparent 65%);
+    background: radial-gradient(ellipse at 40% 50%, rgba(16, 185, 129, 0.08) 0%, rgba(14, 165, 233, 0.04) 40%, transparent 65%);
     pointer-events: none;
 }
 
@@ -241,8 +241,8 @@ body {
     font-size: 0.7rem;
     font-weight: 700;
     color: var(--corr-green-text);
-    background: rgba(35, 107, 54, 0.08);
-    border: 1px solid rgba(35, 107, 54, 0.15);
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.15);
     padding: 0.3rem 0.85rem;
     border-radius: 50px;
     letter-spacing: 0.04em;
@@ -274,7 +274,7 @@ body {
 }
 
 .corr-highlight {
-    background: linear-gradient(135deg, var(--corr-green-text) 0%, #5dd87a 100%);
+    background: linear-gradient(135deg, #34d399 0%, #38bdf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -301,21 +301,21 @@ body {
     gap: 0.55rem;
     font-size: 0.92rem;
     font-weight: 700;
-    color: #fff;
-    background: var(--corr-green);
+    color: #0f172a;
+    background: #fef08a;
     text-decoration: none;
     padding: 0.8rem 1.6rem;
     border-radius: 10px;
-    border: 1px solid rgba(61, 168, 88, 0.3);
+    border: 1px solid rgba(254, 240, 138, 0.4);
     transition: all 0.25s ease;
     font-family: inherit;
 }
 
 .corr-cta-download:hover {
-    background: var(--corr-green-light);
-    box-shadow: 0 0 40px rgba(35, 107, 54, 0.25), 0 4px 20px rgba(0, 0, 0, 0.3);
+    background: #fef9c3;
+    box-shadow: 0 0 40px rgba(254, 240, 138, 0.2), 0 4px 20px rgba(0, 0, 0, 0.3);
     transform: translateY(-1px);
-    border-color: rgba(61, 168, 88, 0.4);
+    border-color: rgba(254, 240, 138, 0.6);
 }
 
 .corr-hero-platforms {
@@ -340,7 +340,7 @@ body {
     border-radius: 14px;
     box-shadow:
         0 24px 80px rgba(0, 0, 0, 0.5),
-        0 0 60px rgba(35, 107, 54, 0.06),
+        0 0 60px rgba(16, 185, 129, 0.06),
         inset 0 1px 0 rgba(255, 255, 255, 0.03);
     overflow: hidden;
     position: relative;
@@ -384,7 +384,7 @@ body {
 
 .corr-demo-dots span:first-child { background: #f85149; }
 .corr-demo-dots span:nth-child(2) { background: #d29922; }
-.corr-demo-dots span:last-child { background: #3da858; }
+.corr-demo-dots span:last-child { background: #34d399; }
 
 .corr-demo-title {
     font-size: 0.72rem;
@@ -425,10 +425,10 @@ body {
 .corr-demo-correct {
     color: var(--corr-green-text);
     font-weight: 600;
-    background: rgba(35, 107, 54, 0.1);
+    background: rgba(16, 185, 129, 0.1);
     padding: 0.08rem 0.3rem;
     border-radius: 3px;
-    border: 1px solid rgba(35, 107, 54, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.12);
 }
 
 .corr-demo-footer {
@@ -608,11 +608,11 @@ body {
 }
 
 .corr-feature-highlight {
-    background: rgba(35, 107, 54, 0.04);
+    background: rgba(16, 185, 129, 0.04);
 }
 
 .corr-feature-highlight:hover {
-    background: rgba(35, 107, 54, 0.07);
+    background: rgba(16, 185, 129, 0.07);
 }
 
 .corr-feature-icon {
@@ -648,8 +648,8 @@ body {
     font-size: 0.58rem;
     font-weight: 700;
     color: var(--corr-green-text);
-    background: rgba(35, 107, 54, 0.1);
-    border: 1px solid rgba(35, 107, 54, 0.15);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.15);
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
     text-transform: uppercase;
@@ -691,8 +691,8 @@ body {
     font-size: 0.75rem;
     font-weight: 800;
     color: var(--corr-green-text);
-    background: rgba(35, 107, 54, 0.08);
-    border: 1px solid rgba(35, 107, 54, 0.12);
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.12);
     width: 40px;
     height: 40px;
     display: flex;
@@ -719,7 +719,7 @@ body {
 .corr-step-connector {
     width: 1px;
     height: 24px;
-    background: linear-gradient(to bottom, rgba(35, 107, 54, 0.2), rgba(35, 107, 54, 0.05));
+    background: linear-gradient(to bottom, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.05));
     margin-left: 19px;
 }
 
@@ -792,7 +792,7 @@ body {
     transform: translateX(-50%);
     width: 700px;
     height: 400px;
-    background: radial-gradient(ellipse, rgba(35, 107, 54, 0.07) 0%, transparent 65%);
+    background: radial-gradient(ellipse, rgba(16, 185, 129, 0.06) 0%, rgba(14, 165, 233, 0.03) 35%, transparent 65%);
     pointer-events: none;
 }
 

@@ -22,7 +22,7 @@
     position: fixed;
     z-index: 9002;
     background: white;
-    color: #313338;
+    color: #2e2426;
     border-radius: 12px;
     padding: 1.5rem;
     max-width: 340px;
@@ -34,13 +34,13 @@
     font-size: 1.1rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
-    color: #1e1f22;
+    color: #1c1416;
 }
 
 .tour-tooltip-text {
     font-size: 0.9rem;
     line-height: 1.5;
-    color: #6d6f78;
+    color: #756869;
     margin-bottom: 1rem;
 }
 
@@ -52,7 +52,7 @@
 
 .tour-tooltip-step {
     font-size: 0.75rem;
-    color: #949ba4;
+    color: #9e8f91;
     font-weight: 600;
 }
 
@@ -74,20 +74,20 @@
 
 .tour-btn-skip {
     background: transparent;
-    color: #949ba4;
+    color: #9e8f91;
 }
 
 .tour-btn-skip:hover {
-    color: #dbdee1;
+    color: #e0d5d7;
 }
 
 .tour-btn-next {
-    background: #5865f2;
+    background: #da3533;
     color: white;
 }
 
 .tour-btn-next:hover {
-    background: #4752c4;
+    background: #b82d2b;
 }
 
 .tour-btn-done {

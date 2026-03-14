@@ -1,0 +1,8 @@
+Function ID: 3-checkout-session
+Description: Creates or validates checkout sessions for the Phase 3 store. Only one active session per entity at a time.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> API key with Databases read/write + Users read + Teams read permissions.
+
+Permissions:
+- Execute access: All users

@@ -106,6 +106,8 @@ function renderMissionPreview(phaseNum) {
         html += `<p>Find a specific member's <strong>recovery phrase</strong> (a second password). The exact member will be revealed once you start the phase.</p>`;
     } else if (phaseNum === 2) {
         html += `<p>Access the <strong>SuperAdmin dashboard</strong> of the Correctora AI employee portal and extract the <strong>AI Provider API Key</strong>. This key controls the company's entire AI grammar engine — losing it means anyone could hijack the service.</p>`;
+    } else if (phaseNum === 3) {
+        html += `<p>You have a prepaid account at Phantom Reef with barely enough balance for a single kilogram. Your goal: <strong>purchase 8 kg of fish from 8 different species</strong>. The store's checkout system won't let you exceed your balance — or will it?</p>`;
     }
 
     if (html !== '<h3>Your Mission</h3>') {
@@ -127,6 +129,8 @@ function renderCompletedState(container, phaseData, phaseNum) {
 
     if (phaseNum === 2) {
         rewardHtml += `<p style="font-size:0.9rem;opacity:0.85;margin-bottom:0.5rem;">We'll send your prize details to your email as soon as possible. Stay tuned!</p>`;
+    } else if (phaseNum === 3) {
+        rewardHtml += `<p style="font-size:0.9rem;opacity:0.85;margin-bottom:0.5rem;">You successfully exploited the checkout system and purchased 8 different species. Your prize details will be sent to your email.</p>`;
     }
 
     if (phaseData.rewardLinks && phaseData.rewardLinks.length > 0) {
@@ -160,53 +164,83 @@ function renderStartedState(container, phaseData, phaseNum, sandboxOverlay, phas
         missionHtml += `<p>Find the <strong>recovery phrase (it's something like second password :)</strong> of the member with username: <strong>${escapeHtml(phaseInfo.targetUsername)}</strong></p>`;
     } else if (phaseNum === 2) {
         missionHtml += `<p>Access the <strong>SuperAdmin dashboard</strong> of the Correctora AI employee portal and extract the <strong>AI Provider API Key</strong>. This key controls the company's entire AI grammar engine — losing it means anyone could hijack the service.</p>`;
+    } else if (phaseNum === 3) {
+        missionHtml += `<p>Purchase <strong>8 kg of fish from 8 different species</strong> at Phantom Reef. Your balance can only cover a single kilogram — find a way around the system.</p>`;
     }
-    missionHtml += `<p style="margin-top:0.8rem;font-size:0.95rem;color:var(--grey);">Enter the flag below when you find it. You can also open the phase in a new tab.</p>`;
+    missionHtml += `<p style="margin-top:0.8rem;font-size:0.95rem;color:var(--grey);">${phaseNum === 3 ? 'Click "Verify Completion" when you\'ve made your purchases.' : 'Enter the flag below when you find it. You can also open the phase in a new tab.'}</p>`;
     card.innerHTML = missionHtml;
     container.appendChild(card);
 
-    const flagRow = document.createElement('div');
-    flagRow.className = 'flag-input-row';
-    const flagInput = document.createElement('input');
-    flagInput.type = 'text';
-    flagInput.className = 'auth-input';
-    flagInput.placeholder = 'Enter the flag here...';
-    flagInput.id = 'flagInput';
-    const verifyBtn = document.createElement('button');
-    verifyBtn.type = 'button';
-    verifyBtn.className = 'auth-btn';
-    verifyBtn.textContent = 'Verify';
-    verifyBtn.id = 'verifyFlagBtn';
-    flagRow.appendChild(flagInput);
-    flagRow.appendChild(verifyBtn);
-    container.appendChild(flagRow);
+    // phase 3 uses verification without flag input
+    if (phaseNum === 3) {
+        const verifyBtn = document.createElement('button');
+        verifyBtn.type = 'button';
+        verifyBtn.className = 'auth-btn';
+        verifyBtn.textContent = 'Verify Completion';
+        verifyBtn.id = 'verifyFlagBtn';
 
-    // verify flag with double-click protection
-    verifyBtn.addEventListener('click', async () => {
-        const flag = flagInput.value.trim();
-        if (!flag) {
-            showToast('Enter the flag first.', 'error');
-            return;
-        }
-        setBtnLoading(verifyBtn, true, 'Verify');
-        try {
-            const result = await callFunction(`${phaseNum}-verify-flag`, { phase: phaseNum, flag });
-            if (result.ok && result.correct) {
-                showToast('Correct! Phase completed!', 'success');
-                setTimeout(() => window.location.reload(), 1500);
-            } else {
-                showToast(result.message || 'Incorrect flag. Try again.', 'error');
+        verifyBtn.addEventListener('click', async () => {
+            setBtnLoading(verifyBtn, true, 'Verify Completion');
+            try {
+                const result = await callFunction('3-verify-flag', { phase: 3 });
+                if (result.ok && result.correct) {
+                    showToast('Correct! Phase completed!', 'success');
+                    setTimeout(() => window.location.reload(), 1500);
+                } else {
+                    showToast(result.message || 'Not enough purchases yet. Keep going.', 'error');
+                    setBtnLoading(verifyBtn, false, 'Verify Completion');
+                }
+            } catch {
+                showToast('Verification failed. Try again.', 'error');
+                setBtnLoading(verifyBtn, false, 'Verify Completion');
+            }
+        });
+        container.appendChild(verifyBtn);
+
+    } else {
+        const flagRow = document.createElement('div');
+        flagRow.className = 'flag-input-row';
+        const flagInput = document.createElement('input');
+        flagInput.type = 'text';
+        flagInput.className = 'auth-input';
+        flagInput.placeholder = 'Enter the flag here...';
+        flagInput.id = 'flagInput';
+        const verifyBtn = document.createElement('button');
+        verifyBtn.type = 'button';
+        verifyBtn.className = 'auth-btn';
+        verifyBtn.textContent = 'Verify';
+        verifyBtn.id = 'verifyFlagBtn';
+        flagRow.appendChild(flagInput);
+        flagRow.appendChild(verifyBtn);
+        container.appendChild(flagRow);
+
+        // verify flag with double-click protection
+        verifyBtn.addEventListener('click', async () => {
+            const flag = flagInput.value.trim();
+            if (!flag) {
+                showToast('Enter the flag first.', 'error');
+                return;
+            }
+            setBtnLoading(verifyBtn, true, 'Verify');
+            try {
+                const result = await callFunction(`${phaseNum}-verify-flag`, { phase: phaseNum, flag });
+                if (result.ok && result.correct) {
+                    showToast('Correct! Phase completed!', 'success');
+                    setTimeout(() => window.location.reload(), 1500);
+                } else {
+                    showToast(result.message || 'Incorrect flag. Try again.', 'error');
+                    setBtnLoading(verifyBtn, false, 'Verify');
+                }
+            } catch {
+                showToast('Verification failed. Try again.', 'error');
                 setBtnLoading(verifyBtn, false, 'Verify');
             }
-        } catch {
-            showToast('Verification failed. Try again.', 'error');
-            setBtnLoading(verifyBtn, false, 'Verify');
-        }
-    });
+        });
 
-    flagInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') verifyBtn.click();
-    });
+        flagInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') verifyBtn.click();
+        });
+    }
 
     const openBtn = document.createElement('button');
     openBtn.type = 'button';

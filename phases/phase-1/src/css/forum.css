@@ -1,15 +1,15 @@
 :root {
-    --forum-bg: #313338;
-    --forum-sidebar: #2b2d31;
-    --forum-darker: #1e1f22;
-    --forum-text: #dbdee1;
-    --forum-text-muted: #949ba4;
-    --forum-text-dim: #6d6f78;
-    --forum-accent: #5865f2;
+    --forum-bg: #2e2426;
+    --forum-sidebar: #271e20;
+    --forum-darker: #1c1416;
+    --forum-text: #e0d5d7;
+    --forum-text-muted: #9e8f91;
+    --forum-text-dim: #756869;
+    --forum-accent: #da3533;
     --forum-green: #23a559;
-    --forum-divider: #3f4147;
-    --forum-hover: #35373c;
-    --forum-input: #383a40;
+    --forum-divider: #3f3335;
+    --forum-hover: #362b2d;
+    --forum-input: #372c2e;
     --forum-admin: #f0b132;
 }
 

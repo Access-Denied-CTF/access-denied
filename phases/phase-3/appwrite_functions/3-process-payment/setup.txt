@@ -1,0 +1,8 @@
+Function ID: 3-process-payment
+Description: Internal payment processor that deducts an amount from an entity's wallet. Not directly callable by users.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> API key with Databases read/write permissions.
+
+Permissions:
+- Execute access: No direct execution (server-side only via API key)
