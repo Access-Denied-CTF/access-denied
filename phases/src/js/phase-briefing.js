@@ -302,7 +302,6 @@ function renderReadyState(container, phaseData, phaseNum, sandboxOverlay) {
         try {
             const result = await callFunction(`${phaseNum}-start-phase`, { phase: phaseNum });
             if (result.ok) {
-                window.open(phaseData.phaseUrl, '_blank');
                 setTimeout(() => window.location.reload(), 500);
             } else {
                 showToast(result.message || 'Failed to start phase.', 'error');
