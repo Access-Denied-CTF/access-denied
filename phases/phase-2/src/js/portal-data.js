@@ -24,29 +24,26 @@ export const EMPLOYEES = [
 ];
 
 export const TICKETS = [
-    { subject: 'Grammar engine returns incorrect suggestions for passive voice', status: 'open', priority: 'high', description: 'Users report passive voice detection producing false positives in technical writing contexts.', assignee: 'Sarah Okonkwo' },
-    { subject: 'API rate limiting not enforced for free-tier users', status: 'in-progress', priority: 'critical', description: 'Free tier users are exceeding rate limits without being throttled.', assignee: 'Marcus Chen' },
-    { subject: 'Dashboard loading slowly for enterprise accounts', status: 'open', priority: 'medium', description: 'Enterprise customers with 50+ team members report 8-10 second load times.', assignee: 'James Park' },
-    { subject: 'Spell check fails on multi-language documents', status: 'resolved', priority: 'medium', description: 'Documents mixing English and Spanish trigger incorrect corrections.', assignee: 'Lena Volkov' },
-    { subject: 'Mobile app crashes on document upload', status: 'in-progress', priority: 'high', description: 'iOS 17 users experience crashes when uploading PDFs larger than 5MB.', assignee: 'Priya Sharma' },
-    { subject: 'SSL certificate renewal reminder', status: 'resolved', priority: 'low', description: 'Quarterly reminder to verify SSL cert status for api.correctora.ai.', assignee: 'Tom Fischer' },
-    { subject: 'New onboarding flow for team accounts', status: 'open', priority: 'low', description: 'Design and implement a guided setup wizard for new team administrators.', assignee: 'Alex Kim' },
-    { subject: 'Autocomplete suggestions lag in long documents', status: 'open', priority: 'high', description: 'Documents over 10K words cause 2-3 second delay between keystrokes and autocomplete popup.', assignee: 'Raj Patel' },
-    { subject: 'Incorrect tone scoring for formal emails', status: 'in-progress', priority: 'medium', description: 'Formal business emails are being flagged as "too casual" by the tone analysis engine.', assignee: 'Fatima Al-Rashid' },
-    { subject: 'Dark mode contrast issues on settings page', status: 'open', priority: 'low', description: 'Several labels and input borders are barely visible in dark mode on the account settings page.', assignee: 'Sophie Brennan' },
-    { subject: 'Kubernetes pod OOM kills during peak traffic', status: 'in-progress', priority: 'critical', description: 'Grammar engine pods hitting memory limits and getting killed during 9-11 AM peak window.', assignee: 'Daniel Kwon' },
-    { subject: 'Export to DOCX loses custom formatting', status: 'open', priority: 'medium', description: 'Custom highlighting and comment annotations are stripped when exporting corrected documents to DOCX.', assignee: 'Mia Torres' },
-    { subject: 'Database replication lag causing stale reads', status: 'resolved', priority: 'high', description: 'Read replicas lagging 5-8 seconds behind primary during write-heavy operations.', assignee: 'Leo Andersen' }
+    { subject: 'Document editor toolbar wraps on smaller laptops', status: 'open', priority: 'medium', description: 'The secondary action row drops below the primary row at 1366px wide screens.', assignee: 'Mia Torres' },
+    { subject: 'Onboarding checklist misses final confirmation step', status: 'in-progress', priority: 'high', description: 'New team workspaces sometimes skip the confirmation card after setup.', assignee: 'Emily Larson' },
+    { subject: 'Spellcheck history panel scroll position resets', status: 'open', priority: 'medium', description: 'Returning to the history panel always jumps back to the top item.', assignee: 'James Park' },
+    { subject: 'Arabic copy needs updated empty-state wording', status: 'resolved', priority: 'low', description: 'Localized empty states were refreshed to match the latest content guide.', assignee: 'Omar Hassan' },
+    { subject: 'QA preview build needs clearer release badge spacing', status: 'in-progress', priority: 'low', description: 'Release chips feel cramped on the overview page after the last layout pass.', assignee: 'Priya Sharma' },
+    { subject: 'Long document titles overlap the export button', status: 'open', priority: 'high', description: 'Titles above 80 characters collide with the export controls in the editor shell.', assignee: 'Sophie Brennan' },
+    { subject: 'Recent drafts list should support keyboard focus ring', status: 'open', priority: 'medium', description: 'Keyboard users need a clearer focus state while moving across the drafts rail.', assignee: 'Alex Kim' },
+    { subject: 'Analytics dashboard totals lag by one refresh cycle', status: 'resolved', priority: 'medium', description: 'The cache invalidation fix has been rolled out and is awaiting QA confirmation.', assignee: 'Yuki Tanaka' },
+    { subject: 'Bulk invite modal closes after successful import', status: 'open', priority: 'medium', description: 'The modal should stay open long enough to show the import summary message.', assignee: 'Sarah Okonkwo' },
+    { subject: 'Mobile header needs tighter spacing on narrow widths', status: 'in-progress', priority: 'low', description: 'The stacked logo and badge spacing should be reduced below 380px screens.', assignee: 'Lena Volkov' }
 ];
 
 export const RELEASES = [
-    { version: 'v3.4.2', date: 'Feb 28, 2026', description: 'Improved passive voice detection accuracy by 12%.' },
-    { version: 'v3.4.1', date: 'Feb 15, 2026', description: 'Fixed memory leak in real-time grammar checking engine.' },
-    { version: 'v3.4.0', date: 'Jan 30, 2026', description: 'Added support for 8 new languages including Arabic and Hindi.' },
-    { version: 'v3.3.5', date: 'Jan 10, 2026', description: 'Security patch for API authentication module.' },
-    { version: 'v3.3.4', date: 'Dec 18, 2025', description: 'Performance boost for real-time suggestions — 35% faster inference.' },
-    { version: 'v3.3.3', date: 'Dec 02, 2025', description: 'Added team collaboration features for enterprise accounts.' },
-    { version: 'v3.3.2', date: 'Nov 15, 2025', description: 'Fixed false positives in academic citation detection.' }
+    { version: 'v3.4.2', date: 'Feb 28, 2026', description: 'Refined document history loading to reduce flicker during page transitions.' },
+    { version: 'v3.4.1', date: 'Feb 15, 2026', description: 'Improved dashboard spacing and responsive behavior across tablet breakpoints.' },
+    { version: 'v3.4.0', date: 'Jan 30, 2026', description: 'Added collaborative review notes for internal team workspaces.' },
+    { version: 'v3.3.5', date: 'Jan 10, 2026', description: 'Refreshed release center cards and standardized overview widgets.' },
+    { version: 'v3.3.4', date: 'Dec 18, 2025', description: 'Updated document import states and clearer retry messaging.' },
+    { version: 'v3.3.3', date: 'Dec 02, 2025', description: 'Expanded team dashboard filters for larger enterprise workspaces.' },
+    { version: 'v3.3.2', date: 'Nov 15, 2025', description: 'Resolved several UI polish issues across editor onboarding screens.' }
 ];
 
 export const STATUS = {
@@ -57,14 +54,14 @@ export const STATUS = {
 };
 
 export const ERRORS = [
-    { timestamp: 'Mar 06, 10:42 AM', level: 'error', service: 'grammar-engine', message: 'Model inference timeout after 30s — request dropped', count: 23 },
-    { timestamp: 'Mar 06, 09:15 AM', level: 'warning', service: 'api-gateway', message: 'Rate limit threshold reached for free-tier pool (85%)', count: 7 },
-    { timestamp: 'Mar 05, 11:58 PM', level: 'error', service: 'auth-service', message: 'OAuth token refresh failed — upstream provider 503', count: 4 },
-    { timestamp: 'Mar 05, 06:30 PM', level: 'warning', service: 'grammar-engine', message: 'Fallback model activated — primary model memory threshold exceeded', count: 12 },
-    { timestamp: 'Mar 05, 02:12 PM', level: 'error', service: 'document-parser', message: 'PDF extraction failed — unsupported encoding (CP-1256)', count: 1 },
-    { timestamp: 'Mar 04, 09:45 AM', level: 'warning', service: 'api-gateway', message: 'SSL handshake latency spike detected (avg 340ms)', count: 3 },
-    { timestamp: 'Mar 04, 03:22 AM', level: 'error', service: 'grammar-engine', message: 'CUDA out of memory — GPU inference batch rejected', count: 8 },
-    { timestamp: 'Mar 03, 07:10 PM', level: 'warning', service: 'auth-service', message: 'Unusual login pattern detected — 47 attempts from single IP in 2 min', count: 1 },
-    { timestamp: 'Mar 03, 11:30 AM', level: 'error', service: 'notification-service', message: 'Email delivery failed — SMTP relay timeout (smtp.correctora.ai)', count: 15 },
-    { timestamp: 'Mar 02, 04:55 PM', level: 'warning', service: 'document-parser', message: 'Unsupported font fallback triggered — Noto Sans CJK substituted', count: 6 }
+    { timestamp: 'Mar 06, 10:42 AM', level: 'error', service: 'editor-shell', message: 'Document preview pane failed to restore the last scroll position', count: 6 },
+    { timestamp: 'Mar 06, 09:15 AM', level: 'warning', service: 'release-center', message: 'Release badge contrast dropped below design threshold on one widget', count: 3 },
+    { timestamp: 'Mar 05, 11:58 PM', level: 'error', service: 'notification-center', message: 'Digest summary email queued twice for the same workspace', count: 2 },
+    { timestamp: 'Mar 05, 06:30 PM', level: 'warning', service: 'editor-shell', message: 'Autosave fallback activated after delayed draft sync response', count: 9 },
+    { timestamp: 'Mar 05, 02:12 PM', level: 'error', service: 'document-parser', message: 'PDF import skipped one embedded image during preview generation', count: 1 },
+    { timestamp: 'Mar 04, 09:45 AM', level: 'warning', service: 'workspace-nav', message: 'Sidebar animation exceeded its target timing on low-power devices', count: 4 },
+    { timestamp: 'Mar 04, 03:22 AM', level: 'error', service: 'comments-panel', message: 'Resolved comments briefly reappeared after tab restore', count: 5 },
+    { timestamp: 'Mar 03, 07:10 PM', level: 'warning', service: 'team-directory', message: 'Avatar placeholder style mismatch detected in one department group', count: 2 },
+    { timestamp: 'Mar 03, 11:30 AM', level: 'error', service: 'export-center', message: 'DOCX export summary card rendered an empty badge label', count: 3 },
+    { timestamp: 'Mar 02, 04:55 PM', level: 'warning', service: 'document-parser', message: 'Fallback font used for one unsupported heading style', count: 6 }
 ];

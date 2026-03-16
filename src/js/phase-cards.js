@@ -1,5 +1,6 @@
 // phase card buttons - shows locked/unlocked/started/done based on progress
 import { account, callFunction } from './appwrite.js';
+import { getTestingPhaseLabel, isTestingPhaseEnabled } from './testing-config.js';
 
 const PHASE_COUNT = 4;
 
@@ -43,6 +44,12 @@ function updateCardButton(btn, status, phaseNum) {
     btn.classList.remove('locked-btn', 'done-btn', 'start-btn', 'continue-btn');
 
     switch (status) {
+        case 'testing_hold':
+            btn.innerHTML = `${lockSvg} ${getTestingPhaseLabel(phaseNum)}`;
+            btn.classList.add('locked-btn');
+            btn.href = 'javascript:void(0)';
+            btn.style.cursor = 'not-allowed';
+            break;
         case 'completed':
             btn.innerHTML = `${checkSvg} Done`;
             btn.classList.add('done-btn');
@@ -71,6 +78,10 @@ function updateCardButton(btn, status, phaseNum) {
 
 // figures out if a phase is locked, unlocked, started, or done
 function resolvePhaseStatus(progress, phaseNum) {
+    if (!isTestingPhaseEnabled(phaseNum)) {
+        return 'testing_hold';
+    }
+
     const statusField = `phase_${phaseNum}_status`;
     const phaseStatus = progress[statusField] || 'locked';
 

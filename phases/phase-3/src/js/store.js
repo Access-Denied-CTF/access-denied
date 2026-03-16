@@ -2,6 +2,7 @@
 import { callFunction } from '../../../../src/js/appwrite.js';
 import { showToast } from '../../../../src/js/toast.js';
 import { requireAuth, escapeHtml, getProductImage, formatCurrency } from './store-utils.js';
+import { enforceTestingPhaseAccess } from '../../../src/js/testing-scope.js';
 
 // category-to-css-class mapping
 const CATEGORY_CLASSES = {
@@ -13,6 +14,7 @@ const CATEGORY_CLASSES = {
 
 let activeFilter = 'all';
 let searchTerm = '';
+const phaseEnabled = enforceTestingPhaseAccess(3);
 
 // returns the css class for a product category badge
 function getCategoryClass(category) {
@@ -201,6 +203,8 @@ function setupMobileMenu() {
 
 // main init
 document.addEventListener('DOMContentLoaded', async () => {
+    if (!phaseEnabled) return;
+
     setupMobileMenu();
     setupSearch();
 

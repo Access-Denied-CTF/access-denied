@@ -1,5 +1,12 @@
 // correctora landing page interactions
+import { mountTestingBanner } from '../../../../src/js/testing-banner.js';
+
 document.addEventListener('DOMContentLoaded', () => {
+    mountTestingBanner({
+        title: 'phase 2 qa',
+        text: 'landing and dashboard navigation are active here. desktop packages and privileged integrations stay hidden on this branch.'
+    });
+
     // smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(link => {
         link.addEventListener('click', (e) => {

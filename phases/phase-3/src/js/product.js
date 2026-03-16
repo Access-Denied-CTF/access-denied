@@ -2,6 +2,7 @@
 import { callFunction } from '../../../../src/js/appwrite.js';
 import { showToast } from '../../../../src/js/toast.js';
 import { requireAuth, escapeHtml, getProductImage, formatCurrency } from './store-utils.js';
+import { enforceTestingPhaseAccess } from '../../../src/js/testing-scope.js';
 
 // category-to-css-class mapping
 const CATEGORY_CLASSES = {
@@ -16,6 +17,7 @@ let currentBalance = 0;
 let checkoutSessionId = null;
 let justPurchased = false;
 const tabId = crypto.randomUUID();
+const phaseEnabled = enforceTestingPhaseAccess(3);
 
 const CHECKOUT_STORAGE_KEY = 'abyss-checkout-tab';
 const CHECKOUT_EXPIRY_MS = 120000; // 2 minutes
@@ -303,6 +305,8 @@ function setupMobileMenu() {
 
 // main init
 document.addEventListener('DOMContentLoaded', async () => {
+    if (!phaseEnabled) return;
+
     setupMobileMenu();
 
     const user = await requireAuth();

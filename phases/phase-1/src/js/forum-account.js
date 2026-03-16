@@ -1,6 +1,8 @@
 // phase-1 forum account page - shows the player's assigned community identity
 import { databases } from './forum-appwrite.js';
 import { Query } from 'appwrite';
+import { mountTestingBanner } from '../../../../src/js/testing-banner.js';
+import { sanitizeMemberProfile } from './testing-profile.js';
 import {
     PHASE_ONE_DB, COMMUNITY_COLLECTION,
     formatDate, setupMobileMenu, requireAuth,
@@ -9,6 +11,11 @@ import {
 
 document.addEventListener('DOMContentLoaded', async () => {
     setupMobileMenu();
+    mountTestingBanner({
+        afterSelector: '.forum-layout',
+        title: 'phase 1 qa',
+        text: 'account layout, loading states, and mobile navigation are testable here. sensitive profile values stay masked on this branch.'
+    });
 
     const user = await requireAuth();
     if (!user) return;
@@ -35,11 +42,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             throw new Error('Member not found');
         }
 
-        const member = memberDocs.documents[0];
+        const member = sanitizeMemberProfile(memberDocs.documents[0]);
 
         document.getElementById('sidebarUsername').textContent = member.username;
         document.getElementById('sidebarAvatar').innerHTML = `<img src="${getMemberAvatar(member.username, 32)}" alt="" style="width:100%;height:100%;border-radius:50%;">`;
         document.getElementById('accountAvatar').innerHTML = `<img src="${getMemberAvatar(member.username, 80)}" alt="" style="width:100%;height:100%;border-radius:50%;">`;
+        document.getElementById('accountDisplayName').textContent = member.display_name;
         document.getElementById('accountRole').textContent = member.role;
         document.getElementById('fieldUsername').textContent = member.username;
         document.getElementById('fieldDisplayName').textContent = member.display_name;

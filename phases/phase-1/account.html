@@ -6,11 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self' https://scripts.simpleanalyticscdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://backend.access.denied.online; img-src 'self' https://api.dicebear.com https://queue.simpleanalyticscdn.com data:;">
-    <title>Account Settings - ByteVault</title>
+    <title>Account Settings - Raccoon Community</title>
     <link rel="icon" type="image/png" href="../../favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../src/css/testing-mode.css">
     <link rel="stylesheet" href="src/css/forum.css">
     <link rel="stylesheet" href="src/css/sidebar.css">
     <link rel="stylesheet" href="src/css/messages.css">
@@ -21,7 +22,7 @@
     <div class="forum-layout">
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <h2 class="server-name">ByteVault</h2>
+                <h2 class="server-name">Raccoon Community</h2>
                 <p class="server-tagline">Developer Community</p>
             </div>
 
@@ -118,8 +119,7 @@
                         </svg>
                         <div>
                             <p class="notice-title">Profile editing is locked by the server administrator.</p>
-                            <p class="notice-desc">Your information has been verified and your membership has been
-                                approved. Contact the admin if you need to update anything.</p>
+                            <p class="notice-desc">This testing branch keeps sensitive profile fields masked while preserving the same layout and navigation flow.</p>
                         </div>
                     </div>
 
@@ -150,8 +150,8 @@
                                 <div class="field-value" id="fieldPhone">-</div>
                             </div>
                             <div class="field-group">
-                                <label class="field-label">Recovery Phrase
-                                    <span class="field-warning">⚠ Important — Keep this secure and never share it</span>
+                                <label class="field-label">Protected Field
+                                    <span class="field-warning">testing branch hides sensitive values here</span>
                                 </label>
                                 <div class="field-value field-sensitive" id="fieldRecovery">-</div>
                             </div>

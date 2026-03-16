@@ -2,13 +2,19 @@
 import { requireAuth, escapeHtml, getEmployeeAvatar } from './correctora-utils.js';
 import { callFunction } from '../../../../src/js/appwrite.js';
 import { showToast } from '../../../../src/js/toast.js';
+import { mountTestingBanner } from '../../../../src/js/testing-banner.js';
 import { EMPLOYEES, TICKETS, RELEASES, STATUS, ERRORS } from './portal-data.js';
+import { getVisiblePortalRole, buildProtectedAccessCard } from './testing-portal.js';
 
-// portal state
 let currentSection = 'overview';
 let currentRole = 'employee';
 
 document.addEventListener('DOMContentLoaded', async () => {
+    mountTestingBanner({
+        title: 'phase 2 qa',
+        text: 'dashboard navigation, responsive sections, and protected-state rendering are active here. privileged content stays masked on this branch.'
+    });
+
     const user = await requireAuth();
     if (!user) return;
 
@@ -25,7 +31,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    currentRole = roleData.role;
+    currentRole = getVisiblePortalRole(roleData.role);
     updateRoleBadge(currentRole);
     renderSection('overview');
     setupSidebar();
@@ -38,8 +44,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 function updateRoleBadge(role) {
     const badge = document.getElementById('portalUserRole');
     if (!badge) return;
+
     badge.textContent = role;
-    badge.className = `portal-user-role ${role === 'supervisor' ? 'role-super' : 'role-employee'}`;
+    badge.className = 'portal-user-role role-employee';
 }
 
 // sets up sidebar navigation between sections
@@ -75,12 +82,14 @@ function setupSidebar() {
     });
 }
 
+// keeps the mobile tabs in sync with the active section
 function syncMobileTabs(section) {
     document.querySelectorAll('.portal-mobile-tab').forEach(t => {
         t.classList.toggle('active', t.dataset.section === section);
     });
 }
 
+// keeps the sidebar items in sync with the active section
 function syncSidebarItems(section) {
     document.querySelectorAll('.portal-sidebar-item').forEach(i => {
         i.classList.toggle('active', i.dataset.section === section);
@@ -105,7 +114,7 @@ function renderSection(section) {
     }
 }
 
-// renders the overview section with status, releases, errors, and superadmin panels
+// renders the overview section with status, releases, errors, and qa-safe protected state
 function renderOverview(container) {
     container.innerHTML = `
         <h2 class="portal-page-title">Overview</h2>
@@ -114,12 +123,8 @@ function renderOverview(container) {
             ${buildReleasesCard()}
         </div>
         ${buildErrorsCard()}
-        ${currentRole === 'supervisor' ? buildApiKeyCard() : ''}
+        ${buildProtectedAccessCard()}
     `;
-
-    if (currentRole === 'supervisor') {
-        setupApiKeyReveal();
-    }
 }
 
 // builds the site status card html
@@ -157,7 +162,7 @@ function buildStatusCard() {
     `;
 }
 
-// builds the releases/changelog card html
+// builds the releases card html
 function buildReleasesCard() {
     const releasesHtml = RELEASES.map(r => `
         <div class="release-item">
@@ -217,62 +222,6 @@ function buildErrorsCard() {
     `;
 }
 
-// builds the api key card (supervisor only)
-function buildApiKeyCard() {
-    return `
-        <div class="portal-card api-key-card">
-            <div class="portal-card-header">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
-                </svg>
-                <h3>AI Provider API</h3>
-                <span class="badge-super">Supervisor</span>
-            </div>
-            <div class="portal-card-body">
-                <p class="api-key-desc">Your organization's API key for the Correctora AI grammar engine.</p>
-                <div class="api-key-row">
-                    <code class="api-key-value" id="apiKeyValue">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</code>
-                    <button class="api-key-eye" id="revealApiKey" title="Reveal API Key">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                            <circle cx="12" cy="12" r="3"></circle>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-// attaches click handler to the api key reveal button
-function setupApiKeyReveal() {
-    const btn = document.getElementById('revealApiKey');
-    if (!btn) return;
-
-    btn.addEventListener('click', async () => {
-        btn.disabled = true;
-        try {
-            const result = await callFunction('2-get-api-key', {});
-            if (result.ok && result.apiKey) {
-                const display = document.getElementById('apiKeyValue');
-                display.textContent = result.apiKey;
-                display.classList.add('api-key-revealed');
-                btn.innerHTML = `
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                        <line x1="1" y1="1" x2="23" y2="23"></line>
-                    </svg>
-                `;
-            } else {
-                showToast(result.message || 'Failed to retrieve API key.', 'error');
-            }
-        } catch {
-            showToast('Failed to retrieve API key.', 'error');
-        }
-        btn.disabled = false;
-    });
-}
-
 // renders the support tickets section
 function renderTickets(container) {
     const ticketsHtml = TICKETS.map(t => `
@@ -303,7 +252,7 @@ function renderTickets(container) {
 
     container.querySelectorAll('.ticket-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            showToast('You\'re not authorized for technical support.', 'error');
+            showToast('Action controls stay read-only on the testing branch.', 'error');
         });
     });
 }

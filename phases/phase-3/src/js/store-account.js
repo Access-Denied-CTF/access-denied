@@ -2,6 +2,9 @@
 import { callFunction } from '../../../../src/js/appwrite.js';
 import { showToast } from '../../../../src/js/toast.js';
 import { requireAuth, escapeHtml, getProductImage, formatCurrency } from './store-utils.js';
+import { enforceTestingPhaseAccess } from '../../../src/js/testing-scope.js';
+
+const phaseEnabled = enforceTestingPhaseAccess(3);
 
 // renders the visa card details from wallet data
 function renderVisaCard(wallet) {
@@ -154,6 +157,8 @@ function setupMobileMenu() {
 
 // main init
 document.addEventListener('DOMContentLoaded', async () => {
+    if (!phaseEnabled) return;
+
     setupMobileMenu();
     setupPresets();
 

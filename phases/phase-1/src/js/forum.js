@@ -3,6 +3,7 @@ import { databases } from './forum-appwrite.js';
 import { MESSAGES, ADMINS } from './admin-messages.js';
 import { initTour } from './tour.js';
 import { Query } from 'appwrite';
+import { mountTestingBanner } from '../../../../src/js/testing-banner.js';
 import {
     PHASE_ONE_DB, COMMUNITY_COLLECTION,
     formatDate, setupMobileMenu, requireAuth,
@@ -11,6 +12,11 @@ import {
 
 document.addEventListener('DOMContentLoaded', async () => {
     setupMobileMenu();
+    mountTestingBanner({
+        afterSelector: '.forum-layout',
+        title: 'phase 1 qa',
+        text: 'forum navigation, responsive layout, and masked profile rendering are active. challenge-specific data stays hidden on this branch.'
+    });
 
     const user = await requireAuth();
     if (!user) return;
