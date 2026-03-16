@@ -13,9 +13,7 @@ import {
 document.addEventListener('DOMContentLoaded', async () => {
     setupMobileMenu();
     mountTestingBanner({
-        afterSelector: '.forum-layout',
-        title: 'phase 1 qa',
-        text: 'forum navigation, responsive layout, and masked profile rendering are active. challenge-specific data stays hidden on this branch.'
+        text: 'testing access is limited to simple flow checks. hidden challenge details and flag steps are not shown on this branch.'
     });
 
     const user = await requireAuth();

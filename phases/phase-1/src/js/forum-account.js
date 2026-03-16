@@ -12,9 +12,7 @@ import {
 document.addEventListener('DOMContentLoaded', async () => {
     setupMobileMenu();
     mountTestingBanner({
-        afterSelector: '.forum-layout',
-        title: 'phase 1 qa',
-        text: 'account layout, loading states, and mobile navigation are testable here. sensitive profile values stay masked on this branch.'
+        text: 'testing access is limited to simple flow checks. hidden challenge details and flag steps are not shown on this branch.'
     });
 
     const user = await requireAuth();
@@ -35,6 +33,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const memberDocs = await databases.listDocuments(PHASE_ONE_DB, COMMUNITY_COLLECTION, [
             Query.equal('username', [assignedUsername]),
+            Query.select(['username', 'display_name', 'email', 'phone', 'join_date', 'bio', 'role']),
             Query.limit(1)
         ]);
 
@@ -53,7 +52,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('fieldDisplayName').textContent = member.display_name;
         document.getElementById('fieldEmail').textContent = member.email;
         document.getElementById('fieldPhone').textContent = member.phone;
-        document.getElementById('fieldRecovery').textContent = member.recovery_phrase;
         document.getElementById('fieldJoinDate').textContent = formatDate(member.join_date);
         document.getElementById('fieldBio').textContent = member.bio || 'No bio set.';
 

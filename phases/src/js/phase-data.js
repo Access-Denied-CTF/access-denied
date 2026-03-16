@@ -10,10 +10,11 @@ export const PHASES = {
         title: 'The Silent Thief',
         tagline: 'Access Denied? ... Good thing the window was open.',
         setting: 'A developer community platform from 2020 was running on BaaS.',
-        description: `<p>This testing scenario uses a community forum interface with seeded announcements, member listings, and a read-only account page.</p>
-<p>Use it to validate page structure, responsive navigation, loading states, and the sanitized handling of member data without exposing live competition material.</p>`,
-        qaMission: `<p>Review the forum shell, locked channels, member panel, account layout, and mobile navigation. Sensitive fields remain masked on this branch.</p>`,
-        qaActionNote: 'Use start, open, and reset to validate the flow. Verification is intentionally hidden on the testing branch.',
+        description: `<p>This testing page uses a forum layout with fixed posts, member lists, and an account page.</p>
+<p>Use it to check the layout, menu, loading state, and mobile view without showing live challenge details.</p>`,
+        qaMission: `<p>Check the forum, locked channels, member list, account page, and mobile menu. Some private data is hidden on this branch.</p>`,
+        qaActionNote: 'After you finish testing phase 1, contact the admin so phase 2 can be opened for you. Flag check is turned off on this branch.',
+        testingFollowUp: 'After you finish testing phase 1, contact the admin to open phase 2 testing.',
         layers: '1',
         reward: 'Certificate + 6-Month DataCamp Premium',
         mascotPath: rac2Img,
@@ -32,10 +33,10 @@ export const PHASES = {
         title: 'The Perfect Imposter',
         tagline: 'Access Denied? ... But I\'m wearing the right colors.',
         setting: 'A professional AI grammar correction company portal - Correctora AI.',
-        description: `<p>This testing scenario covers the Correctora AI landing page and employee dashboard experience.</p>
-<p>Use it to review responsive behavior, section navigation, protected-state rendering, and the QA-safe masking of privileged content.</p>`,
-        qaMission: `<p>Review the landing page, employee dashboard sections, role badge rendering, and mobile behavior. Privileged integrations and desktop artifacts stay hidden on this branch.</p>`,
-        qaActionNote: 'Use start, open, and reset to validate the flow. Verification is intentionally hidden on the testing branch.',
+        description: `<p>This testing page covers the Correctora landing page and the employee dashboard.</p>
+<p>Use it to check the layout, page sections, links, and mobile behavior without showing live challenge details.</p>`,
+        qaMission: `<p>Check the landing page, dashboard sections, and mobile layout. Some secure parts are hidden on this branch.</p>`,
+        qaActionNote: 'Use start, open, and reset to test the page flow. Flag check is turned off on this branch.',
         layers: '1',
         reward: 'Hidden (^-^*)',
         mascotPath: chameleonImg,
@@ -50,7 +51,7 @@ export const PHASES = {
         setting: 'Reserved for the live competition launch.',
         description: `<p>This phase is not exposed on the testing branch.</p>
 <p>Later competition content stays closed so testers can focus on the public web flow for phases 1 and 2 only.</p>`,
-        qaMission: `<p>This phase remains unavailable in QA.</p>`,
+        qaMission: `<p>This phase is not open for testing.</p>`,
         qaActionNote: 'No testing actions are available for this phase on this branch.',
         layers: '1',
         reward: 'Held for live competition',
@@ -65,7 +66,7 @@ export const PHASES = {
         tagline: 'Access Denied? ... I redefine the rules.',
         setting: 'Details coming soon...',
         description: '<p>This phase remains closed on the testing branch.</p>',
-        qaMission: '<p>This phase remains unavailable in QA.</p>',
+        qaMission: '<p>This phase is not open for testing.</p>',
         qaActionNote: 'No testing actions are available for this phase on this branch.',
         layers: '?',
         reward: 'Held for live competition',

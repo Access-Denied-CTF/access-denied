@@ -1,37 +1,22 @@
 // correctora employee portal - main dashboard logic
 import { requireAuth, escapeHtml, getEmployeeAvatar } from './correctora-utils.js';
-import { callFunction } from '../../../../src/js/appwrite.js';
 import { showToast } from '../../../../src/js/toast.js';
 import { mountTestingBanner } from '../../../../src/js/testing-banner.js';
 import { EMPLOYEES, TICKETS, RELEASES, STATUS, ERRORS } from './portal-data.js';
-import { getVisiblePortalRole, buildProtectedAccessCard } from './testing-portal.js';
+import { buildProtectedAccessCard } from './testing-portal.js';
 
 let currentSection = 'overview';
 let currentRole = 'employee';
 
 document.addEventListener('DOMContentLoaded', async () => {
     mountTestingBanner({
-        title: 'phase 2 qa',
-        text: 'dashboard navigation, responsive sections, and protected-state rendering are active here. privileged content stays masked on this branch.'
+        text: 'testing access is limited to simple flow checks. hidden challenge details and flag steps are not shown on this branch.'
     });
 
     const user = await requireAuth();
     if (!user) return;
 
-    let roleData;
-    try {
-        roleData = await callFunction('2-get-employee-role', {});
-    } catch {
-        showToast('Failed to load portal data.', 'error');
-        return;
-    }
-
-    if (!roleData.ok) {
-        showToast(roleData.message || 'Portal access denied.', 'error');
-        return;
-    }
-
-    currentRole = getVisiblePortalRole(roleData.role);
+    currentRole = 'employee';
     updateRoleBadge(currentRole);
     renderSection('overview');
     setupSidebar();
@@ -114,7 +99,7 @@ function renderSection(section) {
     }
 }
 
-// renders the overview section with status, releases, errors, and qa-safe protected state
+// renders the overview section with status, releases, errors, and the testing notice
 function renderOverview(container) {
     container.innerHTML = `
         <h2 class="portal-page-title">Overview</h2>

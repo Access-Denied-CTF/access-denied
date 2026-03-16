@@ -1,4 +1,4 @@
-const WITHHELD_VALUE = 'withheld on testing branch';
+const WITHHELD_VALUE = 'Private';
 
 // masks an email while keeping its general shape visible
 export function maskEmail(email) {
@@ -12,7 +12,7 @@ export function maskEmail(email) {
     }
 
     const visibleName = namePart.slice(0, Math.min(2, namePart.length));
-    return `${visibleName}${'•'.repeat(Math.max(3, namePart.length - visibleName.length))}@${domainPart}`;
+    return `${visibleName}${'*'.repeat(Math.max(3, namePart.length - visibleName.length))}@${domainPart}`;
 }
 
 // masks a phone number while keeping only the tail visible
@@ -22,15 +22,14 @@ export function maskPhone(phone) {
     }
 
     const visibleTail = phone.slice(-2);
-    return `${'•'.repeat(Math.max(6, phone.length - visibleTail.length))}${visibleTail}`;
+    return `${'*'.repeat(Math.max(6, phone.length - visibleTail.length))}${visibleTail}`;
 }
 
-// returns a qa-safe member profile without exposed secrets
+// returns the masked profile fields used on the page
 export function sanitizeMemberProfile(member) {
     return {
         ...member,
         email: maskEmail(member.email),
-        phone: maskPhone(member.phone),
-        recovery_phrase: WITHHELD_VALUE
+        phone: maskPhone(member.phone)
     };
 }

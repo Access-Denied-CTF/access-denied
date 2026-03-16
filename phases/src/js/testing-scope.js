@@ -1,16 +1,16 @@
 import { isTestingPhaseEnabled } from '../../../src/js/testing-config.js';
 
-// replaces the current page with a hold screen when the phase is outside qa scope
+// replaces the current page with a hold screen when the phase is outside testing
 export function enforceTestingPhaseAccess(phaseNum) {
     if (isTestingPhaseEnabled(phaseNum)) {
         return true;
     }
 
-    document.title = `Phase ${phaseNum} - QA Hold`;
+    document.title = `Phase ${phaseNum} - Testing Hold`;
     document.body.innerHTML = `
         <main class="testing-hold-shell">
             <section class="testing-hold-card">
-                <span class="testing-hold-card__pill">qa hold</span>
+                <span class="testing-hold-card__pill">testing hold</span>
                 <h1>Phase ${phaseNum} is outside the testing scope.</h1>
                 <p>This branch keeps later competition content closed so testers can validate the web experience without exposing live challenge material.</p>
                 <p>Use the active testing flow for phases 1 and 2 only.</p>

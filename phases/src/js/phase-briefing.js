@@ -1,4 +1,4 @@
-// phase briefing page - shows qa-safe phase details and start/reset actions
+// phase briefing page - shows testing details and start/reset actions
 import { account, callFunction } from '../../../src/js/appwrite.js';
 import { showToast } from '../../../src/js/toast.js';
 import { setBtnLoading, escapeHtml } from '../../../src/js/utils.js';
@@ -19,8 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     mountTestingBanner({
-        title: `phase ${phaseData.num} qa`,
-        text: 'testing access is limited to high-level flow validation. sensitive challenge content and verification paths stay hidden on this branch.'
+        text: 'testing access is limited to simple flow checks. hidden challenge details and flag steps are not shown on this branch.'
     });
 
     const loader = document.getElementById('pageLoader');
@@ -85,7 +84,7 @@ function renderPhaseInfo(data) {
     renderMissionPreview(data);
 }
 
-// decides which action state to render based on the qa scope
+// decides which action state to render based on the testing scope
 function renderActions(phaseInfo, phaseData, phaseNum, sandboxOverlay) {
     const container = document.getElementById('phaseActions');
     container.innerHTML = '';
@@ -98,7 +97,7 @@ function renderActions(phaseInfo, phaseData, phaseNum, sandboxOverlay) {
     renderReadyState(container, phaseData, phaseNum, sandboxOverlay);
 }
 
-// shows the general qa mission text before the phase is started
+// shows the general testing note before the phase is started
 function renderMissionPreview(phaseData) {
     const missionCard = document.getElementById('phaseSetting')?.parentElement?.querySelector('.phase-mission-card');
     if (missionCard) return;
@@ -109,23 +108,23 @@ function renderMissionPreview(phaseData) {
     const card = document.createElement('div');
     card.className = 'phase-mission-card';
     card.id = 'missionPreview';
-    card.innerHTML = `<h3>QA Focus</h3>${phaseData.qaMission}`;
+    card.innerHTML = `<h3>Testing</h3>${phaseData.qaMission}${renderFollowUpNote(phaseData)}`;
     container.after(card);
 }
 
-// shows the hold state for phases outside the current qa scope
+// shows the hold state for phases outside the current testing scope
 function renderHoldState(container) {
     const card = document.createElement('div');
     card.className = 'phase-mission-card';
     card.innerHTML = `
-        <h3>QA Hold</h3>
+        <h3>Testing Hold</h3>
         <p>This phase is intentionally withheld on the testing branch.</p>
-        <p class="testing-inline-note">Use phases 1 and 2 to validate the active web flow. Later competition content stays closed here.</p>
+        <p class="testing-inline-note">Use phases 1 and 2 to check the active web flow. Later content stays closed here.</p>
     `;
     container.appendChild(card);
 }
 
-// shows qa-safe mission details and action buttons for active phases
+// shows the testing notes and action buttons for active phases
 function renderActiveState(container, phaseData, phaseNum, sandboxOverlay, status) {
     const preview = document.getElementById('missionPreview');
     if (preview) preview.remove();
@@ -133,9 +132,10 @@ function renderActiveState(container, phaseData, phaseNum, sandboxOverlay, statu
     const card = document.createElement('div');
     card.className = 'phase-mission-card';
     card.innerHTML = `
-        <h3>${status === 'completed' ? 'QA Session Ready' : 'QA Focus'}</h3>
+        <h3>${status === 'completed' ? 'Testing Ready' : 'Testing'}</h3>
         ${phaseData.qaMission}
         <p class="testing-inline-note">${escapeHtml(phaseData.qaActionNote)}</p>
+        ${renderFollowUpNote(phaseData)}
     `;
     container.appendChild(card);
 
@@ -148,11 +148,11 @@ function renderReadyState(container, phaseData, phaseNum, sandboxOverlay) {
     const startBtn = document.createElement('button');
     startBtn.type = 'button';
     startBtn.className = 'auth-btn';
-    startBtn.textContent = 'Start QA Session';
+    startBtn.textContent = 'Start Testing Session';
     startBtn.id = 'startPhaseBtn';
 
     startBtn.addEventListener('click', async () => {
-        setBtnLoading(startBtn, true, 'Start QA Session');
+        setBtnLoading(startBtn, true, 'Start Testing Session');
         sandboxOverlay.style.display = 'flex';
         try {
             const result = await callFunction(`${phaseNum}-start-phase`, { phase: phaseNum });
@@ -164,19 +164,28 @@ function renderReadyState(container, phaseData, phaseNum, sandboxOverlay) {
             } else {
                 showToast(result.message || 'Failed to start phase.', 'error');
                 sandboxOverlay.style.display = 'none';
-                setBtnLoading(startBtn, false, 'Start QA Session');
+                setBtnLoading(startBtn, false, 'Start Testing Session');
             }
         } catch {
             showToast('Failed to start phase. Try again.', 'error');
             sandboxOverlay.style.display = 'none';
-            setBtnLoading(startBtn, false, 'Start QA Session');
+            setBtnLoading(startBtn, false, 'Start Testing Session');
         }
     });
 
     container.appendChild(startBtn);
 }
 
-// shows the open phase button when a qa session already exists
+// renders the phase follow-up note when one exists
+function renderFollowUpNote(phaseData) {
+    if (!phaseData.testingFollowUp) {
+        return '';
+    }
+
+    return `<p class="testing-inline-note">${escapeHtml(phaseData.testingFollowUp)}</p>`;
+}
+
+// shows the open phase button when a testing session already exists
 function renderOpenButton(container, phaseData) {
     const openBtn = document.createElement('button');
     openBtn.type = 'button';
@@ -193,7 +202,7 @@ function renderOpenButton(container, phaseData) {
     container.appendChild(openBtn);
 }
 
-// shows the sandbox reset button for active qa sessions
+// shows the sandbox reset button for active testing sessions
 function renderResetButton(container, phaseNum, sandboxOverlay) {
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';

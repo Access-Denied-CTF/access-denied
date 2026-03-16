@@ -18,6 +18,7 @@
 - إخفاء مسار الـ verification بالكامل من صفحة briefing على branch الاختبار.
 - الإبقاء على `start / open / reset` لتجربة التدفق العام فقط.
 - منع عرض أي target أو flag أو reward flow يكشف طبيعة الحل.
+- إضافة تنبيه واضح بعد phase 1 بأن فتح phase 2 يتم يدويًا عن طريق الأدمن أثناء الاختبار.
 
 ### 3) تعقيم phase 1
 
@@ -33,8 +34,8 @@
 
 - إزالة روابط التحميل المباشرة والـ tokens الثابتة من صفحة Correctora.
 - تحويل دعوات التحميل إلى `Open Employee Preview` حتى يظل التدفق واضحًا ومناسبًا لاختبار الويب.
-- استبدال لوحة الـ privileged access بلوحة qa-safe تعرض أن التكاملات المحمية مخفية على هذا الفرع.
-- تطبيع دور المستخدم المعروض داخل البوابة إلى عرض آمن للاختبار بدل أي عرض privileged.
+- حذف منطق الدور المحمي وطلب الـ API من واجهة phase 2 نهائيًا على فرع الاختبار.
+- استبدال لوحة الوصول المحمي برسالة Testing بسيطة توضح أن الأجزاء المخفية غير معروضة هنا.
 - تحديث بيانات tickets / releases / errors إلى بيانات تشغيلية عامة لا تلمح لمسار الحل.
 
 ### 5) تنظيم الكود
@@ -140,15 +141,14 @@ visual regression testing حتى أي تغيير لاحق لا يرجع معلو
    - وجود `Start QA Session` أو `Open Phase`
    - غياب أي verification input
 3. فتح phase 1 account والتأكد أن الحقول الحساسة ليست raw values.
-4. فتح phase 2 landing والتأكد أن CTA يفتح preview وليس download secret.
+4. فتح phase 2 landing والتأكد أن زر تنزيل التطبيق يعمل وأن باقي التدفق البصري سليم.
 5. فتح phase 2 portal والتأكد من:
    - إمكانية التنقل بين overview / tickets / team
-   - ظهور protected card بدل أي privileged secret
-6. فتح phase 3 route مباشر والتأكد من ظهور `QA Hold`.
+   - ظهور testing notice بدل أي privileged secret
+6. فتح phase 3 route مباشر والتأكد من ظهور `Testing Hold`.
 
 ### assertions مهمة
 
-- لا يوجد token download ظاهر في DOM لصفحة phase 2.
 - لا يوجد raw protected field ظاهر في phase 1 account.
 - phase 3 لا تعرض أي واجهة المتجر الحقيقية.
 

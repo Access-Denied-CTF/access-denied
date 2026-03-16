@@ -3,8 +3,7 @@ import { mountTestingBanner } from '../../../../src/js/testing-banner.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     mountTestingBanner({
-        title: 'phase 2 qa',
-        text: 'landing and dashboard navigation are active here. desktop packages and privileged integrations stay hidden on this branch.'
+        text: 'testing access is limited to simple flow checks. hidden challenge details and flag steps are not shown on this branch.'
     });
 
     // smooth scroll for anchor links
