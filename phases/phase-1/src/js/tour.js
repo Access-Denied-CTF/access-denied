@@ -10,12 +10,12 @@ const TOUR_STEPS = [
     {
         target: '#messagesContainer',
         title: 'Announcements Feed',
-        text: 'This is where the server admin posts announcements. Read through them carefully, some contain useful context about how this community works.'
+        text: 'This is the announcements channel. Server admins post updates, maintenance notices, and community news here.'
     },
     {
         target: '#membersPanel',
         title: 'Members Panel',
-        text: 'You can see how many members are in this community, but the member list itself is not visible from here.'
+        text: 'This panel shows online and offline members of the community.'
     },
     {
         target: '#profileLink',
@@ -25,7 +25,7 @@ const TOUR_STEPS = [
     {
         target: '#hintToggle',
         title: 'Hints Toggle',
-        text: 'You can use this button anytime to show or hide the hint bar at the top, or restart this tour. Good luck!'
+        text: 'You can use this button anytime to show or hide the hint bar at the top, or restart this tour.'
     }
 ];
 

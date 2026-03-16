@@ -1,8 +1,0 @@
-Function ID: check-progress
-Description: Returns the current phase progress for the calling user. Auto-detects if they are in a team (returns team progress) or solo player (returns individual progress). No parameters needed - identity comes from Appwrite's secure x-appwrite-user-id header.
-
-Environment Variables:
-- APPWRITE_API_KEY          -> Your Appwrite API key with Databases read + Users read + Teams read permissions.
-
-Permissions:
-- Execute access: All users (Only authenticated users can call, returns only their own or their team's progress)
