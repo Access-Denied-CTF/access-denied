@@ -108,7 +108,7 @@ function renderMissionPreview(phaseData) {
     const card = document.createElement('div');
     card.className = 'phase-mission-card';
     card.id = 'missionPreview';
-    card.innerHTML = `<h3>Testing</h3>${phaseData.qaMission}${renderFollowUpNote(phaseData)}`;
+    card.innerHTML = `<h3>Testing</h3>${phaseData.qaMission}${renderTestingScopeNotice()}${renderFollowUpNote(phaseData)}`;
     container.after(card);
 }
 
@@ -134,6 +134,7 @@ function renderActiveState(container, phaseData, phaseNum, sandboxOverlay, statu
     card.innerHTML = `
         <h3>${status === 'completed' ? 'Testing Ready' : 'Testing'}</h3>
         ${phaseData.qaMission}
+        ${renderTestingScopeNotice()}
         <p class="testing-inline-note">${escapeHtml(phaseData.qaActionNote)}</p>
         ${renderFollowUpNote(phaseData)}
     `;
@@ -141,6 +142,17 @@ function renderActiveState(container, phaseData, phaseNum, sandboxOverlay, statu
 
     renderOpenButton(container, phaseData);
     renderResetButton(container, phaseNum, sandboxOverlay);
+}
+
+// renders a clear and bold note that testing branch hides exact challenge objectives
+function renderTestingScopeNotice() {
+    return `
+        <p class="testing-scope-note">
+            <strong>Testing Notice:</strong>
+            In the <strong>testing</strong> branch, the exact required objective for each phase is intentionally hidden.
+            In the <strong>live competition</strong>, what you must do in every phase will be shown clearly.
+        </p>
+    `;
 }
 
 // shows the start button for phases that are not yet started

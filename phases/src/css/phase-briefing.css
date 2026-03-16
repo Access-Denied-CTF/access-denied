@@ -176,6 +176,22 @@
     line-height: 1.6;
 }
 
+.testing-scope-note {
+    border: 3px solid var(--red);
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    margin: 1rem 0;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--dark) !important;
+    background: white;
+    line-height: 1.5;
+}
+
+.testing-scope-note strong {
+    font-weight: 900;
+}
+
 .flag-input-row {
     display: flex;
     gap: 0.8rem;
