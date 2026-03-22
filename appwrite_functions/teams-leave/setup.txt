@@ -1,8 +1,0 @@
-Function ID: teams-leave
-Description: Removes a user from a team. If the team becomes empty, it deletes the team.
-
-Environment Variables:
-- APPWRITE_API_KEY          → Your Appwrite API key with Teams write permissions.
-
-Permissions:
-- Execute access: All users (Only authenticated users can leave a team)

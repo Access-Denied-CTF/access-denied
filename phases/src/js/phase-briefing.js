@@ -91,12 +91,10 @@ class PhaseBriefingPage {
         publicCard.innerHTML = `
             <div class="phase-public-copy">
                 <span class="phase-public-label">public walkthrough</span>
-                <div class="phase-public-main">
-                    <p><strong>${escapeHtml(this.publication.publicWalkthroughDate)}</strong> public explanation goes live. Share your own write-up with us before then.</p>
-                    <a href="${SOLUTION_SHARE.url}" target="_blank" rel="noopener noreferrer" class="briefing-link-btn">${escapeHtml(SOLUTION_SHARE.ctaLabel)}</a>
-                </div>
+                <p><strong>${escapeHtml(this.publication.publicWalkthroughDate)}</strong> public explanation goes live. Share your own write-up with us before then.</p>
                 <span class="phase-public-note">${escapeHtml(SOLUTION_SHARE.note)}</span>
             </div>
+            <a href="${SOLUTION_SHARE.url}" target="_blank" rel="noopener noreferrer" class="briefing-link-btn">${escapeHtml(SOLUTION_SHARE.ctaLabel)}</a>
         `;
 
         this.supportInfo.appendChild(publicCard);

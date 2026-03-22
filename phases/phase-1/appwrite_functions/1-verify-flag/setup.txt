@@ -1,8 +1,0 @@
-Function ID: 1-verify-flag
-Description: Verifies a submitted flag for Phase 1. Compares with the stored flag value. On correct submission, updates progress to completed and bumps max_phase.
-
-Environment Variables:
-- APPWRITE_API_KEY          -> API key with Databases read/write + Users read + Teams read permissions.
-
-Permissions:
-- Execute access: All users

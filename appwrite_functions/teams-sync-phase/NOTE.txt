@@ -1,7 +1,0 @@
-NOTE: This folder and function is reserved for future implementation.
-
-The `teams-sync-phase` function will be responsible for synchronizing the game/CTF phase across all members in a Team.
-Whenever a user correctly solves a challenge or unlocks a phase, this function will update the Team's `prefs.phase` dynamically.
-
-We are currently skipping direct implementation to focus on core Team auth, join, leave, and invite flows. 
-Future logic will go into src/main.js along with proper package.json and setup.txt configs.

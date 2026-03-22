@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="src/css/footer.css">
     <link rel="stylesheet" href="src/css/about-page.css">
     <link rel="stylesheet" href="src/css/rules-page.css">
+    <link rel="stylesheet" href="src/css/timeline.css">
 </head>
 
 <body>
@@ -76,6 +77,7 @@
     </header>
 
     <main class="about-content">
+        <div class="competition-timeline" id="competitionTimeline"></div>
 
         <!-- Prizes Timeline -->
         <section class="about-block">
@@ -213,8 +215,10 @@
     <script type="module">
         import { initNav } from './src/js/nav.js';
         import { initFooter } from './src/js/footer.js';
+        import { initCompetitionTimeline } from './src/js/home-timeline.js';
         initNav();
         initFooter();
+        initCompetitionTimeline();
     </script>
     <!-- 100% privacy-first analytics -->
     <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>

@@ -1,8 +1,0 @@
-Function ID: teams-join
-Description: Validates an invite link token and adds the user to the team.
-
-Environment Variables:
-- APPWRITE_API_KEY          → Your Appwrite API key with Teams write permissions.
-
-Permissions:
-- Execute access: All users (Only authenticated users can join a team)

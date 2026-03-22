@@ -1,8 +1,0 @@
-Function ID: 1-get-phase-info
-Description: Server-side phase access control. Validates user session, resolves entity (solo/team), checks progress, and returns phase status with assignment data if applicable.
-
-Environment Variables:
-- APPWRITE_API_KEY          -> API key with Databases read + Users read + Teams read permissions.
-
-Permissions:
-- Execute access: All users
