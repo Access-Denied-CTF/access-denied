@@ -1,6 +1,6 @@
 // renders the public competition timeline on the home page
 import { escapeHtml } from './utils.js';
-import { COMPETITION_STATUS, PROJECT_REVIEW, TIMELINE_ITEMS } from './competition-config.js';
+import { PROJECT_REVIEW, TIMELINE_ITEMS } from './competition-config.js';
 
 class CompetitionTimeline {
     constructor(root, projectRoot) {
@@ -15,7 +15,7 @@ class CompetitionTimeline {
                 <div class="timeline-shell">
                     <div class="timeline-head">
                         <span class="timeline-label">competition timeline</span>
-                        <span class="timeline-window">${escapeHtml(COMPETITION_STATUS.windowLabel)}</span>
+                        <span class="timeline-window">March 22 to April 5, 2026</span>
                     </div>
 
                     <div class="timeline-strip">
@@ -42,6 +42,7 @@ class CompetitionTimeline {
             <article class="timeline-stop tone-${escapeHtml(item.tone)}">
                 <span class="timeline-stop-date">${escapeHtml(item.dateLabel)}</span>
                 <h4>${escapeHtml(item.title)}</h4>
+                ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ''}
             </article>
         `;
     }
