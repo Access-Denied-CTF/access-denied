@@ -14,14 +14,11 @@ class CompetitionTimeline {
             this.root.innerHTML = `
                 <div class="timeline-shell">
                     <div class="timeline-head">
-                        <div class="timeline-head-copy">
-                            <span class="timeline-label">competition timeline</span>
-                            <p><strong>${escapeHtml(COMPETITION_STATUS.title)}</strong> ${escapeHtml(COMPETITION_STATUS.summary)}</p>
-                        </div>
+                        <span class="timeline-label">competition timeline</span>
                         <span class="timeline-window">${escapeHtml(COMPETITION_STATUS.windowLabel)}</span>
                     </div>
 
-                    <div class="timeline-list">
+                    <div class="timeline-strip">
                         ${TIMELINE_ITEMS.map(item => this.renderItem(item)).join('')}
                     </div>
                 </div>
@@ -39,12 +36,11 @@ class CompetitionTimeline {
         }
     }
 
-    // renders one schedule row
+    // renders one schedule chip
     renderItem(item) {
         return `
-            <article class="timeline-item tone-${escapeHtml(item.tone)}">
-                <span class="timeline-item-marker" aria-hidden="true"></span>
-                <span class="timeline-date">${escapeHtml(item.dateLabel)}</span>
+            <article class="timeline-stop tone-${escapeHtml(item.tone)}">
+                <span class="timeline-stop-date">${escapeHtml(item.dateLabel)}</span>
                 <h4>${escapeHtml(item.title)}</h4>
             </article>
         `;

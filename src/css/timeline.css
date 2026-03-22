@@ -1,29 +1,22 @@
 /* compact competition timeline on the home page */
 .competition-timeline {
     width: 100%;
-    max-width: 460px;
+    max-width: 520px;
     margin-top: 1.1rem;
     padding: 0;
 }
 
 .timeline-shell {
-    background: rgba(255, 255, 255, 0.7);
-    border: 2px dashed rgba(76, 9, 0, 0.22);
-    border-radius: 22px;
-    padding: 1rem 1.05rem;
-    box-shadow: 0 10px 28px rgba(76, 9, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
 }
 
 .timeline-head {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 0.95rem;
-}
-
-.timeline-head-copy {
-    min-width: 0;
 }
 
 .timeline-label {
@@ -38,17 +31,6 @@
     font-weight: 900;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: 0.55rem;
-}
-
-.timeline-head-copy p {
-    font-size: 0.95rem;
-    line-height: 1.45;
-    color: rgba(76, 9, 0, 0.84);
-}
-
-.timeline-head-copy strong {
-    color: var(--dark);
 }
 
 .timeline-window {
@@ -65,27 +47,28 @@
     letter-spacing: 0.02em;
 }
 
-.timeline-list {
-    display: flex;
-    flex-direction: column;
+.timeline-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.55rem;
 }
 
-.timeline-item {
-    display: grid;
-    grid-template-columns: auto auto 1fr;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.65rem 0.75rem;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.7);
-    border: 1px solid rgba(76, 9, 0, 0.08);
+.timeline-stop {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    min-height: 86px;
+    padding: 0.8rem 0.85rem;
+    border-radius: 18px;
+    border: 2px solid rgba(76, 9, 0, 0.1);
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 10px 24px rgba(76, 9, 0, 0.05);
 }
 
-.timeline-date {
+.timeline-stop-date {
     display: inline-flex;
     width: fit-content;
-    padding: 0.26rem 0.55rem;
+    padding: 0.24rem 0.52rem;
     border-radius: 999px;
     font-size: 0.7rem;
     font-weight: 900;
@@ -94,17 +77,9 @@
     background: rgba(76, 9, 0, 0.08);
 }
 
-.timeline-item-marker {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background: var(--dark);
-}
-
-.timeline-item h4 {
-    font-size: 0.9rem;
-    line-height: 1.3;
+.timeline-stop h4 {
+    font-size: 0.92rem;
+    line-height: 1.28;
     font-weight: 900;
     color: var(--dark);
 }
@@ -155,20 +130,38 @@
     color: rgba(76, 9, 0, 0.68);
 }
 
-.timeline-item.tone-live .timeline-item-marker {
-    background: var(--red);
+.timeline-stop.tone-live {
+    background: linear-gradient(135deg, rgba(218, 53, 51, 0.12) 0%, rgba(255, 255, 255, 0.92) 100%);
+    border-color: rgba(218, 53, 51, 0.3);
 }
 
-.timeline-item.tone-upcoming .timeline-item-marker {
-    background: #0f766e;
+.timeline-stop.tone-live .timeline-stop-date {
+    background: rgba(218, 53, 51, 0.13);
+    color: var(--red);
 }
 
-.timeline-item.tone-neutral .timeline-item-marker {
-    background: #b45309;
+.timeline-stop.tone-upcoming {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(255, 255, 255, 0.92) 100%);
+    border-color: rgba(15, 118, 110, 0.26);
 }
 
-.timeline-item.tone-workshop .timeline-item-marker {
-    background: #1d2445;
+.timeline-stop.tone-upcoming .timeline-stop-date {
+    background: rgba(15, 118, 110, 0.12);
+    color: #0f766e;
+}
+
+.timeline-stop.tone-neutral {
+    background: rgba(255, 247, 234, 0.88);
+}
+
+.timeline-stop.tone-workshop {
+    background: linear-gradient(135deg, rgba(29, 36, 69, 0.08) 0%, rgba(255, 255, 255, 0.92) 100%);
+    border-color: rgba(29, 36, 69, 0.18);
+}
+
+.timeline-stop.tone-workshop .timeline-stop-date {
+    background: rgba(29, 36, 69, 0.1);
+    color: #1d2445;
 }
 
 .phase-sub-event {
@@ -196,14 +189,26 @@
     }
 
     .timeline-head {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-wrap: wrap;
     }
 
     .timeline-sub-event {
         margin-top: 1.5rem;
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .timeline-strip {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(160px, 1fr);
+        overflow-x: auto;
+        padding-bottom: 0.2rem;
+        scrollbar-width: none;
+    }
+
+    .timeline-strip::-webkit-scrollbar {
+        display: none;
     }
 }
 
@@ -212,23 +217,13 @@
         margin-top: 1rem;
     }
 
-    .timeline-shell {
-        padding: 0.9rem;
-        border-radius: 22px;
+    .timeline-strip {
+        grid-auto-columns: 145px;
     }
 
-    .timeline-item {
-        grid-template-columns: auto 1fr;
-        gap: 0.55rem;
-        align-items: flex-start;
-    }
-
-    .timeline-date {
-        grid-column: 2;
-    }
-
-    .timeline-item h4 {
-        grid-column: 2;
+    .timeline-stop {
+        min-height: 78px;
+        padding: 0.72rem 0.75rem;
     }
 
     .phase-sub-event {
