@@ -42,13 +42,8 @@
     letter-spacing: 0.08em;
 }
 
-.bonus-pill {
-    background: rgba(255, 255, 255, 0.16);
-    color: white;
-}
-
 .bonus-date-pill {
-    background: rgba(76, 9, 0, 0.18);
+    background: rgba(255, 255, 255, 0.16);
     color: white;
 }
 
@@ -56,6 +51,7 @@
     font-size: 1.25rem;
     color: #fff;
     opacity: 0.9;
+    margin-bottom: 1.6rem;
 }
 
 .bonus-note {

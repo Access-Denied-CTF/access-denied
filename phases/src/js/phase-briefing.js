@@ -17,6 +17,7 @@ class PhaseBriefingPage {
         this.loader = document.getElementById('pageLoader');
         this.content = document.getElementById('briefingContent');
         this.actions = document.getElementById('phaseActions');
+        this.supportInfo = document.getElementById('phaseSupportInfo');
         this.sandboxOverlay = document.getElementById('sandboxOverlay');
         this.settingCard = document.getElementById('phaseSetting');
     }
@@ -82,7 +83,7 @@ class PhaseBriefingPage {
 
     // renders the public walkthrough and solution share info
     renderPublicInfo() {
-        if (!this.settingCard || document.getElementById('phasePublicInfo')) return;
+        if (!this.supportInfo || document.getElementById('phasePublicInfo')) return;
 
         const publicCard = document.createElement('div');
         publicCard.className = 'phase-public-card';
@@ -90,8 +91,7 @@ class PhaseBriefingPage {
         publicCard.innerHTML = `
             <div class="phase-public-copy">
                 <span class="phase-public-label">public walkthrough</span>
-                <h3>Public explanation goes live on ${escapeHtml(this.publication.publicWalkthroughDate)}</h3>
-                <p>You can share your own write-up with us before then, and you can also post it in the competition WhatsApp group.</p>
+                <p><strong>${escapeHtml(this.publication.publicWalkthroughDate)}</strong> public explanation goes live. Share your own write-up with us before then.</p>
             </div>
             <div class="phase-public-actions">
                 <a href="${SOLUTION_SHARE.url}" target="_blank" rel="noopener noreferrer" class="briefing-link-btn">${escapeHtml(SOLUTION_SHARE.ctaLabel)}</a>
@@ -99,7 +99,7 @@ class PhaseBriefingPage {
             </div>
         `;
 
-        this.settingCard.after(publicCard);
+        this.supportInfo.appendChild(publicCard);
     }
 
     // renders the teaser mission before the phase starts
@@ -123,13 +123,6 @@ class PhaseBriefingPage {
         }
 
         card.innerHTML = html;
-
-        const publicCard = document.getElementById('phasePublicInfo');
-        if (publicCard) {
-            publicCard.after(card);
-            return;
-        }
-
         this.settingCard.after(card);
     }
 

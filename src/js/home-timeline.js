@@ -3,44 +3,47 @@ import { escapeHtml } from './utils.js';
 import { COMPETITION_STATUS, PROJECT_REVIEW, TIMELINE_ITEMS } from './competition-config.js';
 
 class CompetitionTimeline {
-    constructor(root) {
+    constructor(root, projectRoot) {
         this.root = root;
+        this.projectRoot = projectRoot;
     }
 
-    // builds the whole timeline block
+    // builds the home timeline and the project prompt
     render() {
-        if (!this.root) return;
+        if (this.root) {
+            this.root.innerHTML = `
+                <div class="timeline-shell">
+                    <div class="timeline-summary">
+                        <div class="timeline-summary-copy">
+                            <span class="timeline-label">competition timeline</span>
+                            <p><strong>${escapeHtml(COMPETITION_STATUS.title)}</strong> ${escapeHtml(COMPETITION_STATUS.summary)}</p>
+                        </div>
+                        <span class="timeline-window">${escapeHtml(COMPETITION_STATUS.windowLabel)}</span>
+                    </div>
 
-        this.root.innerHTML = `
-            <div class="timeline-hero-card">
-                <div class="timeline-hero-copy">
-                    <span class="timeline-kicker">live now</span>
-                    <h3>${escapeHtml(COMPETITION_STATUS.title)}</h3>
-                    <p>${escapeHtml(COMPETITION_STATUS.summary)}</p>
+                    <div class="timeline-track">
+                        ${TIMELINE_ITEMS.map(item => this.renderItem(item)).join('')}
+                    </div>
                 </div>
-                <div class="timeline-hero-meta">
-                    <span class="timeline-window-label">competition window</span>
-                    <strong>${escapeHtml(COMPETITION_STATUS.windowLabel)}</strong>
-                    <a class="timeline-primary-link" href="${COMPETITION_STATUS.phaseOneStartLink}">Start Phase 1</a>
-                </div>
-            </div>
+            `;
+        }
 
-            <div class="timeline-grid">
-                ${TIMELINE_ITEMS.map(item => this.renderItem(item)).join('')}
-            </div>
-
-            <a class="timeline-sub-event" href="#${PROJECT_REVIEW.anchorId}">
-                <span class="timeline-sub-event-label">sub-event</span>
-                <strong>${escapeHtml(PROJECT_REVIEW.title)}</strong>
-                <span>${escapeHtml(PROJECT_REVIEW.miniPrompt)}</span>
-            </a>
-        `;
+        if (this.projectRoot) {
+            this.projectRoot.innerHTML = `
+                <a class="timeline-sub-event" href="#${PROJECT_REVIEW.anchorId}">
+                    <span class="timeline-sub-event-label">sub-event</span>
+                    <strong>${escapeHtml(PROJECT_REVIEW.title)}</strong>
+                    <span>${escapeHtml(PROJECT_REVIEW.miniPrompt)}</span>
+                </a>
+            `;
+        }
     }
 
-    // renders one schedule card
+    // renders one schedule stop
     renderItem(item) {
         return `
-            <article class="timeline-card tone-${escapeHtml(item.tone)}">
+            <article class="timeline-item tone-${escapeHtml(item.tone)}">
+                <span class="timeline-item-marker" aria-hidden="true"></span>
                 <span class="timeline-date">${escapeHtml(item.dateLabel)}</span>
                 <h4>${escapeHtml(item.title)}</h4>
                 <p>${escapeHtml(item.description)}</p>
@@ -52,8 +55,9 @@ class CompetitionTimeline {
 // mounts the timeline if the target exists
 export function initCompetitionTimeline() {
     const root = document.getElementById('competitionTimeline');
-    if (!root) return;
+    const projectRoot = document.getElementById('phaseSubEvent');
+    if (!root && !projectRoot) return;
 
-    const timeline = new CompetitionTimeline(root);
+    const timeline = new CompetitionTimeline(root, projectRoot);
     timeline.render();
 }

@@ -1,9 +1,9 @@
-// builds a ranked scoreboard with top 10 + calling user's position
+// builds a ranked scoreboard with top 5 + calling user's position
 import { Client, Databases, Users, Teams, Query } from 'node-appwrite';
 
 const DB_ID = 'fair';
 const PROGRESS_COLLECTION = 'progress';
-const TOP_COUNT = 10;
+const TOP_COUNT = 5;
 
 // main handler - fetches all progress, resolves teams/users in parallel, ranks them
 export default async ({ req, res, log, error }) => {
@@ -25,7 +25,7 @@ export default async ({ req, res, log, error }) => {
             Query.limit(100)
         ]);
 
-        const entries = allProgress.documents;
+        const entries = allProgress.documents.filter(doc => Number(doc.max_phase || 0) > 0);
         const teamEntries = entries.filter(d => d.entity_type === 'team');
         const userEntries = entries.filter(d => d.entity_type === 'user');
 
@@ -113,7 +113,7 @@ export default async ({ req, res, log, error }) => {
 
         enriched.forEach((entry, i) => { entry.rank = i + 1; });
 
-        const top10 = enriched.slice(0, TOP_COUNT);
+        const leaders = enriched.slice(0, TOP_COUNT);
 
         let myRank = null;
         if (userId) {
@@ -150,7 +150,8 @@ export default async ({ req, res, log, error }) => {
 
         return res.json({
             ok: true,
-            top10: top10,
+            leaders,
+            top10: leaders,
             myRank: myRank,
             totalParticipants: enriched.length
         });

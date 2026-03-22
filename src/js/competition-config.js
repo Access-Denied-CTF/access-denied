@@ -1,41 +1,34 @@
 // shared competition schedule and publishing rules
 
 export const COMPETITION_STATUS = {
-    title: 'Competition is live. Start with Phase 1 now.',
-    summary: 'Phase 1 and Phase 2 are live from March 22, 2026. You can solve them until April 5, 2026 and still win their prizes.',
-    windowLabel: 'March 22 to April 5, 2026',
-    phaseOneStartLink: '/phases/phase-briefing.html?phase=1'
+    title: 'Competition started on March 22.',
+    summary: 'Phase 1 and Phase 2 are open now. You can solve them until April 5, 2026 and still win their prizes.',
+    windowLabel: 'March 22 to April 5, 2026'
 };
 
 export const TIMELINE_ITEMS = [
     {
         dateLabel: 'Mar 22',
-        title: 'Competition starts',
-        description: 'Phase 1 and Phase 2 are live now. You can start with Phase 1 today.',
+        title: 'Phase 1 + 2 open',
+        description: 'Competition starts.',
         tone: 'live'
     },
     {
         dateLabel: 'Mar 28',
-        title: 'More phases unlock',
-        description: 'Phase 3 and Phase 4 are scheduled to open. Public walkthroughs for Phase 1 and Phase 2 go live.',
+        title: 'Phase 3 + 4 scheduled',
+        description: 'Walkthroughs for Phase 1 + 2 go public.',
         tone: 'upcoming'
     },
     {
         dateLabel: 'Apr 5',
-        title: 'Competition closes',
-        description: 'The main competition ends on April 5, 2026. Phase 3 and Phase 4 may be extended if needed.',
+        title: 'Main competition ends',
+        description: 'Phase 3 + 4 may be extended if needed.',
         tone: 'neutral'
     },
     {
         dateLabel: 'Apr 6',
-        title: 'Solutions and gifts',
-        description: 'Public walkthroughs for Phase 3 and Phase 4 go live. Gift distribution starts the same day.',
-        tone: 'release'
-    },
-    {
-        dateLabel: 'Apr 6',
-        title: 'Public workshop',
-        description: 'The site becomes a public workshop with solutions available for everyone online.',
+        title: 'Solutions, gifts, workshop',
+        description: 'Public walkthroughs go live for everyone.',
         tone: 'workshop'
     }
 ];
@@ -43,8 +36,8 @@ export const TIMELINE_ITEMS = [
 export const PROJECT_REVIEW = {
     anchorId: 'projectReview',
     title: 'Submit a functional website project connected to a BaaS for review.',
-    summary: 'This sub-event is live from March 22, 2026 to April 15, 2026.',
-    description: 'Submit a functional website connected to a BaaS. We are looking for real features, clear architecture, and enterprise-grade security except for intentionally safe demo flaws.',
+    summary: 'March 22 to April 15, 2026',
+    description: 'If it demonstrates excellence and strong security, it can win a .tech domain for 1 year.',
     dateLabel: 'March 22 to April 15, 2026',
     ctaLabel: 'Submit Project',
     ctaUrl: 'https://metrloom.fillout.com/t/m76skTiL4Uus',
@@ -69,14 +62,14 @@ export const PHASE_PUBLICATION = {
     3: {
         isPublished: false,
         cardLabel: 'Opens Mar 28',
-        cardReason: 'Phase 3 is scheduled for March 28, 2026 and is not published on the site yet.',
+        cardReason: 'Starts on March 28, 2026.',
         unavailableMessage: 'Phase 3 is scheduled for March 28, 2026 and is not published on the site yet.',
         publicWalkthroughDate: 'April 6, 2026'
     },
     4: {
         isPublished: false,
         cardLabel: 'Opens Mar 28',
-        cardReason: 'Phase 4 is scheduled for March 28, 2026 and is not published on the site yet.',
+        cardReason: 'Starts on March 28, 2026.',
         unavailableMessage: 'Phase 4 is scheduled for March 28, 2026 and is not published on the site yet.',
         publicWalkthroughDate: 'April 6, 2026'
     }

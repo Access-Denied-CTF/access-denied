@@ -262,7 +262,10 @@
     border-radius: 8px;
     font-size: 0.95rem;
     font-weight: 700;
-    white-space: nowrap;
+    width: max-content;
+    max-width: min(240px, calc(100vw - 48px));
+    white-space: normal;
+    text-align: center;
     opacity: 1;
     pointer-events: none;
     z-index: 1000;
