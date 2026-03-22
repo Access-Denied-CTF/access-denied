@@ -40,12 +40,12 @@ export const PROJECT_REVIEW = {
     description: 'If it demonstrates excellence and strong security, it can win a .tech domain for 1 year.',
     dateLabel: 'March 22 to April 15, 2026',
     ctaLabel: 'Submit Project',
-    ctaUrl: 'https://metrloom.fillout.com/t/m76skTiL4Uus',
+    ctaUrl: 'https://access-denied.fillout.com/t/uudoL8p7Twus',
     miniPrompt: 'Project review track: open until April 15.'
 };
 
 export const SOLUTION_SHARE = {
-    url: 'https://metrloom.fillout.com/t/sExKaP9uXYus',
+    url: 'https://access-denied.fillout.com/t/jGaYHsVoesus',
     ctaLabel: 'Share Your Solution',
     note: 'You can also share it in the competition WhatsApp group.'
 };
