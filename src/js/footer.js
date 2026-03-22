@@ -9,7 +9,7 @@ export function initFooter() {
         <footer class="site-footer">
             <div class="footer-sponsor-band">
                 <div class="footer-sponsor-copy">
-                    <span>competition partner</span>
+                    <span>supporters</span>
                     <strong>Supported by MetrLoom. Testing and browser coverage are sponsored by BrowserStack.</strong>
                 </div>
                 <div class="footer-sponsor-links">

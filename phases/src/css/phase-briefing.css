@@ -114,10 +114,8 @@
 }
 
 .phase-public-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.2rem;
+    display: grid;
+    gap: 0.9rem;
     background: rgba(255, 255, 255, 0.82);
     border: 2px dashed rgba(76, 9, 0, 0.28);
     border-radius: 18px;
@@ -178,9 +176,9 @@
 
 .phase-public-actions {
     display: flex;
-    flex-shrink: 0;
-    align-items: flex-end;
-    gap: 0.7rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
 }
 
 .briefing-link-btn {
@@ -399,10 +397,8 @@
         width: 100%;
     }
 
-    .phase-public-card,
     .phase-public-actions {
-        flex-direction: column;
-        align-items: flex-start;
+        width: 100%;
     }
 }
 

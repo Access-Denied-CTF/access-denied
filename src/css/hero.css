@@ -1,8 +1,8 @@
 /* the big banner area lol */
 .hero {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 2rem;
     padding: 0rem 10% 2rem;
     max-width: 1400px;
     width: 100%;
@@ -10,6 +10,13 @@
     position: relative;
     z-index: 10;
     box-sizing: border-box;
+}
+
+.hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
 }
 
 .hero-left {
@@ -164,11 +171,14 @@
 }
 
 @media (max-width: 768px) {
-    .hero {
+    .hero-top {
         flex-direction: column;
         text-align: center;
-        padding: 2rem;
         gap: 3rem;
+    }
+
+    .hero {
+        padding: 2rem;
     }
 
     .hero-right {

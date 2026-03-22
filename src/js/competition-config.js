@@ -2,7 +2,7 @@
 
 export const COMPETITION_STATUS = {
     title: 'Competition started on March 22.',
-    summary: 'Phase 1 and Phase 2 are open now. You can solve them until April 5, 2026 and still win their prizes.',
+    summary: 'Phase 1 and Phase 2 are open now. The public workshop goes live on April 6.',
     windowLabel: 'March 22 to April 5, 2026'
 };
 
@@ -10,25 +10,25 @@ export const TIMELINE_ITEMS = [
     {
         dateLabel: 'Mar 22',
         title: 'Phase 1 + 2 open',
-        description: 'Competition starts.',
+        description: '',
         tone: 'live'
     },
     {
         dateLabel: 'Mar 28',
-        title: 'Phase 3 + 4 scheduled',
-        description: 'Walkthroughs for Phase 1 + 2 go public.',
+        title: 'Phase 3 + 4 open',
+        description: '',
         tone: 'upcoming'
     },
     {
         dateLabel: 'Apr 5',
-        title: 'Main competition ends',
-        description: 'Phase 3 + 4 may be extended if needed.',
+        title: 'Competition ends',
+        description: '',
         tone: 'neutral'
     },
     {
         dateLabel: 'Apr 6',
-        title: 'Solutions, gifts, workshop',
-        description: 'Public walkthroughs go live for everyone.',
+        title: 'Solutions + gifts',
+        description: '',
         tone: 'workshop'
     }
 ];

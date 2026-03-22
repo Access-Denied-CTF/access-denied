@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             homeForm.onsubmit = (e) => {
                 e.preventDefault();
-                const phasesSection = document.getElementById('competitionTimeline');
+                const phasesSection = document.getElementById('phasesScroll');
                 if (phasesSection) {
                     phasesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }

@@ -46,7 +46,7 @@ class CompetitionTimeline {
                 <span class="timeline-item-marker" aria-hidden="true"></span>
                 <span class="timeline-date">${escapeHtml(item.dateLabel)}</span>
                 <h4>${escapeHtml(item.title)}</h4>
-                <p>${escapeHtml(item.description)}</p>
+                ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ''}
             </article>
         `;
     }
