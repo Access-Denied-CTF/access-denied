@@ -1,7 +1,7 @@
 // injects the site footer into the page
 import logoUrl from '../../AccessDeniedLogo.png';
 import metrLoomLogoUrl from '../../images/metrloomlogo.png';
-import browserStackLogoUrl from '../../images/browserstack-logo.svg';
+import browserStackLogoUrl from '../../images/browserstack-logo.png';
 
 // builds and inserts the footer html
 export function initFooter() {
