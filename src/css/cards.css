@@ -250,8 +250,8 @@
 
 /* custom tooltip for locked challenges */
 .locked-btn:hover::after {
-    /* casual high schooler english per request */
-    content: "Solve the previous phase first!";
+    /* the reason comes from js so each lock state can explain itself */
+    content: attr(data-lock-reason);
     position: absolute;
     bottom: calc(100% + 15px);
     left: 50%;
@@ -533,4 +533,10 @@
 .start-btn,
 .continue-btn {
     cursor: pointer;
+}
+
+.scheduled-btn {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: var(--dark) !important;
+    border-color: rgba(76, 9, 0, 0.15) !important;
 }

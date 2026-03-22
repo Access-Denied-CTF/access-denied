@@ -1,5 +1,7 @@
-// phase card buttons - shows locked/unlocked/started/done based on progress
+// phase card buttons - shows live, locked, or scheduled states on the home page
 import { account, callFunction } from './appwrite.js';
+import { getSpinnerSvg } from './utils.js';
+import { PHASE_PUBLICATION } from './competition-config.js';
 
 const PHASE_COUNT = 4;
 
@@ -10,120 +12,182 @@ const PHASE_URLS = {
     4: '/phases/phase-briefing.html?phase=4'
 };
 
-const lockSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-    stroke-linecap="round" stroke-linejoin="round"
-    style="width:1em;height:1em;margin-right:0.3em;margin-bottom:-0.1em;">
-    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-</svg>`;
+const ICONS = {
+    lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"
+        style="width:1em;height:1em;margin-right:0.3em;margin-bottom:-0.1em;">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    </svg>`,
+    check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round"
+        style="width:1em;height:1em;margin-right:0.3em;margin-bottom:-0.1em;">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>`,
+    arrow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round"
+        style="width:1em;height:1em;margin-right:0.3em;margin-bottom:-0.1em;">
+        <path d="m22 2-7 20-4-9-9-4Z"></path>
+        <path d="M22 2 11 13"></path>
+    </svg>`,
+    clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round"
+        style="width:1em;height:1em;margin-right:0.3em;margin-bottom:-0.1em;">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+    </svg>`
+};
 
-const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-    stroke-linecap="round" stroke-linejoin="round"
-    style="width:1em;height:1em;margin-right:0.3em;margin-bottom:-0.1em;">
-    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-    <polyline points="22 4 12 14.01 9 11.01"></polyline>
-</svg>`;
-
-const arrowSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-    stroke-linecap="round" stroke-linejoin="round"
-    style="width:1em;height:1em;margin-right:0.3em;margin-bottom:-0.1em;">
-    <path d="m22 2-7 20-4-9-9-4Z"></path>
-    <path d="M22 2 11 13"></path>
-</svg>`;
-
-// grabs the action button for a given phase number
-function getCardButton(phaseNum) {
-    return document.querySelector(`.phase-card[data-phase="${phaseNum}"] .card-action`);
-}
-
-// sets the button label, icon, and link based on status
-function updateCardButton(btn, status, phaseNum) {
-    if (!btn) return;
-
-    btn.classList.remove('locked-btn', 'done-btn', 'start-btn', 'continue-btn');
-
-    switch (status) {
-        case 'completed':
-            btn.innerHTML = `${checkSvg} Done`;
-            btn.classList.add('done-btn');
-            btn.href = PHASE_URLS[phaseNum];
-            btn.style.cursor = 'pointer';
-            break;
-        case 'started':
-            btn.innerHTML = `${arrowSvg} Continue`;
-            btn.classList.add('continue-btn');
-            btn.href = PHASE_URLS[phaseNum];
-            btn.style.cursor = 'pointer';
-            break;
-        case 'unlocked':
-            btn.innerHTML = `${arrowSvg} Start`;
-            btn.classList.add('start-btn');
-            btn.href = PHASE_URLS[phaseNum];
-            btn.style.cursor = 'pointer';
-            break;
-        default:
-            btn.innerHTML = `${lockSvg} Locked`;
-            btn.classList.add('locked-btn');
-            btn.href = 'javascript:void(0)';
-            break;
-    }
-}
-
-// figures out if a phase is locked, unlocked, started, or done
-function resolvePhaseStatus(progress, phaseNum) {
-    const statusField = `phase_${phaseNum}_status`;
-    const phaseStatus = progress[statusField] || 'locked';
-
-    if (phaseStatus === 'completed' || phaseStatus === 'started') {
-        return phaseStatus;
+class PhaseCardsController {
+    constructor() {
+        this.phaseCount = PHASE_COUNT;
     }
 
-    if (phaseNum === 1 && phaseStatus === 'locked') {
-        return 'unlocked';
-    }
+    // starts the button loading state and resolves card access
+    async init() {
+        this.setLoadingState();
 
-    if (phaseNum > 1) {
-        const prevStatus = progress[`phase_${phaseNum - 1}_status`] || 'locked';
-        if (prevStatus === 'completed') return 'unlocked';
-    }
+        try {
+            await account.get();
+        } catch {
+            this.renderGuestState();
+            return;
+        }
 
-    return 'locked';
-}
-
-// loads user progress and updates all phase card buttons
-export async function initPhaseCards() {
-    import('./utils.js').then(({ getSpinnerSvg }) => {
-        for (let i = 1; i <= PHASE_COUNT; i++) {
-            const btn = getCardButton(i);
-            if (btn) {
-                btn.innerHTML = `${getSpinnerSvg(18, false)} Loading...`;
-                btn.classList.add('locked-btn');
-                btn.style.cursor = 'wait';
+        try {
+            const progress = await callFunction('check-progress');
+            if (!progress.ok) {
+                this.renderGuestState();
+                return;
             }
-        }
-    });
 
-    try {
-        await account.get();
-    } catch {
-        for (let i = 1; i <= PHASE_COUNT; i++) {
-            const btn = getCardButton(i);
-            updateCardButton(btn, 'locked', i);
+            this.renderProgressState(progress);
+        } catch {
+            this.renderGuestState();
         }
-        const btn1 = getCardButton(1);
-        updateCardButton(btn1, 'unlocked', 1);
-        return;
     }
 
-    try {
-        const progress = await callFunction('check-progress');
-        if (!progress.ok) return;
+    // adds a spinner to each button while data loads
+    setLoadingState() {
+        for (let i = 1; i <= this.phaseCount; i++) {
+            const button = this.getCardButton(i);
+            if (!button) continue;
 
-        for (let i = 1; i <= PHASE_COUNT; i++) {
-            const btn = getCardButton(i);
-            const status = resolvePhaseStatus(progress, i);
-            updateCardButton(btn, status, i);
+            button.innerHTML = `${getSpinnerSvg(18, false)} Loading...`;
+            button.className = 'card-action locked-btn';
+            button.style.cursor = 'wait';
+            button.removeAttribute('data-lock-reason');
         }
-    } catch {
     }
+
+    // renders the default state for visitors
+    renderGuestState() {
+        for (let i = 1; i <= this.phaseCount; i++) {
+            const button = this.getCardButton(i);
+            const state = this.resolveState(null, i);
+            this.applyState(button, state, i);
+        }
+    }
+
+    // renders the state for authenticated users
+    renderProgressState(progress) {
+        for (let i = 1; i <= this.phaseCount; i++) {
+            const button = this.getCardButton(i);
+            const state = this.resolveState(progress, i);
+            this.applyState(button, state, i);
+        }
+    }
+
+    // returns the button element for one phase card
+    getCardButton(phaseNum) {
+        return document.querySelector(`.phase-card[data-phase="${phaseNum}"] .card-action`);
+    }
+
+    // maps progress and publish rules into a single ui state
+    resolveState(progress, phaseNum) {
+        const publication = PHASE_PUBLICATION[phaseNum];
+
+        if (publication && !publication.isPublished) {
+            return {
+                kind: 'scheduled',
+                label: publication.cardLabel,
+                reason: publication.cardReason
+            };
+        }
+
+        const phaseStatus = progress ? (progress[`phase_${phaseNum}_status`] || 'locked') : 'locked';
+
+        if (phaseStatus === 'completed') {
+            return { kind: 'completed', label: 'Done' };
+        }
+
+        if (phaseStatus === 'started') {
+            return { kind: 'started', label: 'Continue' };
+        }
+
+        if (phaseNum === 1) {
+            return { kind: 'unlocked', label: 'Start' };
+        }
+
+        const previousStatus = progress ? (progress[`phase_${phaseNum - 1}_status`] || 'locked') : 'locked';
+        if (previousStatus === 'completed') {
+            return { kind: 'unlocked', label: 'Start' };
+        }
+
+        return {
+            kind: 'locked',
+            label: 'Locked',
+            reason: 'Solve the previous phase first.'
+        };
+    }
+
+    // updates a button with the resolved visual state
+    applyState(button, state, phaseNum) {
+        if (!button) return;
+
+        button.classList.remove('locked-btn', 'done-btn', 'start-btn', 'continue-btn', 'scheduled-btn');
+        button.removeAttribute('data-lock-reason');
+
+        switch (state.kind) {
+            case 'completed':
+                button.innerHTML = `${ICONS.check} ${state.label}`;
+                button.classList.add('done-btn');
+                button.href = PHASE_URLS[phaseNum];
+                button.style.cursor = 'pointer';
+                break;
+            case 'started':
+                button.innerHTML = `${ICONS.arrow} ${state.label}`;
+                button.classList.add('continue-btn');
+                button.href = PHASE_URLS[phaseNum];
+                button.style.cursor = 'pointer';
+                break;
+            case 'unlocked':
+                button.innerHTML = `${ICONS.arrow} ${state.label}`;
+                button.classList.add('start-btn');
+                button.href = PHASE_URLS[phaseNum];
+                button.style.cursor = 'pointer';
+                break;
+            case 'scheduled':
+                button.innerHTML = `${ICONS.clock} ${state.label}`;
+                button.classList.add('locked-btn', 'scheduled-btn');
+                button.href = 'javascript:void(0)';
+                button.style.cursor = 'not-allowed';
+                button.dataset.lockReason = state.reason;
+                break;
+            default:
+                button.innerHTML = `${ICONS.lock} ${state.label}`;
+                button.classList.add('locked-btn');
+                button.href = 'javascript:void(0)';
+                button.style.cursor = 'not-allowed';
+                button.dataset.lockReason = state.reason;
+                break;
+        }
+    }
+}
+
+// keeps the old api for the inline boot script
+export async function initPhaseCards() {
+    const controller = new PhaseCardsController();
+    await controller.init();
 }

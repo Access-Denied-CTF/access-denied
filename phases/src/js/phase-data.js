@@ -44,7 +44,7 @@ export const PHASES = {
     },
     3: {
         num: '03',
-        title: 'The Phantom Catch',
+        title: 'The Deep Threat',
         tagline: 'Access Denied? ... Slipping through the pipes.',
         setting: 'An exclusive ocean fish market — Phantom Reef.',
         description: `<p>Welcome to Phase 3. You are a customer at Phantom Reef, an exclusive ocean fish market. You have a prepaid account with limited funds — barely enough to cover a single kilogram.</p>
@@ -53,7 +53,7 @@ export const PHASES = {
         layers: '1',
         reward: '50 EGP + Domain (.tech/.online)',
         mascotPath: octopusImg,
-        phaseUrl: 'phase-3/index.html',
+        phaseUrl: null,
         rewardLinks: [],
         rewardNote: ''
     },

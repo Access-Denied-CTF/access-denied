@@ -1,10 +1,34 @@
 // injects the site footer into the page
 import logoUrl from '../../AccessDeniedLogo.png';
+import metrLoomLogoUrl from '../../images/metrloomlogo.png';
+import browserStackLogoUrl from '../../images/browserstack-logo.svg';
 
 // builds and inserts the footer html
 export function initFooter() {
     const footerTemplate = `
         <footer class="site-footer">
+            <div class="footer-sponsor-band">
+                <div class="footer-sponsor-copy">
+                    <span>competition partner</span>
+                    <strong>Supported by MetrLoom. Testing and browser coverage are sponsored by BrowserStack.</strong>
+                </div>
+                <div class="footer-sponsor-links">
+                    <a href="https://metrloom.tech" class="footer-sponsor-card" target="_blank" rel="noopener noreferrer">
+                        <img src="${metrLoomLogoUrl}" alt="MetrLoom" class="footer-sponsor-logo metrloom-logo">
+                        <div>
+                            <span>MetrLoom</span>
+                            <small>Competition support</small>
+                        </div>
+                    </a>
+                    <a href="https://www.browserstack.com" class="footer-sponsor-card" target="_blank" rel="noopener noreferrer">
+                        <img src="${browserStackLogoUrl}" alt="BrowserStack" class="footer-sponsor-logo browserstack-logo">
+                        <div>
+                            <span>BrowserStack</span>
+                            <small>Testing sponsor</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
             <div class="footer-container">
                 <div class="footer-logo">
                     <img src="${logoUrl}" alt="Access Denied Logo" class="logo-img-small">

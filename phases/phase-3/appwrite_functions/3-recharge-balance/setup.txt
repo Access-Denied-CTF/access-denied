@@ -1,8 +1,0 @@
-Function ID: 3-recharge-balance
-Description: Attempts to recharge wallet balance by processing a card transaction. Subject to card fund availability.
-
-Environment Variables:
-- APPWRITE_API_KEY          -> API key with Databases read + Users read + Teams read permissions.
-
-Permissions:
-- Execute access: All users

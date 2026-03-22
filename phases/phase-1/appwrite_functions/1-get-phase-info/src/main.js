@@ -5,6 +5,7 @@ const DB_ID = 'fair';
 const PROGRESS_COLLECTION = 'progress';
 const PHASE_ONE_DB = 'PhaseOne';
 const FLAGS_COLLECTION = 'flags';
+const PUBLISHED_PHASES = new Set([1, 2]);
 
 // main handler - checks auth, resolves entity, returns phase status + flag data if applicable
 export default async ({ req, res, log, error }) => {
@@ -18,6 +19,13 @@ export default async ({ req, res, log, error }) => {
         const phase = parseInt(body.phase);
         if (!phase || phase < 1 || phase > 4) {
             return res.json({ ok: false, message: 'Invalid phase.' }, 400);
+        }
+
+        if (!PUBLISHED_PHASES.has(phase)) {
+            return res.json({
+                ok: false,
+                message: `Phase ${phase} is scheduled for March 28, 2026 and is not published on the site yet.`
+            });
         }
 
         const client = new Client()

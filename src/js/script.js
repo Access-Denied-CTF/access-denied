@@ -130,17 +130,20 @@ document.addEventListener('DOMContentLoaded', async () => {
             homeEmail.style.cursor = 'not-allowed';
 
             if (homeSubmitText) {
-                homeSubmitText.textContent = "We'll notify you when it starts";
+                homeSubmitText.textContent = 'jump to the live phases';
                 homeSubmitText.style.fontSize = "0.95rem";
             }
             if (homeSubmitIcon) homeSubmitIcon.style.display = 'inline-block';
 
             homeSubmitBtn.disabled = false;
-            homeSubmitBtn.style.pointerEvents = 'none';
-            homeSubmitBtn.style.opacity = '0.9';
+            homeSubmitBtn.style.opacity = '1';
 
             homeForm.onsubmit = (e) => {
                 e.preventDefault();
+                const phasesSection = document.getElementById('competitionTimeline');
+                if (phasesSection) {
+                    phasesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
             };
         } catch (err) {
             const spinner = homeSubmitBtn.querySelector('.btn-spinner');

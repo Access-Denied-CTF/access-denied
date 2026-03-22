@@ -2,15 +2,101 @@
 .site-footer {
     background-color: var(--dark);
     color: var(--bg);
-    padding: 3rem 0;
+    padding: 0 0 3rem;
     margin-top: auto;
     border-top: 5px solid var(--red);
+}
+
+.footer-sponsor-band {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 10% 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-sponsor-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 520px;
+}
+
+.footer-sponsor-copy span {
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-sponsor-copy strong {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: white;
+}
+
+.footer-sponsor-links {
+    display: flex;
+    align-items: stretch;
+    gap: 0.85rem;
+}
+
+.footer-sponsor-card {
+    min-width: 215px;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-decoration: none;
+    color: var(--bg);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-sponsor-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+.footer-sponsor-card span {
+    display: block;
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+.footer-sponsor-card small {
+    display: block;
+    margin-top: 0.18rem;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.footer-sponsor-logo {
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.metrloom-logo {
+    width: 44px;
+    height: 44px;
+}
+
+.browserstack-logo {
+    width: 132px;
+    height: auto;
 }
 
 .footer-container {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 0 10%;
+    padding: 1.5rem 10% 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -84,6 +170,17 @@
 }
 
 @media (max-width: 1024px) {
+    .footer-sponsor-band {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.75rem 8% 1.5rem;
+    }
+
+    .footer-sponsor-links {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
     .footer-info {
         flex-direction: column;
         gap: 0.5rem;
@@ -91,6 +188,26 @@
 }
 
 @media (max-width: 768px) {
+    .footer-sponsor-band {
+        padding: 1.5rem 5% 1.25rem;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-sponsor-copy {
+        align-items: center;
+    }
+
+    .footer-sponsor-links {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .footer-sponsor-card {
+        width: 100%;
+        justify-content: center;
+    }
+
     .footer-container {
         flex-direction: column;
         text-align: center;

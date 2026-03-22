@@ -22,10 +22,59 @@
     margin-bottom: 1rem;
 }
 
+.bonus-pill-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.bonus-pill,
+.bonus-date-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.bonus-pill {
+    background: rgba(255, 255, 255, 0.16);
+    color: white;
+}
+
+.bonus-date-pill {
+    background: rgba(76, 9, 0, 0.18);
+    color: white;
+}
+
 .bonus-card .card-desc {
     font-size: 1.25rem;
     color: #fff;
     opacity: 0.9;
+}
+
+.bonus-note {
+    margin-bottom: 1.4rem;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.project-submit-btn {
+    background: white !important;
+    color: var(--red) !important;
+    box-shadow: 4px 4px 0px rgba(76, 9, 0, 0.3);
+}
+
+.project-submit-btn:hover {
+    background: #fff1d6 !important;
+    color: var(--dark) !important;
+    box-shadow: 8px 8px 0px rgba(76, 9, 0, 0.35) !important;
 }
 
 /* vulnerability levels n stuff */
@@ -83,5 +132,19 @@
 
     .bonus-card {
         box-shadow: 0 8px 20px rgba(218, 53, 51, 0.15);
+    }
+}
+
+@media (max-width: 600px) {
+    .bonus-card .card-title {
+        font-size: 2.35rem;
+    }
+
+    .bonus-card .card-desc {
+        font-size: 1.08rem;
+    }
+
+    .bonus-note {
+        font-size: 0.92rem;
     }
 }

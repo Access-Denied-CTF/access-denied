@@ -1,8 +1,0 @@
-Function ID: 3-start-phase
-Description: Initializes Phase 3 for the calling user/team. Creates a wallet with starting balance. Supports reset.
-
-Environment Variables:
-- APPWRITE_API_KEY          -> API key with Databases read/write + Users read + Teams read permissions.
-
-Permissions:
-- Execute access: All users
