@@ -151,7 +151,7 @@ export default async ({ req, res, log, error }) => {
         members.push({
             username: 'serveradmin',
             display_name: 'ServerAdmin',
-            email: 'admin@bytevault.community',
+            email: 'admin@raccoon.community',
             phone: '+1 800-000-0001',
             join_date: '2019-01-15',
             role: 'admin',

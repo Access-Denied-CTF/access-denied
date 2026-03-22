@@ -1,8 +1,8 @@
 // shared competition schedule and publishing rules
 
 export const COMPETITION_STATUS = {
-    title: 'Competition started on March 22.',
-    summary: 'Phase 1 and Phase 2 are open now. The public workshop goes live on April 6.',
+    title: 'Competition started.',
+    summary: 'Phase 1 is open now.',
     windowLabel: 'March 22 to April 5, 2026'
 };
 

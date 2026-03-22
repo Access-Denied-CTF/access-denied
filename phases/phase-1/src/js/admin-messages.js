@@ -1,5 +1,5 @@
-// static admin and message data for the bytevault forum
-export const SERVER_NAME = 'ByteVault';
+// static admin and message data for the raccoon community forum
+export const SERVER_NAME = 'Raccoon Community';
 export const SERVER_TAGLINE = 'A private community for developers, by developers.';
 
 export const ADMINS = {
@@ -12,7 +12,7 @@ export const MESSAGES = [
     {
         id: 'msg-001',
         author: 'sys0',
-        content: `Initialization complete. Welcome to ByteVault.
+        content: `Initialization complete. Welcome to Raccoon Community.
 
 I architected this secure enclave to serve as an uncompromising sanctuary for software engineers, systems architects, and technical operators. We deal in code, protocols, and raw data.
 
@@ -125,7 +125,7 @@ If you find a zero-day in our config, DM me immediately. You'll get a bounty and
         id: 'msg-009',
         author: 'owl',
         content: `HELLOOOO DEVS 💻✨
-first official ByteVault coding challenge drops next week!
+first official Raccoon Community coding challenge drops next week!
 
 goal: build a web app to solve a problem you physically hate doing manually.
 rules: gotta be deployed. gotta work.

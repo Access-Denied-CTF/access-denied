@@ -13,15 +13,15 @@ class CompetitionTimeline {
         if (this.root) {
             this.root.innerHTML = `
                 <div class="timeline-shell">
-                    <div class="timeline-summary">
-                        <div class="timeline-summary-copy">
+                    <div class="timeline-head">
+                        <div class="timeline-head-copy">
                             <span class="timeline-label">competition timeline</span>
                             <p><strong>${escapeHtml(COMPETITION_STATUS.title)}</strong> ${escapeHtml(COMPETITION_STATUS.summary)}</p>
                         </div>
                         <span class="timeline-window">${escapeHtml(COMPETITION_STATUS.windowLabel)}</span>
                     </div>
 
-                    <div class="timeline-track">
+                    <div class="timeline-list">
                         ${TIMELINE_ITEMS.map(item => this.renderItem(item)).join('')}
                     </div>
                 </div>
@@ -39,14 +39,13 @@ class CompetitionTimeline {
         }
     }
 
-    // renders one schedule stop
+    // renders one schedule row
     renderItem(item) {
         return `
             <article class="timeline-item tone-${escapeHtml(item.tone)}">
                 <span class="timeline-item-marker" aria-hidden="true"></span>
                 <span class="timeline-date">${escapeHtml(item.dateLabel)}</span>
                 <h4>${escapeHtml(item.title)}</h4>
-                ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ''}
             </article>
         `;
     }

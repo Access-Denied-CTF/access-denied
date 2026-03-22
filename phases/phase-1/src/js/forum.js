@@ -1,4 +1,4 @@
-// phase-1 forum - main page logic for the bytevault community simulation
+// phase-1 forum - main page logic for the raccoon community simulation
 import { databases } from './forum-appwrite.js';
 import { MESSAGES, ADMINS } from './admin-messages.js';
 import { initTour } from './tour.js';

@@ -192,6 +192,10 @@
         text-align: left;
     }
 
+    .hero-right .competition-timeline {
+        max-width: 100%;
+    }
+
     .main-title {
         font-size: 4.5rem;
     }
