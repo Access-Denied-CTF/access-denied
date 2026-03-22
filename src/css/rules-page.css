@@ -1,4 +1,61 @@
 /* timeline-style prizes */
+.rules-timeline-block {
+    padding: 2.4rem 2.6rem;
+}
+
+.rules-timeline-block .competition-timeline {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rules-timeline-block .timeline-shell {
+    gap: 1.2rem;
+}
+
+.rules-timeline-block .timeline-head {
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px dashed rgba(76, 9, 0, 0.14);
+}
+
+.rules-timeline-block .timeline-label {
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    color: var(--red);
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2.05rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+}
+
+.rules-timeline-block .timeline-window {
+    padding: 0.6rem 0.95rem;
+    background: var(--bg);
+    color: var(--dark);
+    border: 2px solid var(--dark);
+    box-shadow: 4px 4px 0 rgba(76, 9, 0, 0.08);
+}
+
+.rules-timeline-block .timeline-strip {
+    gap: 1rem;
+}
+
+.rules-timeline-block .timeline-stop {
+    min-height: 0;
+    padding: 1rem 1.05rem;
+    border-width: 3px;
+    box-shadow: 6px 6px 0 rgba(76, 9, 0, 0.08);
+}
+
+.rules-timeline-block .timeline-stop h4 {
+    font-size: 1.02rem;
+}
+
 .prizes-timeline {
     display: flex;
     flex-direction: column;
@@ -293,6 +350,22 @@
 }
 
 @media (max-width: 600px) {
+    .rules-timeline-block {
+        padding: 1.4rem;
+    }
+
+    .rules-timeline-block .timeline-head {
+        align-items: flex-start;
+    }
+
+    .rules-timeline-block .timeline-label {
+        font-size: 1.55rem;
+    }
+
+    .rules-timeline-block .timeline-window {
+        font-size: 0.78rem;
+    }
+
     .prizes-timeline::before {
         left: 20px;
     }
@@ -328,5 +401,20 @@
     .side-quest-card {
         padding: 1.2rem;
         box-shadow: 4px 4px 0px #f9a825;
+    }
+}
+
+@media (max-width: 900px) {
+    .rules-timeline-block .timeline-strip {
+        grid-auto-flow: row;
+        grid-auto-columns: initial;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow: visible;
+    }
+}
+
+@media (max-width: 640px) {
+    .rules-timeline-block .timeline-strip {
+        grid-template-columns: 1fr;
     }
 }
