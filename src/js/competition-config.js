@@ -53,24 +53,24 @@ export const SOLUTION_SHARE = {
 export const PHASE_PUBLICATION = {
     1: {
         isPublished: true,
-        publicWalkthroughDate: 'March 28, 2026'
+        publicWalkthroughDate: 'Soon'
     },
     2: {
         isPublished: true,
-        publicWalkthroughDate: 'March 28, 2026'
+        publicWalkthroughDate: 'Soon'
     },
     3: {
         isPublished: false,
-        cardLabel: 'Opens Mar 28',
-        cardReason: 'Starts on March 28, 2026.',
-        unavailableMessage: 'Phase 3 is scheduled for March 28, 2026 and is not published on the site yet.',
-        publicWalkthroughDate: 'April 6, 2026'
+        cardLabel: 'Opens Soon',
+        cardReason: 'Starts Soon',
+        unavailableMessage: 'Phase 3 will start soon and is not published on the site yet.',
+        publicWalkthroughDate: 'Not avaliable'
     },
     4: {
         isPublished: false,
-        cardLabel: 'Opens Mar 28',
-        cardReason: 'Starts on March 28, 2026.',
-        unavailableMessage: 'Phase 4 is scheduled for March 28, 2026 and is not published on the site yet.',
-        publicWalkthroughDate: 'April 6, 2026'
+        cardLabel: 'Opens Soon',
+        cardReason: 'Starts Soon',
+        unavailableMessage: 'Phase 4 will start soon and is not published on the site yet.',
+        publicWalkthroughDate: 'Not avaliable'
     }
 };
