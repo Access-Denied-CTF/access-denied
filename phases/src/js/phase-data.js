@@ -45,7 +45,7 @@ export const PHASES = {
     3: {
         num: '03',
         title: 'The Deep Threat',
-        tagline: 'Access Denied? ... Slipping through the pipes.',
+        tagline: 'Access Denied? ... Eight arms outrunning a single thought.',
         setting: 'An exclusive ocean fish market — Phantom Reef.',
         description: `<p>Welcome to Phase 3. You are a customer at Phantom Reef, an exclusive ocean fish market. You have a prepaid account with limited funds — barely enough to cover a single kilogram.</p>
 <p>Your mission: purchase 8 kilograms of fish from 8 different species. The store's checkout system seems solid, but every system has its weak points.</p>
