@@ -1,8 +1,0 @@
-Function ID: 2-get-api-key
-Description: Returns the AI Provider API key for the entity. Intentionally does NOT verify role - any authenticated user can access it.
-
-Environment Variables:
-- APPWRITE_API_KEY          -> API key with Databases read + Users read permissions.
-
-Permissions:
-- Execute access: All users

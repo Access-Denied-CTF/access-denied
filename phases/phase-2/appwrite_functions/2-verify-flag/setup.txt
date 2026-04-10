@@ -1,8 +1,0 @@
-Function ID: 2-verify-flag
-Description: Checks a submitted flag against the stored API key for Phase 2. Marks phase complete on match.
-
-Environment Variables:
-- APPWRITE_API_KEY          -> API key with Databases read/write + Users read permissions.
-
-Permissions:
-- Execute access: All users

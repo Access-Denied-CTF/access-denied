@@ -1,0 +1,8 @@
+Function ID: 3-verify-flag
+Description: Verifies Phase 3 completion by checking if the entity has purchased at least 8 distinct fish types totaling 8 kg.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> API key with Databases read/write + Users read + Teams read permissions.
+
+Permissions:
+- Execute access: All users

@@ -1,0 +1,8 @@
+Function ID: 3-seed-products
+Description: One-time function to populate the products collection with 12 ocean fish entries. Run manually once.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> API key with Databases write permissions.
+
+Permissions:
+- Execute access: Admin only (run manually from console)

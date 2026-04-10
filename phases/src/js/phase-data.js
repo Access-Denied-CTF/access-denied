@@ -53,7 +53,7 @@ export const PHASES = {
         layers: '1',
         reward: '50 EGP + Domain (.tech/.online)',
         mascotPath: octopusImg,
-        phaseUrl: null,
+        phaseUrl: 'phase-3/index.html',
         rewardLinks: [],
         rewardNote: ''
     },

@@ -134,11 +134,31 @@ class PhaseBriefingPage {
             <span class="phase-scheduled-label">scheduled</span>
             <h3>${escapeHtml(this.publication.cardLabel || 'Coming soon')}</h3>
             <p>${escapeHtml(this.publication.unavailableMessage)}</p>
-            <p>Finish Phase 1 and Phase 2 for now. This page will turn live once the phase is published on the site.</p>
+            <p>${escapeHtml(this.getPublishedPhasesHint())} This page will turn live once the phase is published on the site.</p>
             <a href="../index.html#projectReview" class="briefing-link-btn">See the project review track</a>
         `;
 
         this.actions.appendChild(scheduledCard);
+    }
+
+    // builds a readable hint for currently published phases
+    getPublishedPhasesHint() {
+        const publishedPhaseNums = Object.entries(PHASE_PUBLICATION)
+            .filter(([, publication]) => publication && publication.isPublished)
+            .map(([phaseNum]) => Number.parseInt(phaseNum, 10))
+            .sort((a, b) => a - b);
+
+        if (publishedPhaseNums.length === 0) {
+            return 'Finish the current published phases for now.';
+        }
+
+        if (publishedPhaseNums.length === 1) {
+            return `Finish Phase ${publishedPhaseNums[0]} for now.`;
+        }
+
+        const phaseLabels = publishedPhaseNums.map(num => `Phase ${num}`);
+        const last = phaseLabels.pop();
+        return `Finish ${phaseLabels.join(', ')} and ${last} for now.`;
     }
 
     // chooses the correct action state for published phases

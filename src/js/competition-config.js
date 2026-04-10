@@ -2,7 +2,7 @@
 
 export const COMPETITION_STATUS = {
     title: 'Competition started.',
-    summary: 'Phase 1 is open now.',
+    summary: 'Phases 1, 2, and 3 are open now.',
     windowLabel: 'March 22 to April 5, 2026'
 };
 
@@ -15,9 +15,9 @@ export const TIMELINE_ITEMS = [
     },
     {
         dateLabel: 'Mar 28',
-        title: 'Phase 3 + 4 open',
+        title: 'Phase 3 open',
         description: '',
-        tone: 'upcoming'
+        tone: 'live'
     },
     {
         dateLabel: 'Apr 5',
@@ -60,11 +60,8 @@ export const PHASE_PUBLICATION = {
         publicWalkthroughDate: 'Soon'
     },
     3: {
-        isPublished: false,
-        cardLabel: 'Opens Soon',
-        cardReason: 'Starts Soon',
-        unavailableMessage: 'Phase 3 will start soon and is not published on the site yet.',
-        publicWalkthroughDate: 'Not avaliable'
+        isPublished: true,
+        publicWalkthroughDate: 'Soon'
     },
     4: {
         isPublished: false,

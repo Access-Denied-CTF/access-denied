@@ -1,8 +1,0 @@
-Function ID: 2-start-phase
-Description: Initializes Phase 2 for the calling user/team. Generates a random API key (flag) and stores it. Supports reset.
-
-Environment Variables:
-- APPWRITE_API_KEY          -> API key with Databases read/write + Users read + Teams read permissions.
-
-Permissions:
-- Execute access: All users

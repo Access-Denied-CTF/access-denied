@@ -1,0 +1,8 @@
+Function ID: 3-get-store-info
+Description: Returns all products, the entity's wallet, and order history for the Phase 3 store.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> API key with Databases read + Users read + Teams read permissions.
+
+Permissions:
+- Execute access: All users
