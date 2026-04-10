@@ -1,7 +1,0 @@
-Function ID: validate-google-auth
-
-Environment Variables:
-- APPWRITE_API_KEY          → Your Appwrite API key
-
-Permissions:
-- Execute access: Any (session might not be fully established after OAuth redirect)

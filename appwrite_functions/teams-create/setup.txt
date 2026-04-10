@@ -1,8 +1,0 @@
-Function ID: teams-create
-Description: Creates a new Appwrite Team, adds the current user, and sets initial preferences (inviteToken and phase).
-
-Environment Variables:
-- APPWRITE_API_KEY          → Your Appwrite API key with Teams write permissions.
-
-Permissions:
-- Execute access: All users (Only authenticated users can create a team)
