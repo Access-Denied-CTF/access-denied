@@ -1,8 +1,0 @@
-Function ID: 3-submit-prize-claim
-Description: Validates a prize claim token and saves the user's domain preference and contact info.
-
-Environment Variables:
-- APPWRITE_API_KEY          -> API key with Databases read/write permissions.
-
-Permissions:
-- Execute access: All users

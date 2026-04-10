@@ -6,6 +6,13 @@ import { setBtnLoading } from './utils.js';
 
 const ALLOWED_DOMAINS = ['@stemassiut.moe.edu.eg', '@7210533.xyz'];
 
+const CALLBACK_STATE = {
+    magicInFlight: false,
+    magicDone: false,
+    oauthInFlight: false,
+    oauthDone: false
+};
+
 // shows a fullscreen spinner overlay during oauth redirects
 function showFullscreenLoader() {
     let overlay = document.getElementById('oauthLoader');
@@ -77,7 +84,8 @@ function initLogin() {
         const normalizedEmail = email.toLowerCase();
         if (!ALLOWED_DOMAINS.some(domain => normalizedEmail.endsWith(domain))) {
             showToast('Only @stemassiut.moe.edu.eg emails are allowed.', 'error');
-            emailInput.classList.add('error');
+            const emailInput = document.getElementById('emailInput');
+            if (emailInput) emailInput.classList.add('error');
             return;
         }
         const btn = document.getElementById('loginBtn');
@@ -173,12 +181,22 @@ function initSignup() {
 
 // verifies the magic link token from the url and creates a session
 async function handleMagicLinkCallback() {
+    if (CALLBACK_STATE.magicInFlight || CALLBACK_STATE.magicDone) return;
+    CALLBACK_STATE.magicInFlight = true;
+    CALLBACK_STATE.magicDone = true;
+
     const params = new URLSearchParams(window.location.search);
     const token = params.get('token');
     const email = params.get('email');
 
     window.history.replaceState({}, '', window.location.pathname);
     showFullscreenLoader();
+
+    if (!token || !email) {
+        hideFullscreenLoader();
+        showToast('Invalid or expired link.', 'error');
+        return;
+    }
 
     try {
         const result = await callFunction('verify-magic-link', { token, email });
@@ -195,6 +213,8 @@ async function handleMagicLinkCallback() {
     } catch (err) {
         hideFullscreenLoader();
         showToast('Magic link verification failed. Please try again.', 'error');
+    } finally {
+        CALLBACK_STATE.magicInFlight = false;
     }
 }
 
@@ -218,16 +238,26 @@ async function handleGoogleAuth() {
 export async function handleOAuthCallback() {
     const params = new URLSearchParams(window.location.search);
 
-    if (params.get('error') === 'oauth') {
-        showToast('Google sign-in was cancelled or failed.', 'error');
-        window.history.replaceState({}, '', window.location.pathname);
-        return;
-    }
+    const isOAuthError = params.get('error') === 'oauth';
+    const isOAuthSuccess = params.get('oauth') === 'google';
 
-    if (params.get('oauth') === 'google') {
+    if (!isOAuthError && !isOAuthSuccess) return;
+    if (CALLBACK_STATE.oauthInFlight || CALLBACK_STATE.oauthDone) return;
+
+    CALLBACK_STATE.oauthInFlight = true;
+    CALLBACK_STATE.oauthDone = true;
+
+    try {
+        if (isOAuthError) {
+            showToast('Google sign-in was cancelled or failed.', 'error');
+            window.history.replaceState({}, '', window.location.pathname);
+            return;
+        }
+
         const userId = params.get('userId');
         const secret = params.get('secret');
 
+        if (isOAuthSuccess) {
         window.history.replaceState({}, '', window.location.pathname);
         showFullscreenLoader();
 
@@ -261,5 +291,8 @@ export async function handleOAuthCallback() {
             hideFullscreenLoader();
             showToast('Google sign-in failed. Please try again.', 'error');
         }
+        }
+    } finally {
+        CALLBACK_STATE.oauthInFlight = false;
     }
 }

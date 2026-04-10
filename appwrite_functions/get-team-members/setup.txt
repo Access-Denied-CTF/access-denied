@@ -1,0 +1,8 @@
+Function ID: get-team-members
+Description: Securely fetches real profile data (name, email, avatar) for all members in a team, plus team progress info. Verifies the requesting user is actually in the team before returning any data.
+
+Environment Variables:
+- APPWRITE_API_KEY          -> Your Appwrite API key with Teams read + Users read + Databases read permissions.
+
+Permissions:
+- Execute access: All users (Only authenticated users can call this, and they must be a team member)

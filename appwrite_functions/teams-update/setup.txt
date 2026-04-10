@@ -1,0 +1,8 @@
+Function ID: teams-update
+Description: Updates team name or regenerates the invite link.
+
+Environment Variables:
+- APPWRITE_API_KEY          → Your Appwrite API key with Teams write permissions.
+
+Permissions:
+- Execute access: All users (Only authenticated users in the team can update it)

@@ -1,0 +1,10 @@
+{
+    "name": "teams-create",
+    "version": "1.0.0",
+    "description": "Creates a team for the user",
+    "main": "src/main.js",
+    "type": "module",
+    "dependencies": {
+        "node-appwrite": "^14.1.0"
+    }
+}
