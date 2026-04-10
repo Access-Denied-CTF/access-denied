@@ -46,7 +46,7 @@ class PhaseBriefingPage {
 
         let phaseInfo;
         try {
-            phaseInfo = await callFunction('1-get-phase-info', { phase: this.phaseNum });
+            phaseInfo = await this.loadPhaseInfo();
         } catch {
             this.showErrorAndRedirect('Failed to load phase info.', '../index.html', 1500);
             return;
@@ -59,6 +59,37 @@ class PhaseBriefingPage {
 
         this.renderActions(phaseInfo);
         this.showContent();
+    }
+
+    // loads phase state from the right source for the current phase
+    async loadPhaseInfo() {
+        if (this.phaseNum === 1) {
+            return callFunction('1-get-phase-info', { phase: 1 });
+        }
+
+        const progress = await callFunction('check-progress');
+        if (!progress.ok) {
+            return { ok: false, message: 'Failed to load your progress.' };
+        }
+
+        const statusKey = `phase_${this.phaseNum}_status`;
+        const currentStatus = progress[statusKey] || 'locked';
+
+        if (this.phaseNum > 1) {
+            const previousStatus = progress[`phase_${this.phaseNum - 1}_status`] || 'locked';
+            if (currentStatus === 'locked' && previousStatus !== 'completed') {
+                return {
+                    ok: false,
+                    status: 'locked',
+                    message: `You need to complete Phase ${this.phaseNum - 1} first.`
+                };
+            }
+        }
+
+        return {
+            ok: true,
+            status: currentStatus
+        };
     }
 
     // fills the static page details for the current phase
