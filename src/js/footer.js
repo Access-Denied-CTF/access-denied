@@ -13,7 +13,7 @@ export function initFooter() {
                     <strong>Supported by MetrLoom. Testing and browser coverage are sponsored by BrowserStack.</strong>
                 </div>
                 <div class="footer-sponsor-links">
-                    <a href="https://metrloom.tech" class="footer-sponsor-card" target="_blank" rel="noopener noreferrer">
+                    <a href="https://metrloom.xyz" class="footer-sponsor-card" target="_blank" rel="noopener noreferrer">
                         <img src="${metrLoomLogoUrl}" alt="MetrLoom" class="footer-sponsor-logo metrloom-logo">
                         <div>
                             <span>MetrLoom</span>
